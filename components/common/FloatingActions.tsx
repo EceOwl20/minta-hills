@@ -73,7 +73,7 @@ export default function FloatingActions() {
 
         ${
           isCookieBannerVisible
-            ? "bottom-[220px]"
+            ? "bottom-[220px] md:bottom-[108px]"
             : "bottom-[102px] md:bottom-[108px]"
         }
       `}

@@ -11,6 +11,7 @@ import CookieConsent from "@/components/common/CookieConsent";
 import FloatingActions from "@/components/common/FloatingActions";
 import PagePreloader from "@/components/common/PagePreloader";
 import ConnexeaseLiveChat from "@/components/common/ConnexeaseLiveChat";
+import GoogleTagManager from "@/components/common/GoogleTagManager";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -66,12 +67,11 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <PagePreloader />
           <Header />
-
           {children}
-
           <Footer />
           <FloatingActions />
           <CookieConsent />
+          <GoogleTagManager />
           <ConnexeaseLiveChat />
         </NextIntlClientProvider>
       </body>
