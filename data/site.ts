@@ -19,14 +19,14 @@ export const siteConfig = {
 
   email: "info@mintahills.com",
 
-reservation: {
-  urls: {
-    tr: "https://minta-hills-kemer.rezervasyonal.com/",
-    en: "https://minta-hills-kemer.rezervasyonal.com/en/",
-    de: "https://minta-hills-kemer.rezervasyonal.com/en/",
-    ru: "https://minta-hills-kemer.rezervasyonal.com/ru/",
-  } satisfies Record<Locale, string>,
-},
+  reservation: {
+    urls: {
+      tr: "https://minta-hills-kemer.rezervasyonal.com/?language=tr",
+      en: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
+      de: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
+      ru: "https://minta-hills-kemer.rezervasyonal.com/ru/?language=ru",
+    } satisfies Record<Locale, string>,
+  },
 
   address: {
     street: "Arslanbucak Mah. 282. Sok. No:10",
