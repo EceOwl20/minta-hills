@@ -1230,6 +1230,11 @@
   "description": "Minta Hills'i farklı seyahat platformlarında keşfedin, misafir deneyimlerini inceleyin ve konaklamanızı planlayın.",
   "visitPlatform": "Minta Hills'i {platform} üzerinden keşfedin (yeni sekme)",
   "directBookingNote": "Tatilinizi doğrudan bizimle planlamak ister misiniz?",
-  "directBooking": "Doğrudan rezervasyon yapın"
+  "directBooking": "Doğrudan rezervasyon yapın",
+  "previous": "Önceki platform",
+"next": "Sonraki platform",
+"sliderLabel": "Seyahat ve rezervasyon platformları",
+"pause": "Kaydırmayı durdur",
+"play": "Kaydırmayı başlat"
 }
 }

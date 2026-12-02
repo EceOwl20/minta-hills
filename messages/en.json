@@ -1230,7 +1230,12 @@
   "description": "Discover Minta Hills across travel platforms, explore guest experiences and plan your next stay.",
   "visitPlatform": "Discover Minta Hills on {platform} (opens in a new tab)",
   "directBookingNote": "Prefer to plan your holiday directly with us?",
-  "directBooking": "Book directly"
+  "directBooking": "Book directly",
+  "previous": "Previous platform",
+"next": "Next platform",
+"sliderLabel": "Travel and booking platforms",
+"pause": "Pause autoplay",
+"play": "Resume autoplay"
 }
 
 }

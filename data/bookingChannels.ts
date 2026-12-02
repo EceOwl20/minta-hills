@@ -13,6 +13,20 @@ export type BookingChannel = {
 
 export const bookingChannels: readonly BookingChannel[] = [
   {
+  id: "emergingTravel",
+  name: "Emerging Travel",
+  logo: "/images/partners/emerging-travel.svg",
+  href: "https://www.emergingtravel.com/",
+  enabled: true,
+},
+{
+  id: "airbnb",
+  name: "Airbnb",
+  logo: "/images/partners/airbnb.svg",
+  href: "https://www.airbnb.com.tr/rooms/1172269538581171084?adults=1&s=67&unique_share_id=e112f6cd-af77-46e7-8d52-23a32ef8a5bb",
+  enabled: true,
+},
+  {
     id: "booking",
     name: "Booking.com",
     logo: "/images/partners/booking.svg",
@@ -48,4 +62,47 @@ export const bookingChannels: readonly BookingChannel[] = [
     href: "https://www.tripadvisor.com.tr/Hotel_Review-g297966-d33512770-Reviews-Minta_Hills_Villas_Kemer-Kemer_Turkish_Mediterranean_Coast.html",
     enabled: true,
   },
+
+  {
+  id: "holidayGateTravel",
+  name: "Holiday Gate Travel",
+  logo: "/images/partners/holiday-gate-travel.svg",
+  href: "",
+  enabled: true,
+},
+{
+  id: "jollytur",
+  name: "Jolly",
+  logo: "/images/partners/jollytur.svg",
+  href: "https://www.jollytur.com",
+  enabled: true,
+},
+{
+  id: "namilaTour",
+  name: "Namila Tour",
+  logo: "/images/partners/namila-tour.svg",
+  href: "https://www.namila.com/",
+  enabled: true,
+},
+{
+  id: "ratebeds",
+  name: "Ratebeds",
+  logo: "/images/partners/ratebeds.svg",
+  href: "https://ratebeds.com/",
+  enabled: true,
+},
+{
+  id: "tatilbudur",
+  name: "TatilBudur",
+  logo: "/images/partners/tatilbudur.svg",
+  href: "https://www.tatilbudur.com/minta-hills-villas-kemer?tb_source=1004&gad_source=1&gad_campaignid=12464094414&gbraid=0AAAAADsCO0JKGCJHh_PQ1iLUIXNHLUVdW&gclid=CjwKCAiAoL_YBhAnEiwADSU8EsadNXWD4IxNoNzrzCricP9Lp0heJsL6m7902C08GPh9J4nRsI95wBoCpVIQAvD_BwE",
+  enabled: true,
+},
+{
+  id: "tatilox",
+  name: "Tatilox",
+  logo: "/images/partners/tatilox.svg",
+  href: "https://www.tatilox.com/",
+  enabled: true,
+},
 ];

@@ -1231,6 +1231,11 @@
   "description": "Entdecken Sie Minta Hills auf verschiedenen Reiseplattformen, lesen Sie die Erfahrungen unserer Gäste und planen Sie Ihren nächsten Aufenthalt.",
   "visitPlatform": "Minta Hills auf {platform} entdecken (öffnet einen neuen Tab)",
   "directBookingNote": "Möchten Sie Ihren Urlaub direkt mit uns planen?",
-  "directBooking": "Direkt buchen"
+  "directBooking": "Direkt buchen",
+  "previous": "Vorherige Plattform",
+"next": "Nächste Plattform",
+"sliderLabel": "Reise- und Buchungsplattformen",
+"pause": "Automatischen Bildlauf anhalten",
+"play": "Automatischen Bildlauf fortsetzen"
 }
 }

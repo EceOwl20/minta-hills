@@ -5,10 +5,10 @@ import {
   getLocale,
   getTranslations,
 } from "next-intl/server";
-
 import { routing } from "@/i18n/routing";
 import { bookingChannels } from "@/data/bookingChannels";
 import { getReservationUrl } from "@/lib/reservation";
+import BookingChannelsSlider from "./BookingChannelsSlider";
 
 type BookingChannelsProps = {
   variant?: "default" | "compact";
@@ -21,6 +21,15 @@ const logoScales: Record<string, string> = {
   expedia: "scale-[1.9]",
   google: "scale-[1.8]",
   tripadvisor: "scale-[1.0]",
+
+  emergingTravel: "scale-100",
+  airbnb: "scale-100",
+  holidayGateTravel: "scale-100",
+  jollytur: "scale-100",
+  namilaTour: "scale-100",
+  ratebeds: "scale-100",
+  tatilbudur: "scale-100",
+  tatilox: "scale-100",
 };
 
 export default async function BookingChannels({
@@ -39,9 +48,9 @@ export default async function BookingChannels({
     ? requestedLocale
     : routing.defaultLocale;
 
-  const channels = bookingChannels.filter(
-    (channel) => channel.enabled && channel.href
-  );
+const channels = bookingChannels.filter(
+  (channel) => channel.enabled
+);
 
   const isCompact = variant === "compact";
   const isDark = theme === "dark";
@@ -57,7 +66,7 @@ export default async function BookingChannels({
         ${
           isDark
             ? "bg-brand-charcoal text-white"
-            : "bg-brand-paper text-brand-dark"
+            : "bg-white text-brand-dark "
         }
 
         ${
@@ -72,7 +81,7 @@ export default async function BookingChannels({
           mx-auto
           w-[calc(100%-40px)]
           max-w-[1440px]
-
+          
           md:w-[85%]
         "
       >
@@ -139,164 +148,174 @@ export default async function BookingChannels({
           )}
         </div>
 
-        {/* Booking and travel platforms */}
-        <ul
+     {/* Booking and travel platforms */}
+<BookingChannelsSlider
+  isDark={isDark}
+  isCompact={isCompact}
+  labels={{
+    slider: t("sliderLabel"),
+    pause: t("pause"),
+    play: t("play"),
+  }}
+>
+  {channels.map((channel) => {
+    const href =
+      channel.localizedUrls?.[locale] ??
+      channel.href;
+
+    const cardClassName = `
+      group relative flex
+      flex-col items-center justify-center
+      gap-0 px-5
+
+      ${
+        isCompact
+          ? "min-h-[110px] py-6"
+          : "min-h-[145px] py-8 md:min-h-[170px]"
+      }
+
+      transition-colors duration-300
+
+      ${
+        isDark
+          ? "hover:bg-white/5"
+          : "hover:bg-white/70"
+      }
+
+      focus-visible:outline-2
+      focus-visible:outline-offset-[-4px]
+      focus-visible:outline-current
+
+      motion-reduce:transition-none
+    `;
+
+    const logoContent = (
+      <>
+        <div
           className={`
-            grid grid-cols-2 gap-px
-
-            ${isCompact ? "mt-8" : "mt-10 md:mt-14"}
-
-            ${
-              channels.length === 3
-                ? "md:grid-cols-3"
-                : "md:grid-cols-4"
-            }
+            relative w-full
+            max-w-[150px]
+            md:max-w-[200px]
 
             ${
-              isDark
-                ? "bg-white/15"
-                : "bg-black/15"
-            }
-
-            border-y
-            ${
-              isDark
-                ? "border-white/15"
-                : "border-black/15"
+              isCompact
+                ? "h-[50px] md:h-[60px]"
+                : "h-[65px] md:h-[80px]"
             }
           `}
         >
-          {channels.map((channel, index) => {
-            const href =
-              channel.localizedUrls?.[locale] ??
-              channel.href;
+          <div
+            className="
+              absolute inset-0
 
-            return (
-              <li
-                key={channel.id}
-                className={`
-                  min-w-0
+              transition-transform
+              duration-300 ease-out
 
-                  ${
-                    isDark
-                      ? "bg-brand-charcoal"
-                      : "bg-brand-paper"
-                  }
+              group-hover:scale-[1.08]
+              group-focus-visible:scale-[1.08]
 
-                  ${
-                    channels.length % 2 !== 0 &&
-                    index === channels.length - 1
-                      ? "col-span-2 md:col-span-1"
-                      : ""
-                  }
-                `}
-              >
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t("visitPlatform", {
-                    platform: channel.name,
-                  })}
-                  className={`
-                    group relative flex
-                    flex-col items-center justify-center
-                    gap-0 px-5
-
-                    ${
-                      isCompact
-                        ? "min-h-[110px] py-6"
-                        : "min-h-[145px] py-8 md:min-h-[170px]"
-                    }
-
-                    transition-colors duration-300
-
-                    ${
-                      isDark
-                        ? "hover:bg-white/5"
-                        : "hover:bg-white/70"
-                    }
-
-                    focus-visible:outline-2
-                    focus-visible:outline-offset-[-4px]
-                    focus-visible:outline-current
-
-                    motion-reduce:transition-none
-                  `}
-                >
-                  <div
+              motion-reduce:transition-none
+              motion-reduce:scale-100
+            "
+          >
+            <Image
+  src={channel.logo}
+  alt={channel.name}
+  fill
+  unoptimized
+  draggable={false}
+  sizes="(min-width: 768px) 200px, 150px"
   className={`
-    relative w-full
-    max-w-[150px]
-    md:max-w-[200px]
+    object-contain
+    select-none
+
+    ${logoScales[channel.id] ?? "scale-100"}
+  `}
+/>
+          </div>
+        </div>
+
+        {href ? (
+          <svg
+            width={19}
+            height={19}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="
+              opacity-40
+
+              transition-[transform,opacity]
+              duration-300
+
+              group-hover:-translate-y-0.5
+              group-hover:translate-x-0.5
+              group-hover:opacity-100
+
+              motion-reduce:transition-none
+              motion-reduce:transform-none
+              motion-reduce:translate-none
+            "
+          >
+            <path d="M6 18 18 6M7 6h11v11" />
+          </svg>
+        ) : (
+          <span
+            aria-hidden="true"
+            className="size-[19px]"
+          />
+        )}
+      </>
+    );
+
+    return (
+      <li
+  key={channel.id}
+  className={`
+    min-w-0 shrink-0
+
+    w-[170px]
+    sm:w-[190px]
+    md:w-[210px]
+    xl:w-[230px]
+
+    snap-start
+    overflow-hidden
+
+    border-r last:border-r-0
 
     ${
-      isCompact
-        ? "h-[50px] md:h-[60px]"
-        : "h-[65px] md:h-[80px]"
+      isDark
+        ? "border-white/15 bg-brand-charcoal"
+        : "border-black/15 bg-white"
     }
   `}
 >
-  <div
-    className="
-      absolute inset-0
-
-      transition-transform duration-300 ease-out
-
-      group-hover:scale-[1.08]
-      group-focus-visible:scale-[1.08]
-
-      motion-reduce:transition-none
-      motion-reduce:transform-none
-      motion-reduce:scale-100
-    "
-  >
-    <Image
-      src={channel.logo}
-      alt={channel.name}
-      fill
-      unoptimized
-      sizes="(min-width: 768px) 200px, 150px"
-      className={`
-        object-contain
-
-        ${logoScales[channel.id] ?? "scale-100"}
-      `}
-    />
-  </div>
-</div>
-
-                  <svg
-                    width={19}
-                    height={19}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.3}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="
-                      opacity-40
-
-                      transition-[transform,opacity]
-                      duration-300
-
-                      group-hover:-translate-y-0.5
-                      group-hover:translate-x-0.5
-                      group-hover:opacity-100
-
-                      motion-reduce:transition-none
-                      motion-reduce:transform-none
-                    "
-                  >
-                    <path d="M6 18 18 6M7 6h11v11" />
-                  </svg>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("visitPlatform", {
+              platform: channel.name,
+            })}
+            className={cardClassName}
+          >
+            {logoContent}
+          </a>
+        ) : (
+          <div className={cardClassName}>
+            {logoContent}
+          </div>
+        )}
+      </li>
+    );
+  })}
+</BookingChannelsSlider>
 
         {/* Direct booking */}
         {showDirectBooking && (
