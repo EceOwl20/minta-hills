@@ -2,15 +2,14 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
-
 import GalleryHero from "@/components/gallery/GalleryHero";
 import GalleryContent from "@/components/gallery/GalleryContent";
 import GalleryIntro from "@/components/gallery/GalleryIntro";
-
 import {
   galleryPhotos,
   galleryPhotoCount,
 } from "@/data/gallery";
+import BookingChannels from "@/components/sections/BookingChannels";
 
 type Props = {
   params: Promise<{
@@ -49,6 +48,8 @@ export default async function GalleryPage({
       <GalleryContent captions={captions}>
         <GalleryIntro />
       </GalleryContent>
+
+      <BookingChannels />
     </main>
   );
 }

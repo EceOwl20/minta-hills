@@ -1220,5 +1220,16 @@
   "title": "Sayfa bulunamadı.",
   "description": "Aradığınız adres taşınmış veya artık mevcut değil.",
   "backToHome": "Ana sayfaya dön"
+},
+
+"BookingChannels": {
+  "sectionLabel": "Rezervasyon ve seyahat platformları",
+  "eyebrow": "Minta Hills · Dijital Platformlar",
+  "title": "Bizi keşfedebileceğiniz",
+  "subtitle": "platformlar.",
+  "description": "Minta Hills'i farklı seyahat platformlarında keşfedin, misafir deneyimlerini inceleyin ve konaklamanızı planlayın.",
+  "visitPlatform": "Minta Hills'i {platform} üzerinden keşfedin (yeni sekme)",
+  "directBookingNote": "Tatilinizi doğrudan bizimle planlamak ister misiniz?",
+  "directBooking": "Doğrudan rezervasyon yapın"
 }
 }

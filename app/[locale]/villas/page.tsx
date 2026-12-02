@@ -15,6 +15,7 @@ import VillaEquipmentSection from "@/components/sections/VillaEquipmentSection";
 import SeasonsSection from "@/components/sections/SeasonsSection";
 import DistancesSection from "@/components/sections/DistancesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
+import BookingChannels from "@/components/sections/BookingChannels";
 
 type Props = {
   params: Promise<{
@@ -89,6 +90,8 @@ export default async function VillasPage({
 <SeasonsSection variant="villas" />
 
 <DistancesSection variant="villas" />
+
+<BookingChannels />
 
 <ClosingSection variant="villas" />
     </main>

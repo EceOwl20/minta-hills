@@ -7,6 +7,7 @@ import EscapeSection from "@/components/home/EscapeSection";
 import ExperiencesSection from "@/components/home/ExperiencesSection";
 import GallerySection from "@/components/home/GallerySection";
 import BookingSection from "@/components/home/BookingSection";
+import BookingChannels from "@/components/sections/BookingChannels";
 
 type Props = {
   params: Promise<{
@@ -34,6 +35,8 @@ export default async function HomePage({
       <ExperiencesSection />
 
       <GallerySection />
+
+      <BookingChannels />
 
       <BookingSection />
     </main>

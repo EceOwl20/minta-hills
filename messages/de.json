@@ -1221,5 +1221,16 @@
   "title": "Seite nicht gefunden.",
   "description": "Die gesuchte Seite wurde möglicherweise verschoben oder ist nicht mehr verfügbar.",
   "backToHome": "Zur Startseite"
+},
+
+"BookingChannels": {
+  "sectionLabel": "Buchungs- und Reiseplattformen",
+  "eyebrow": "Minta Hills · Digitale Plattformen",
+  "title": "Entdecken Sie uns",
+  "subtitle": "auf vielen Wegen.",
+  "description": "Entdecken Sie Minta Hills auf verschiedenen Reiseplattformen, lesen Sie die Erfahrungen unserer Gäste und planen Sie Ihren nächsten Aufenthalt.",
+  "visitPlatform": "Minta Hills auf {platform} entdecken (öffnet einen neuen Tab)",
+  "directBookingNote": "Möchten Sie Ihren Urlaub direkt mit uns planen?",
+  "directBooking": "Direkt buchen"
 }
 }
