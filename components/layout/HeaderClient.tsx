@@ -120,8 +120,8 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
     h-(--header-height) w-full text-white
     ${
       isScrolled
-        ? "fixed bg-[linear-gradient(180deg,rgba(7,11,13,0.94)_0%,rgba(7,11,13,0.72)_64%,rgba(7,11,13,0.24)_100%)]"
-        : "absolute bg-[linear-gradient(180deg,rgba(7,11,13,0.88)_0%,rgba(7,11,13,0.56)_64%,rgba(7,11,13,0)_100%)]"
+        ? "fixed bg-[linear-gradient(180deg,rgba(7,11,13,0.88)_0%,rgba(7,11,13,0.66)_64%,rgba(7,11,13,0.20)_100%)]"
+        : "absolute bg-[linear-gradient(180deg,rgba(7,11,13,0.82)_0%,rgba(7,11,13,0.48)_64%,rgba(7,11,13,0)_100%)]"
     }
   `}
       >
@@ -176,10 +176,10 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={`
-                  whitespace-nowrap text-[11px]
+                  whitespace-nowrap text-[11px] lg:text-[12px]
                   font-light leading-none tracking-[0.045em]
                   text-white transition-opacity duration-200
-                  2xl:text-[12px] 2xl:tracking-[0.09em]
+                  2xl:text-[13px] 2xl:tracking-[0.09em]
                   ${
                     isActive(item.href)
                       ? "opacity-100"

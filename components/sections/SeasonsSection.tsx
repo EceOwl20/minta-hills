@@ -138,7 +138,7 @@ export default async function SeasonsSection({
                   pointer-events-none
                   absolute inset-0 z-10
 
-                  bg-[linear-gradient(180deg,rgba(0,0,0,0.04)_0%,rgba(0,0,0,0.12)_32%,rgba(0,0,0,0.50)_56%,rgba(0,0,0,0.80)_80%,rgba(0,0,0,0.92)_100%)]
+                  bg-[linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(0,0,0,0.07)_32%,rgba(0,0,0,0.28)_56%,rgba(0,0,0,0.41)_80%,rgba(0,0,0,0.55)_100%)]
                 "
               />
 

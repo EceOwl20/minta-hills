@@ -5,7 +5,7 @@ import { heroSlides } from "@/data/heroSlides";
 
 import HeroSlider from "./HeroSlider";
 
-export default async function MainBanner() {
+export default async function  MainBanner() {
   const t = await getTranslations("MainBanner");
 
   const slides = heroSlides.map((slide) => ({

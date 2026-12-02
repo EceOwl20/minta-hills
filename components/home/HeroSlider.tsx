@@ -129,7 +129,7 @@ export default function HeroSlider({
         className="
           pointer-events-none absolute inset-0 z-10
           bg-linear-to-b
-          from-black/55 via-black/16 to-black/72
+          from-black/10 via-black/20 to-black/35
         "
       />
 

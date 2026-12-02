@@ -63,13 +63,13 @@ export default function FloatingActions() {
   return (
     <div
       className={`
-        fixed right-2 z-[90]
+        fixed right-4 z-[90]
         flex flex-col items-center gap-3
 
         transition-[bottom] duration-300 ease-out
         motion-reduce:transition-none
 
-        md:right-3.5
+        md:right-6
 
         ${
           isCookieBannerVisible

@@ -44,7 +44,7 @@ export default async function FeaturedExperienceSection() {
           pointer-events-none
           absolute inset-0 z-10
 
-          bg-[linear-gradient(90deg,rgba(0,0,0,0.80)_0%,rgba(0,0,0,0.55)_38%,rgba(0,0,0,0.18)_75%,rgba(0,0,0,0.08)_100%)]
+          bg-[linear-gradient(90deg,rgba(0,0,0,0.30)_0%,rgba(0,0,0,0.20)_38%,rgba(0,0,0,0.10)_75%,rgba(0,0,0,0.04)_100%)]
         "
       />
 

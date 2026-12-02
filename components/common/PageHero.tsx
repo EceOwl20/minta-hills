@@ -82,7 +82,7 @@ export default function PageHero({
         aria-hidden="true"
         className="
           pointer-events-none absolute inset-0 z-10
-          bg-[linear-gradient(180deg,rgba(0,0,0,0.52)_0%,rgba(0,0,0,0.18)_38%,rgba(0,0,0,0.58)_74%,rgba(0,0,0,0.8)_100%),linear-gradient(90deg,rgba(0,0,0,0.6),rgba(0,0,0,0.14)_60%,rgba(0,0,0,0)_80%)]
+          bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.09)_38%,rgba(0,0,0,0.26)_74%,rgba(0,0,0,0.4)_100%),linear-gradient(90deg,rgba(0,0,0,0.3),rgba(0,0,0,0.07)_60%,rgba(0,0,0,0)_80%)]
         "
       />
 
@@ -94,7 +94,7 @@ export default function PageHero({
   motion-reduce:animate-none
   md:pb-[clamp(65px,9vw,180px)]
   lg:px-[7.5%]
-  [text-shadow:0_1px_14px_rgba(0,0,0,0.45)]"
+  [text-shadow:0_1px_14px_rgba(0,0,0,0.40)]"
       >
         {/* Breadcrumb navigation */}
         {breadcrumbs && breadcrumbs.length > 0 && (

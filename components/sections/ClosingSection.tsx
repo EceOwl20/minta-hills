@@ -109,7 +109,7 @@ const whatsappHref = whatsappUrl.toString();
         className="
           pointer-events-none
           absolute inset-0 z-10
-          bg-black/58
+          bg-black/30
         "
       />
 
