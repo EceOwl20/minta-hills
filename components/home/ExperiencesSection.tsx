@@ -126,7 +126,7 @@ export default async function ExperiencesSection() {
               className="
                 pointer-events-none absolute
                 inset-0 z-10
-                bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.10)_32%,rgba(0,0,0,0.50)_56%,rgba(0,0,0,0.82)_80%,rgba(0,0,0,0.93)_100%)]
+                bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.04)_32%,rgba(0,0,0,0.26)_56%,rgba(0,0,0,0.48)_80%,rgba(0,0,0,0.76)_100%)]
               "
             />
 

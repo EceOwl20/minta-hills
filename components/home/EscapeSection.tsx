@@ -32,9 +32,9 @@ export default async function EscapeSection() {
         className="
           pointer-events-none absolute inset-0 z-10
 
-          bg-[linear-gradient(90deg,rgba(0,0,0,0.40),rgba(0,0,0,0.20))]
+          bg-[linear-gradient(90deg,rgba(0,0,0,0.30),rgba(0,0,0,0.14))]
 
-          lg:bg-[linear-gradient(90deg,rgba(0,0,0,0.40)_0%,rgba(0,0,0,0.18)_55%,rgba(0,0,0,0.04)_100%)]
+          lg:bg-[linear-gradient(90deg,rgba(0,0,0,0.30)_0%,rgba(0,0,0,0.14)_55%,rgba(0,0,0,0.03)_100%)]
         "
       />
 

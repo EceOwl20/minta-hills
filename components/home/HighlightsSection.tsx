@@ -124,7 +124,7 @@ export default async function HighlightsSection() {
               aria-hidden="true"
               className="
                 pointer-events-none absolute inset-0 z-10
-                bg-[linear-gradient(180deg,rgba(0,0,0,0.04)_0%,rgba(0,0,0,0.14)_34%,rgba(0,0,0,0.52)_58%,rgba(0,0,0,0.84)_82%,rgba(0,0,0,0.93)_100%)]
+                bg-[linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(0,0,0,0.10)_34%,rgba(0,0,0,0.26)_58%,rgba(0,0,0,0.60)_82%,rgba(0,0,0,0.80)_100%)]
               "
             />
 

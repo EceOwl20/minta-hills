@@ -71,7 +71,7 @@ export default async function VillasSection() {
             absolute -bottom-12 right-6 z-10
             flex size-[112px]
             items-center justify-center gap-3
-            rounded-full bg-[#171717]/95 text-white
+            rounded-full bg-[#171717]/85 text-white
 
             lg:bottom-auto lg:right-7 lg:top-7
             lg:size-[138px]
