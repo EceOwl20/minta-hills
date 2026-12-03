@@ -35,7 +35,6 @@ export const bookingChannels: readonly BookingChannel[] = [
     localizedUrls: {
       en: "https://www.booking.com/hotel/tr/minta-hills.en-gb.html",
     },
-
     enabled: true,
   },
 

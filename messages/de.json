@@ -44,6 +44,26 @@
   }
 },
 
+"ReservationWidget": {
+  "label": "Schnellreservierung",
+  "checkIn": "ANREISE",
+  "checkOut": "ABREISE",
+  "adults": "ERWACHSENE",
+  "children": "KINDER",
+  "submit": "JETZT RESERVIEREN",
+  "decreaseAdults": "Anzahl der Erwachsenen verringern",
+  "increaseAdults": "Anzahl der Erwachsenen erhöhen",
+  "decreaseChildren": "Anzahl der Kinder verringern",
+  "increaseChildren": "Anzahl der Kinder erhöhen",
+  "adultCount": "{count} Erwachsene",
+  "childCount": "{count} Kinder",
+  "childAges": "ALTER DER KINDER",
+  "childAge": "Kind {number}",
+  "childAgeError": "Bitte wählen Sie für jedes Kind ein Alter aus.",
+  "datePairError": "Bitte wählen Sie Anreise und Abreise gemeinsam aus.",
+  "dateOrderError": "Die Abreise muss nach der Anreise liegen."
+},
+
 "Footer": {
   "tagline": "Eine eigene Welt,",
   "taglineSecond": "im Herzen der Natur.",

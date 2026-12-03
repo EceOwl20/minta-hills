@@ -44,6 +44,26 @@
   }
 },
 
+"ReservationWidget": {
+  "label": "Hızlı rezervasyon",
+  "checkIn": "GİRİŞ",
+  "checkOut": "ÇIKIŞ",
+  "adults": "YETİŞKİN",
+  "children": "ÇOCUK",
+  "submit": "REZERVASYON YAPIN",
+  "decreaseAdults": "Yetişkin sayısını azalt",
+  "increaseAdults": "Yetişkin sayısını artır",
+  "decreaseChildren": "Çocuk sayısını azalt",
+  "increaseChildren": "Çocuk sayısını artır",
+  "adultCount": "{count} yetişkin",
+  "childCount": "{count} çocuk",
+  "childAges": "ÇOCUK YAŞLARI",
+  "childAge": "{number}. çocuk",
+  "childAgeError": "Lütfen her çocuk için yaş seçin.",
+  "datePairError": "Lütfen giriş ve çıkış tarihlerini birlikte seçin.",
+  "dateOrderError": "Çıkış tarihi giriş tarihinden sonra olmalıdır."
+},
+
 "Footer": {
   "tagline": "Doğanın içinde,",
   "taglineSecond": "kendinize ait bir dünya.",

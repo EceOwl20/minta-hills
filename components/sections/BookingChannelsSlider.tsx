@@ -284,7 +284,7 @@ export default function BookingChannelsSlider({
   return (
     <div
       className={
-        isCompact ? "mt-8" : "mt-10 md:mt-14"
+        isCompact ? "mt-2" : "mt-6 md:mt-8"
       }
     >
       <ul
@@ -321,7 +321,6 @@ export default function BookingChannelsSlider({
           overscroll-x-contain
           select-none
 
-          border-y
 
           [scrollbar-width:none]
           [&::-webkit-scrollbar]:hidden
@@ -335,11 +334,6 @@ export default function BookingChannelsSlider({
               : "cursor-grab snap-x snap-mandatory [&_a]:cursor-grab"
           }
 
-          ${
-            isDark
-              ? "border-white/15"
-              : "border-black/15"
-          }
         `}
       >
         {items}
@@ -349,7 +343,7 @@ export default function BookingChannelsSlider({
 
       {/* Autoplay accessibility control */}
       <div className="mt-3 flex justify-end">
-        <button
+        {/* <button
           type="button"
           onClick={() => setIsPaused((prev) => !prev)}
           className={`
@@ -373,7 +367,7 @@ export default function BookingChannelsSlider({
           `}
         >
           {isPaused ? labels.play : labels.pause}
-        </button>
+        </button> */}
       </div>
     </div>
   );

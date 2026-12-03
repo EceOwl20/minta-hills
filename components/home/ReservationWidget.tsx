@@ -1,0 +1,353 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+
+import { buildReservationUrl } from "@/lib/reservation";
+
+const MIN_ADULTS = 1;
+const MAX_GUESTS = 6;
+const CHILD_AGES = Array.from({ length: 13 }, (_, age) => age);
+
+function CounterButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="
+        inline-flex size-8 items-center justify-center
+        rounded-full text-[18px] font-light
+        text-brand-dark transition-colors duration-200
+        hover:bg-black/5 disabled:cursor-not-allowed
+        disabled:text-black/25
+        focus-visible:outline-offset-1
+        motion-reduce:transition-none
+      "
+    >
+      {children}
+    </button>
+  );
+}
+
+export default function ReservationWidget() {
+  const t = useTranslations("ReservationWidget");
+  const locale = useLocale();
+
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
+  const [childAges, setChildAges] = useState<string[]>([]);
+  const [error, setError] = useState("");
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (Boolean(checkIn) !== Boolean(checkOut)) {
+      setError(t("datePairError"));
+      return;
+    }
+
+    if (checkIn && checkOut && checkOut <= checkIn) {
+      setError(t("dateOrderError"));
+      return;
+    }
+
+    if (children > 0 && childAges.some((age) => age === "")) {
+      setError(t("childAgeError"));
+      return;
+    }
+
+    setError("");
+
+    const reservationUrl = buildReservationUrl(locale, {
+      checkIn: checkIn || undefined,
+      checkOut: checkOut || undefined,
+      adults,
+      children,
+      childAges: childAges.map(Number),
+    });
+
+    window.open(
+      reservationUrl,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
+  return (
+    <section
+      aria-label={t("label")}
+      className="
+        relative z-30 border-b border-black/10
+        bg-[#f2f0eb] text-brand-dark
+        shadow-[0_12px_32px_rgba(21,21,21,0.06)]
+      "
+    >
+      <form
+        onSubmit={handleSubmit}
+        className="
+          mx-auto grid w-full max-w-[1500px]
+          grid-cols-1 px-5 py-5
+          sm:grid-cols-2 sm:px-6
+          lg:grid-cols-[1.2fr_1.2fr_0.78fr_0.78fr_1.25fr]
+          lg:px-[3%] lg:py-0
+        "
+      >
+        <h2 className="sr-only">{t("label")}</h2>
+
+        <label
+          className="
+            flex min-h-[78px] items-center gap-5
+            border-b border-black/10 py-3
+            sm:border-r sm:pr-6
+            lg:min-h-[96px] lg:border-b-0 lg:px-7
+          "
+        >
+          <span className="shrink-0 text-[10px] font-semibold tracking-[0.13em]">
+            {t("checkIn")}
+          </span>
+          <input
+            type="date"
+            name="checkin"
+            min={today}
+            value={checkIn}
+            onChange={(event) => {
+              setCheckIn(event.target.value);
+              setError("");
+            }}
+            className="
+              min-w-0 flex-1 bg-transparent
+              font-sans text-[12px] font-normal
+              tracking-[0.02em] text-text-body
+              outline-none [color-scheme:light]
+            "
+          />
+        </label>
+
+        <label
+          className="
+            flex min-h-[78px] items-center gap-5
+            border-b border-black/10 py-3
+            sm:pl-6
+            lg:min-h-[96px] lg:border-r lg:border-b-0
+            lg:px-7
+          "
+        >
+          <span className="shrink-0 text-[10px] font-semibold tracking-[0.13em]">
+            {t("checkOut")}
+          </span>
+          <input
+            type="date"
+            name="checkout"
+            min={checkIn || today}
+            value={checkOut}
+            onChange={(event) => {
+              setCheckOut(event.target.value);
+              setError("");
+            }}
+            className="
+              min-w-0 flex-1 bg-transparent
+              font-sans text-[12px] font-normal
+              tracking-[0.02em] text-text-body
+              outline-none [color-scheme:light]
+            "
+          />
+        </label>
+
+        <div
+          className="
+            flex min-h-[78px] items-center justify-between
+            border-b border-r border-black/10 py-3 pr-3
+            sm:px-5
+            lg:min-h-[96px] lg:border-b-0
+          "
+        >
+          <span className="text-[10px] font-semibold tracking-[0.13em]">
+            {t("adults")}
+          </span>
+          <div className="flex items-center gap-1">
+            <CounterButton
+              label={t("decreaseAdults")}
+              disabled={adults <= MIN_ADULTS}
+              onClick={() =>
+                setAdults((current) =>
+                  Math.max(MIN_ADULTS, current - 1)
+                )
+              }
+            >
+              −
+            </CounterButton>
+            <output
+              aria-label={t("adultCount", { count: adults })}
+              className="w-6 text-center text-[13px] tabular-nums"
+            >
+              {adults}
+            </output>
+            <CounterButton
+              label={t("increaseAdults")}
+              disabled={adults >= MAX_GUESTS}
+              onClick={() =>
+                setAdults((current) =>
+                  Math.min(MAX_GUESTS, current + 1)
+                )
+              }
+            >
+              +
+            </CounterButton>
+          </div>
+        </div>
+
+        <div
+          className="
+            flex min-h-[78px] items-center justify-between
+            border-b border-black/10 py-3 pl-3
+            sm:px-5
+            lg:min-h-[96px] lg:border-r lg:border-b-0
+          "
+        >
+          <span className="text-[10px] font-semibold tracking-[0.13em]">
+            {t("children")}
+          </span>
+          <div className="flex items-center gap-1">
+            <CounterButton
+              label={t("decreaseChildren")}
+              disabled={children <= 0}
+              onClick={() => {
+                const next = Math.max(0, children - 1);
+                setChildren(next);
+                setChildAges((ages) => ages.slice(0, next));
+                setError("");
+              }}
+            >
+              −
+            </CounterButton>
+            <output
+              aria-label={t("childCount", { count: children })}
+              className="w-6 text-center text-[13px] tabular-nums"
+            >
+              {children}
+            </output>
+            <CounterButton
+              label={t("increaseChildren")}
+              disabled={children >= MAX_GUESTS}
+              onClick={() => {
+                if (children >= MAX_GUESTS) return;
+                setChildren(children + 1);
+                setChildAges((ages) => [...ages, ""]);
+                setError("");
+              }}
+            >
+              +
+            </CounterButton>
+          </div>
+        </div>
+
+        {children > 0 && (
+          <fieldset
+            className="
+              flex flex-wrap items-center gap-x-5 gap-y-3
+              border-t border-black/10 py-4
+              sm:col-span-2 lg:col-span-5 lg:px-7
+            "
+          >
+            <legend className="sr-only">{t("childAges")}</legend>
+            <span
+              aria-hidden="true"
+              className="text-[10px] font-semibold tracking-[0.13em]"
+            >
+              {t("childAges")}
+            </span>
+
+            {childAges.map((age, index) => (
+              <label key={index} className="flex items-center gap-2">
+                <span className="text-[10px] text-text-body">
+                  {t("childAge", { number: index + 1 })}
+                </span>
+                <select
+                  value={age}
+                  onChange={(event) => {
+                    const nextAge = event.target.value;
+                    setChildAges((current) =>
+                      current.map((item, itemIndex) =>
+                        itemIndex === index ? nextAge : item
+                      )
+                    );
+                    setError("");
+                  }}
+                  className="
+                    min-h-9 border border-black/15 bg-transparent
+                    px-3 text-[11px] text-brand-dark outline-none
+                    focus:border-[#a98656]
+                  "
+                >
+                  <option value="">—</option>
+                  {CHILD_AGES.map((childAge) => (
+                    <option key={childAge} value={childAge}>
+                      {childAge}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </fieldset>
+        )}
+
+        <div
+          className="
+            flex min-h-[88px] flex-col justify-center py-4
+            sm:col-span-2 lg:col-span-1
+            lg:min-h-[96px] lg:pl-8
+          "
+        >
+          <button
+            type="submit"
+            className="
+              group inline-flex min-h-[48px] w-full
+              items-center justify-between gap-5
+              border border-[#a98656]
+              bg-transparent px-4 py-3
+              text-[10px] font-semibold tracking-[0.15em]
+              text-[#8a693d]
+              transition-colors duration-200
+              hover:bg-[#a98656] hover:text-white
+              focus-visible:outline-[#8a693d]
+              motion-reduce:transition-none max-w-[220px]
+            "
+          >
+            <span>{t("submit")}</span>
+            <span
+              aria-hidden="true"
+              className="text-[16px] transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"
+            >
+              ↗
+            </span>
+          </button>
+
+          {error && (
+            <p
+              role="alert"
+              className="mt-2 text-[10px] leading-relaxed text-red-800"
+            >
+              {error}
+            </p>
+          )}
+        </div>
+      </form>
+    </section>
+  );
+}

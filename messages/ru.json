@@ -44,6 +44,26 @@
   }
 },
 
+"ReservationWidget": {
+  "label": "Быстрое бронирование",
+  "checkIn": "ЗАЕЗД",
+  "checkOut": "ВЫЕЗД",
+  "adults": "ВЗРОСЛЫЕ",
+  "children": "ДЕТИ",
+  "submit": "ЗАБРОНИРОВАТЬ",
+  "decreaseAdults": "Уменьшить количество взрослых",
+  "increaseAdults": "Увеличить количество взрослых",
+  "decreaseChildren": "Уменьшить количество детей",
+  "increaseChildren": "Увеличить количество детей",
+  "adultCount": "Взрослых: {count}",
+  "childCount": "Детей: {count}",
+  "childAges": "ВОЗРАСТ ДЕТЕЙ",
+  "childAge": "Ребёнок {number}",
+  "childAgeError": "Укажите возраст каждого ребёнка.",
+  "datePairError": "Выберите даты заезда и выезда.",
+  "dateOrderError": "Дата выезда должна быть позже даты заезда."
+},
+
 "Footer": {
   "tagline": "Собственный мир",
   "taglineSecond": "в сердце природы.",

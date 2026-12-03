@@ -10,3 +10,32 @@ export function getReservationUrl(locale: string): string {
 
   return siteConfig.reservation.urls[validLocale];
 }
+
+type ReservationSearch = {
+  checkIn?: string;
+  checkOut?: string;
+  adults: number;
+  children: number;
+  childAges?: number[];
+};
+
+export function buildReservationUrl(
+  locale: string,
+  search: ReservationSearch
+): string {
+  const url = new URL(getReservationUrl(locale));
+
+  if (search.checkIn && search.checkOut) {
+    url.searchParams.set("checkin", search.checkIn);
+    url.searchParams.set("checkout", search.checkOut);
+  }
+
+  url.searchParams.set("adult", String(search.adults));
+  url.searchParams.set("child", String(search.children));
+
+  if (search.childAges?.length) {
+    url.searchParams.set("ChildAges", search.childAges.join("+"));
+  }
+
+  return url.toString();
+}

@@ -44,6 +44,26 @@
   }
 },
 
+"ReservationWidget": {
+  "label": "Quick reservation",
+  "checkIn": "CHECK-IN",
+  "checkOut": "CHECK-OUT",
+  "adults": "ADULTS",
+  "children": "CHILDREN",
+  "submit": "BOOK NOW",
+  "decreaseAdults": "Decrease number of adults",
+  "increaseAdults": "Increase number of adults",
+  "decreaseChildren": "Decrease number of children",
+  "increaseChildren": "Increase number of children",
+  "adultCount": "{count} adults",
+  "childCount": "{count} children",
+  "childAges": "CHILD AGES",
+  "childAge": "Child {number}",
+  "childAgeError": "Please select an age for each child.",
+  "datePairError": "Please select both check-in and check-out dates.",
+  "dateOrderError": "Check-out must be after check-in."
+},
+
 "Footer": {
   "tagline": "A world of your own,",
   "taglineSecond": "in the heart of nature.",

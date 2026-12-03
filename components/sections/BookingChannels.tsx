@@ -18,18 +18,17 @@ type BookingChannelsProps = {
 
 const logoScales: Record<string, string> = {
   booking: "scale-[2.2]",
-  expedia: "scale-[1.9]",
+  expedia: "scale-[2.0]",
   google: "scale-[1.8]",
   tripadvisor: "scale-[1.0]",
-
-  emergingTravel: "scale-100",
-  airbnb: "scale-100",
-  holidayGateTravel: "scale-100",
-  jollytur: "scale-100",
-  namilaTour: "scale-100",
-  ratebeds: "scale-100",
-  tatilbudur: "scale-100",
-  tatilox: "scale-100",
+  emergingTravel: "scale-110",
+  airbnb: "scale-75",
+  holidayGateTravel: "scale-110",
+  jollytur: "scale-85",
+  namilaTour: "scale-90",
+  ratebeds: "scale-85",
+  tatilbudur: "scale-110",
+  tatilox: "scale-125",
 };
 
 export default async function BookingChannels({
@@ -72,7 +71,7 @@ const channels = bookingChannels.filter(
         ${
           isCompact
             ? "py-12 md:py-16"
-            : "py-16 md:py-24 xl:py-28"
+            : "py-12 md:py-16 xl:py-18"
         }
       `}
     >
@@ -80,7 +79,7 @@ const channels = bookingChannels.filter(
         className="
           mx-auto
           w-[calc(100%-40px)]
-          max-w-[1440px]
+          max-w-[1540px]
           
           md:w-[85%]
         "
@@ -286,12 +285,10 @@ const channels = bookingChannels.filter(
     snap-start
     overflow-hidden
 
-    border-r last:border-r-0
-
     ${
       isDark
-        ? "border-white/15 bg-brand-charcoal"
-        : "border-black/15 bg-white"
+        ? "bg-brand-charcoal"
+        : "bg-white"
     }
   `}
 >
@@ -321,11 +318,11 @@ const channels = bookingChannels.filter(
         {showDirectBooking && (
           <div
             className="
-              mt-8 flex flex-col
+              mt-4 flex flex-col
               items-center justify-center gap-3
               text-center
 
-              md:mt-10
+              md:mt-6
               md:flex-row md:gap-5
             "
           >

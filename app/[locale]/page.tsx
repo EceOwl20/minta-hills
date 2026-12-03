@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
 import MainBanner from "@/components/home/MainBanner";
+import ReservationWidget from "@/components/home/ReservationWidget";
 import HighlightsSection from "@/components/home/HighlightsSection";
 import VillasSection from "@/components/home/VillasSection";
 import EscapeSection from "@/components/home/EscapeSection";
@@ -25,6 +26,8 @@ export default async function HomePage({
   return (
     <main id="main">
       <MainBanner />
+
+      <ReservationWidget />
 
       <HighlightsSection />
 

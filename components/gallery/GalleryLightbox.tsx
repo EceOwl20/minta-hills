@@ -134,6 +134,20 @@ export default function GalleryLightbox({
         backdrop:bg-black/95
       "
     >
+      <style>{`
+        @media (min-width: 821px) and (max-height: 1000px) {
+          .gallery-lightbox-overlay {
+            padding-bottom: 24px;
+            padding-top: 24px;
+          }
+
+          .gallery-lightbox-image {
+            height: calc(100dvh - 112px);
+            max-height: calc(100dvh - 112px);
+          }
+        }
+      `}</style>
+
       {/* Lightbox overlay */}
       <div
         onClick={(event) => {
@@ -142,6 +156,8 @@ export default function GalleryLightbox({
           }
         }}
         className="
+          gallery-lightbox-overlay
+
           relative flex h-full w-full
           items-center justify-center
 
@@ -203,6 +219,8 @@ export default function GalleryLightbox({
             loading="eager"
             sizes="(max-width: 1248px) 100vw, 1200px"
             className="
+              gallery-lightbox-image
+
               block min-h-0
 
               h-auto w-auto
