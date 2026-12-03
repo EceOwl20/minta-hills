@@ -66,6 +66,8 @@ export default async function VillasPage({
         ]}
       />
 
+      <BookingChannels />
+
       <ManifestoSection
   namespace="VillasPage.manifesto"
   values={{
@@ -90,8 +92,6 @@ export default async function VillasPage({
 <SeasonsSection variant="villas" />
 
 <DistancesSection variant="villas" />
-
-<BookingChannels />
 
 <ClosingSection variant="villas" />
     </main>

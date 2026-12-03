@@ -57,6 +57,8 @@ export default async function HospitalityPage({
         ]}
       />
 
+       <BookingChannels />
+
       <ManifestoSection namespace="HospitalityPage.manifesto" />
        <PillarsSection />
        <FacilitiesSection showExtendedPoolNote />
@@ -64,8 +66,6 @@ export default async function HospitalityPage({
        <VillaEquipmentSection />
        <DistancesSection />
        <ContactSection />
-
-        <BookingChannels />
         
        <ClosingSection variant="hospitality" />
     </main>

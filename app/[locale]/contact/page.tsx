@@ -36,6 +36,8 @@ export default async function ContactPage({
     >
       <ContactHero />
 
+      <BookingChannels />
+
       <ContactChannels />
 
       <ContactFormSection />
@@ -44,7 +46,7 @@ export default async function ContactPage({
 
       <ContactDistances />
 
-      <BookingChannels />
+      
 
       <ContactClosing />
     </main>

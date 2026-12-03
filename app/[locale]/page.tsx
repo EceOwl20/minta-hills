@@ -29,6 +29,8 @@ export default async function HomePage({
 
       <ReservationWidget />
 
+       <BookingChannels />
+
       <HighlightsSection />
 
       <VillasSection />
@@ -39,7 +41,7 @@ export default async function HomePage({
 
       <GallerySection />
 
-      <BookingChannels />
+     
 
       <BookingSection />
     </main>
