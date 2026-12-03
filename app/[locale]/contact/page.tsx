@@ -11,6 +11,7 @@ import ContactMap from "@/components/contact/ContactMap";
 import ContactDistances from "@/components/contact/ContactDistances";
 import ContactClosing from "@/components/contact/ContactClosing";
 import BookingChannels from "@/components/sections/BookingChannels";
+import ReviewCTA from "@/components/sections/ReviewCTA";
 
 type Props = {
   params: Promise<{
@@ -49,6 +50,8 @@ export default async function ContactPage({
       
 
       <ContactClosing />
+
+      <ReviewCTA />
     </main>
   );
 }

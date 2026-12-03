@@ -1243,6 +1243,17 @@
   "backToHome": "Zur Startseite"
 },
 
+"ReviewCTA": {
+  "eyebrow": "Minta Hills · Gästeerlebnis",
+  "title": "Wenn die Erinnerungen bleiben,",
+  "subtitle": "lassen Sie uns ein paar Worte da.",
+  "description": "Teilen Sie Ihre Erfahrung auf der Plattform, über die Sie Ihren Aufenthalt geplant oder gebucht haben.",
+  "platformLabel": "Teilen Sie Ihre Minta Hills Erfahrung auf {platform} (öffnet in einem neuen Tab)",
+  "sliderLabel": "Plattformen zum Teilen Ihrer Bewertung",
+  "pause": "Automatisches Scrollen pausieren",
+  "play": "Automatisches Scrollen fortsetzen"
+},
+
 "BookingChannels": {
   "sectionLabel": "Buchungs- und Reiseplattformen",
   "eyebrow": "Minta Hills · Digitale Plattformen",

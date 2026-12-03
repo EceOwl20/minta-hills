@@ -10,6 +10,7 @@ import {
   galleryPhotoCount,
 } from "@/data/gallery";
 import BookingChannels from "@/components/sections/BookingChannels";
+import ReviewCTA from "@/components/sections/ReviewCTA";
 
 type Props = {
   params: Promise<{
@@ -50,6 +51,8 @@ export default async function GalleryPage({
       </GalleryContent>
 
       <BookingChannels />
+
+      <ReviewCTA />
     </main>
   );
 }

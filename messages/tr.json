@@ -1242,6 +1242,17 @@
   "backToHome": "Ana sayfaya dön"
 },
 
+"ReviewCTA": {
+  "eyebrow": "Minta Hills · Misafir Deneyimi",
+  "title": "Anılarınız burada kaldıysa,",
+  "subtitle": "birkaç sözünüz de kalsın.",
+  "description": "Deneyiminizi konaklamanızı planladığınız veya rezervasyon yaptığınız platformda paylaşabilirsiniz.",
+  "platformLabel": "Minta Hills deneyiminizi {platform} üzerinde paylaşın (yeni sekme)",
+  "sliderLabel": "Yorum paylaşabileceğiniz platformlar",
+  "pause": "Kaydırmayı durdur",
+  "play": "Kaydırmayı başlat"
+},
+
 "BookingChannels": {
   "sectionLabel": "Rezervasyon ve seyahat platformları",
   "eyebrow": "Minta Hills · Dijital Platformlar",

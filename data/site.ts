@@ -41,4 +41,5 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/mintahillskemer/",
     whatsapp: "https://wa.me/902422120294",
   },
+
 } as const;

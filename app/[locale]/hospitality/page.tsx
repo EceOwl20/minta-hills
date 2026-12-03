@@ -13,6 +13,7 @@ import DistancesSection from "@/components/sections/DistancesSection";
 import ContactSection from "@/components/hospitality/ContactSection";
 import ClosingSection from "@/components/sections/ClosingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
+import ReviewCTA from "@/components/sections/ReviewCTA";
 
 type Props = {
   params: Promise<{
@@ -68,6 +69,8 @@ export default async function HospitalityPage({
        <ContactSection />
         
        <ClosingSection variant="hospitality" />
+
+       <ReviewCTA />
     </main>
   );
 }

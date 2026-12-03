@@ -1242,6 +1242,17 @@
   "backToHome": "Back to home"
 },
 
+"ReviewCTA": {
+  "eyebrow": "Minta Hills · Guest Experience",
+  "title": "If the memories stayed with you,",
+  "subtitle": "leave a few words with us.",
+  "description": "Share your experience on the platform where you planned or booked your stay.",
+  "platformLabel": "Share your Minta Hills experience on {platform} (opens in a new tab)",
+  "sliderLabel": "Platforms where you can share your review",
+  "pause": "Pause autoplay",
+  "play": "Resume autoplay"
+},
+
 "BookingChannels": {
   "sectionLabel": "Booking and travel platforms",
   "eyebrow": "Minta Hills · Digital Platforms",
