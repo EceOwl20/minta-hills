@@ -1,0 +1,84 @@
+# Minta Hills
+
+> Minta Hills is a boutique retreat of eight private villas set among orange groves at the foothills of the Taurus Mountains in Kemer, Antalya. Website information is available in Turkish, English, German and Russian.
+
+Base URL: https://mintahills.com/
+
+The property spans 20,000 m² of natural surroundings. Each villa offers 145 m² of living space, three bedrooms, a fully equipped kitchen, three balconies and accommodation for up to six guests. The property includes a shared swimming pool and cafeteria.
+
+## Türkçe
+
+Türkçe temel sayfalar, tesis bilgileri ve Kemer gezi rehberleri.
+
+- [Ana sayfa](tr/): Minta Hills'e, villalara ve Kemer'deki konuma genel bakış.
+- [Hikayemiz](tr/hikayemiz): Markanın yaklaşımı ve villa tatili anlayışı.
+- [Ayrıcalıklar](tr/ayricaliklar): Havuz, kafeterya, dört mevsim konfor ve tesis olanakları.
+- [Deneyimler](tr/deneyimler): Kemer çevresindeki doğa, tarih, deniz ve aktivite önerileri.
+- [Villalar](tr/villalar): Villaların planı, odaları, donanımı ve konaklama kapasitesi.
+- [Galeri](tr/galeri): Villalar, bahçe, havuz ve ortak alanların fotoğrafları.
+- [Journal](tr/blog): Kemer gezi rehberleri ve villa tatili yazıları.
+- [İletişim](tr/iletisim): Adres, telefon, WhatsApp, e-posta ve konum bilgileri.
+- [Çıralı, Yanartaş ve Olympos gezi rehberi](tr/blog/cirali-yanartas-olympos-gezi-rehberi): Doğa ve tarihi birleştiren bir günlük rota.
+- [Tahtalı Dağı ve Olympos Teleferik rehberi](tr/blog/tahtali-dagi-olympos-teleferik-rehberi): Zirve ziyareti için hava, kıyafet ve zamanlama önerileri.
+- [Phaselis Antik Kenti gezi rehberi](tr/blog/phaselis-antik-kenti-gezi-rehberi): Koylar, kalıntılar ve ziyaret hazırlıkları.
+- [Kemer'de villa tatili rehberi](tr/blog/kemer-villa-tatili-rehberi): Villa seçerken konum, mahremiyet ve donanım için kontrol listesi.
+- [Kemer'de gezilecek yerler](tr/blog/kemer-gezilecek-yerler-gezi-rehberi): Doğa, tarih ve deniz odaklı Kemer rotaları.
+
+## English
+
+English pages covering the property, its facilities and Kemer travel guides.
+
+- [Home](en/): An overview of Minta Hills, its villas and its Kemer location.
+- [Our story](en/our-story): The brand's story and approach to villa holidays.
+- [Privileges](en/privileges): The pool, cafeteria, year-round comfort and property amenities.
+- [Experiences](en/experiences): Nature, history, sea and activity ideas around Kemer.
+- [Villas](en/villas): Villa layout, rooms, equipment and guest capacity.
+- [Gallery](en/gallery): Photos of the villas, garden, pool and shared areas.
+- [Journal](en/blog): Kemer travel guides and villa holiday articles.
+- [Contact](en/contact): Address, phone, WhatsApp, email and location details.
+- [Çıralı, Yanartaş and Olympos travel guide](en/blog/cirali-yanartas-olympos-travel-guide): A one-day route combining nature and history.
+- [Tahtalı Mountain and Olympos Cable Car guide](en/blog/tahtali-mountain-olympos-cable-car-guide): Weather, clothing and timing advice for a summit visit.
+- [Phaselis Ancient City travel guide](en/blog/phaselis-ancient-city-travel-guide): Bays, ruins and practical visit preparation.
+- [Kemer villa holiday guide](en/blog/kemer-villa-holiday-guide): A checklist covering location, privacy, living space and booking details.
+- [Things to do in Kemer](en/blog/things-to-do-in-kemer-travel-guide): Kemer itineraries focused on nature, history and the sea.
+
+## Deutsch
+
+Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
+
+- [Startseite](de/): Überblick über Minta Hills, die Villen und die Lage in Kemer.
+- [Unsere Geschichte](de/unsere-geschichte): Die Geschichte der Marke und ihr Verständnis von Villenurlaub.
+- [Vorteile](de/vorteile): Pool, Cafeteria, ganzjähriger Komfort und Ausstattung der Anlage.
+- [Erlebnisse](de/erlebnisse): Ideen für Natur, Geschichte, Meer und Aktivitäten rund um Kemer.
+- [Villen](de/villen): Grundriss, Zimmer, Ausstattung und Gästekapazität der Villen.
+- [Galerie](de/galerie): Fotos der Villen, des Gartens, des Pools und der Gemeinschaftsbereiche.
+- [Journal](de/blog): Reiseführer für Kemer und Beiträge zum Villenurlaub.
+- [Kontakt](de/kontakt): Adresse, Telefon, WhatsApp, E-Mail und Standortinformationen.
+- [Reiseführer für Çıralı, Yanartaş und Olympos](de/blog/cirali-yanartas-olympos-reisefuehrer): Eine Tagesroute, die Natur und Geschichte verbindet.
+- [Tahtalı-Berg und Olympos-Seilbahn](de/blog/tahtali-berg-olympos-seilbahn-reisefuehrer): Tipps zu Wetter, Kleidung und Besuchszeit für den Gipfel.
+- [Reiseführer zur antiken Stadt Phaselis](de/blog/phaselis-antike-stadt-reisefuehrer): Buchten, Ruinen und praktische Besuchsvorbereitung.
+- [Reiseführer für Villenurlaub in Kemer](de/blog/kemer-villenurlaub-reisefuehrer): Checkliste zu Lage, Privatsphäre, Wohnraum und Buchungsdetails.
+- [Sehenswürdigkeiten in Kemer](de/blog/kemer-sehenswuerdigkeiten-reisefuehrer): Routen mit Schwerpunkt auf Natur, Geschichte und Meer.
+
+## Русский
+
+Русскоязычные страницы о комплексе, его удобствах и путеводители по Кемеру.
+
+- [Главная](ru/): Обзор Minta Hills, вилл и расположения в Кемере.
+- [О нас](ru/o-nas): История бренда и подход к отдыху на вилле.
+- [Преимущества](ru/privilegii): Бассейн, кафетерий, круглогодичный комфорт и удобства комплекса.
+- [Впечатления](ru/vpechatleniya): Идеи для знакомства с природой, историей, морем и активностями Кемера.
+- [Виллы](ru/villy): Планировка, комнаты, оснащение и вместимость вилл.
+- [Галерея](ru/galereya): Фотографии вилл, сада, бассейна и общих зон.
+- [Журнал](ru/blog): Путеводители по Кемеру и статьи об отдыхе на вилле.
+- [Контакты](ru/kontakty): Адрес, телефон, WhatsApp, электронная почта и местоположение.
+- [Путеводитель по Чиралы, Янарташу и Олимпосу](ru/blog/cirali-yanartas-olympos-putevoditel): Однодневный маршрут, объединяющий природу и историю.
+- [Гора Тахталы и канатная дорога Олимпос](ru/blog/tahtali-olympos-kanatnaya-doroga): Советы по погоде, одежде и времени посещения вершины.
+- [Путеводитель по античному городу Фаселис](ru/blog/phaselis-putevoditel): Бухты, руины и практическая подготовка к посещению.
+- [Отдых на вилле в Кемере](ru/blog/otdyh-na-ville-v-kemere): Список критериев по расположению, приватности, жилому пространству и бронированию.
+- [Что посмотреть в Кемере](ru/blog/kemer-dostoprimechatelnosti-putevoditel): Маршруты по природе, историческим местам и побережью.
+
+## Site resources
+
+- [XML sitemap](sitemap.xml): Complete list of localized, indexable pages.
+
