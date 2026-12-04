@@ -1255,9 +1255,9 @@
 
 "BookingChannels": {
   "sectionLabel": "Booking and travel platforms",
-  "eyebrow": "Minta Hills · Digital Platforms",
-  "title": "More ways to",
-  "subtitle": "discover us.",
+  "eyebrow": "Minta Hills · Booking Platforms",
+"title": "Our discovery and",
+"subtitle": "booking platforms.",
   "description": "Discover Minta Hills across travel platforms, explore guest experiences and plan your next stay.",
   "visitPlatform": "Discover Minta Hills on {platform} (opens in a new tab)",
   "directBookingNote": "Prefer to plan your holiday directly with us?",

@@ -1255,9 +1255,9 @@
 
 "BookingChannels": {
   "sectionLabel": "Rezervasyon ve seyahat platformları",
-  "eyebrow": "Minta Hills · Dijital Platformlar",
-  "title": "Bizi keşfedebileceğiniz",
-  "subtitle": "platformlar.",
+ "eyebrow": "Minta Hills · Rezervasyon Platformları",
+"title": "Keşif ve rezervasyon",
+"subtitle": "platformlarımız.",
   "description": "Minta Hills'i farklı seyahat platformlarında keşfedin, misafir deneyimlerini inceleyin ve konaklamanızı planlayın.",
   "visitPlatform": "Minta Hills'i {platform} üzerinden keşfedin (yeni sekme)",
   "directBookingNote": "Tatilinizi doğrudan bizimle planlamak ister misiniz?",
