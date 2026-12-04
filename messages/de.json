@@ -1268,5 +1268,24 @@
 "sliderLabel": "Reise- und Buchungsplattformen",
 "pause": "Automatischen Bildlauf anhalten",
 "play": "Automatischen Bildlauf fortsetzen"
+},
+
+"VirtualTourSection": {
+  "sectionLabel": "Minta Hills 360-Grad-Rundgang",
+  "eyebrow": "Minta Hills · 360° Rundgang",
+  "title": "Entdecken Sie uns",
+  "subtitle": "vor Ihrem Urlaub.",
+  "start": "Virtuellen Rundgang starten",
+  "close": "Virtuellen Rundgang schließen",
+  "openExternal": "Rundgang in neuem Tab öffnen",
+  "experienceLabel": "360° interaktives Erlebnis",
+  "externalNotice": "Beim Start des Rundgangs werden externe Inhalte von Kuula geladen.",
+  "tours": {
+    "garden": {
+      "title": "Minta Hills im 360°-Panorama",
+  "description": "Entdecken Sie die eleganten Innenräume, die Architektur, die grünen Gärten und die Wohnbereiche der Minta Hills Villen in Kemer, Antalya, bei einem virtuellen 360°-Rundgang. Erleben Sie die Atmosphäre von Minta Hills bereits vor Ihrem Urlaub.",
+      "imageAlt": "Außenansicht der Minta Hills Villen und Gartenanlagen in Kemer"
+    }
+  }
 }
 }

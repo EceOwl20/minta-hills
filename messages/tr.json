@@ -1267,5 +1267,24 @@
 "sliderLabel": "Seyahat ve rezervasyon platformları",
 "pause": "Kaydırmayı durdur",
 "play": "Kaydırmayı başlat"
+},
+
+"VirtualTourSection": {
+  "sectionLabel": "Minta Hills 360 derece sanal tur",
+  "eyebrow": "Minta Hills · 360° Sanal Tur",
+  "title": "Tatiliniz başlamadan",
+  "subtitle": "bizi keşfedin.",
+  "start": "Sanal turu başlat",
+  "close": "Sanal turu kapat",
+  "openExternal": "Turu yeni sekmede aç",
+  "experienceLabel": "360° interaktif keşif",
+  "externalNotice": "Turu başlattığınızda Kuula'nın harici içeriği yüklenir.",
+  "tours": {
+    "garden": {
+       "title": "Minta Hills'e 360° genel bakış",
+  "description": "Antalya Kemer'deki Minta Hills villalarının zarif iç mekânlarını, dış mimarisini, yemyeşil bahçelerini ve yaşam alanlarını 360° sanal tur ile keşfedin. Tatiliniz başlamadan Minta Hills atmosferini yakından deneyimleyin.",
+      "imageAlt": "Kemer Minta Hills villalarının dış mimarisi ve bahçe alanları"
+    }
+  }
 }
 }

@@ -10,6 +10,8 @@ import GallerySection from "@/components/home/GallerySection";
 import BookingSection from "@/components/home/BookingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import ReviewCTA2 from "@/components/sections/ReviewCTA2";
+import VirtualTourSection from "@/components/sections/VirtualTourSection";
 
 type Props = {
   params: Promise<{
@@ -42,11 +44,13 @@ export default async function HomePage({
 
       <GallerySection />
 
-     
+     <VirtualTourSection />
 
       <BookingSection />
 
       <ReviewCTA />
+
+      {/* <ReviewCTA2 /> */}
     </main>
   );
 }
