@@ -738,6 +738,11 @@
   },
   "guestUnit": "GUESTS",
   "total": "TOTAL ACCOMMODATION CAPACITY"
+},
+"guides": {
+  "eyebrow": "STAY GUIDES",
+  "title": "Get to know your villa and plan your booking.",
+  "description": "Take a closer look at the layout of the Minta Hills villas, then plan your dates, guest numbers and booking steps with confidence."
 }
 },
 

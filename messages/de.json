@@ -739,6 +739,11 @@
   },
   "guestUnit": "PERSONEN",
   "total": "GESAMTE BEHERBERGUNGSKAPAZITÄT"
+},
+"guides": {
+  "eyebrow": "REISEFÜHRER FÜR IHREN AUFENTHALT",
+  "title": "Lernen Sie Ihre Villa kennen und planen Sie Ihre Buchung.",
+  "description": "Sehen Sie sich die Aufteilung der Minta Hills Villen genauer an und planen Sie anschließend Reisedaten, Gästezahl und Buchungsschritte."
 }
 },
 

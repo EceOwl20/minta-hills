@@ -17,6 +17,9 @@ import DistancesSection from "@/components/sections/DistancesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import VillaGuidesSection from "@/components/villas/VillaGuidesSection";
+import type { BlogLocale } from "@/data/blog";
+import { getBlogPostSummaries } from "@/lib/blog";
 
 type Props = {
   params: Promise<{
@@ -35,6 +38,14 @@ export default async function VillasPage({
     locale,
     namespace: "VillasPage.hero",
   });
+
+  const guidePosts = (
+    await getBlogPostSummaries(locale as BlogLocale)
+  ).filter(
+    (post) =>
+      post.id === "mintaHillsVillas" ||
+      post.id === "villaRentalBooking"
+  );
 
   return (
     <main id="main">
@@ -93,6 +104,8 @@ export default async function VillasPage({
 <SeasonsSection variant="villas" />
 
 <DistancesSection variant="villas" />
+
+<VillaGuidesSection posts={guidePosts} />
 
 <ClosingSection variant="villas" />
 

@@ -739,6 +739,11 @@
   },
   "guestUnit": "KİŞİ",
   "total": "TOPLAM KONAKLAMA KAPASİTESİ"
+},
+"guides": {
+  "eyebrow": "KONAKLAMA REHBERLERİ",
+  "title": "Villanızı tanıyın, rezervasyonunuzu planlayın.",
+  "description": "Minta Hills villalarının yerleşimini yakından inceleyin; tarih, misafir sayısı ve rezervasyon adımlarını doğru şekilde planlayın."
 }
 },
 
