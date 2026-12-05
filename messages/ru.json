@@ -208,6 +208,15 @@
   "whatsapp": "Свяжитесь с нами через WhatsApp",
   "liveChat": "Открыть онлайн-чат"
 },
+"ConnexeaseChat": {
+  "header": "Чем мы можем вам помочь?",
+  "greeting": "Здравствуйте! Чем мы можем вам помочь?",
+  "inputPlaceholder": "Введите сообщение...",
+  "send": "Отправить",
+  "conversations": "Мои диалоги",
+  "you": "Вы",
+  "newConversation": "Новый диалог"
+},
 
 "AboutPage": {
   "hero": {

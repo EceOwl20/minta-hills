@@ -208,6 +208,15 @@
   "whatsapp": "Kontaktieren Sie uns über WhatsApp",
   "liveChat": "Live-Chat öffnen"
 },
+"ConnexeaseChat": {
+  "header": "Wie können wir Ihnen helfen?",
+  "greeting": "Hallo! Wie können wir Ihnen helfen?",
+  "inputPlaceholder": "Schreiben Sie eine Nachricht...",
+  "send": "Senden",
+  "conversations": "Meine Unterhaltungen",
+  "you": "Sie",
+  "newConversation": "Neue Unterhaltung"
+},
 
 "AboutPage": {
   "hero": {

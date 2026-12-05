@@ -208,6 +208,15 @@
   "whatsapp": "WhatsApp üzerinden iletişime geçin",
   "liveChat": "Canlı sohbeti aç"
 },
+"ConnexeaseChat": {
+  "header": "Size nasıl yardımcı olabiliriz?",
+  "greeting": "Merhaba! Size nasıl yardımcı olabiliriz?",
+  "inputPlaceholder": "Mesajınızı yazın...",
+  "send": "Gönder",
+  "conversations": "Görüşmelerim",
+  "you": "Siz",
+  "newConversation": "Yeni görüşme"
+},
 
 "AboutPage": {
   "hero": {

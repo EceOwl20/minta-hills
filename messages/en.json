@@ -209,6 +209,15 @@
   "whatsapp": "Contact us on WhatsApp",
   "liveChat": "Open live chat"
 },
+"ConnexeaseChat": {
+  "header": "How can we help?",
+  "greeting": "Hello! How may we help you?",
+  "inputPlaceholder": "Type a message...",
+  "send": "Send",
+  "conversations": "My conversations",
+  "you": "You",
+  "newConversation": "New conversation"
+},
 
 "AboutPage": {
   "hero": {

@@ -72,7 +72,7 @@ export default async function LocaleLayout({
           <FloatingActions />
           <CookieConsent />
           <GoogleTagManager />
-          <ConnexeaseLiveChat />
+          <ConnexeaseLiveChat locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>
