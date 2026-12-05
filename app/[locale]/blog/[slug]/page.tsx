@@ -14,9 +14,13 @@ import { routing } from "@/i18n/routing";
 import ArticleHeader from "@/components/blog/ArticleHeader";
 import ArticleCover from "@/components/blog/ArticleCover";
 import ArticleContent from "@/components/blog/ArticleContent";
+import CommercialArticleIntro from "@/components/blog/CommercialArticleIntro";
+import CommercialBlogContent, {
+  isCommercialBlogPostId,
+} from "@/components/blog/CommercialBlogContent";
 import JsonLd from "@/components/common/JsonLd";
-import VillaRentalCta from "@/components/villas/VillaRentalCta";
-import { rentalGuideCtaContent } from "@/data/villaCommercialContent";
+import { commercialBlogRental } from "@/data/commercialBlogRental";
+import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 
 import {
   getBlogPostDetail,
@@ -115,6 +119,12 @@ export default async function BlogDetailPage({
     post,
     homeLabel: t("breadcrumbs.home"),
     blogLabel: t("breadcrumbs.blog"),
+    faqs:
+      post.id === "villaRentalBooking"
+        ? commercialBlogRental[locale].faqs
+        : post.id === "mintaHillsVillas"
+          ? commercialBlogVilla[locale].faqs
+          : undefined,
   });
 
   return (
@@ -125,18 +135,38 @@ export default async function BlogDetailPage({
       <JsonLd data={jsonLd} />
 
       <article>
-        <ArticleHeader post={post} />
-
-        <ArticleCover post={post} />
-
-        <ArticleContent
-          postId={post.id}
-          locale={locale}
+        <ArticleHeader
+          post={post}
+          description={
+            isCommercialBlogPostId(post.id) ? (
+              <CommercialArticleIntro
+                postId={post.id}
+                locale={locale}
+              />
+            ) : undefined
+          }
         />
 
-        <VillaRentalCta
-          content={rentalGuideCtaContent[locale]}
-        />
+        {post.id !== "mintaHillsVillas" && (
+          <ArticleCover post={post} />
+        )}
+
+        {isCommercialBlogPostId(post.id) ? (
+          <CommercialBlogContent
+            postId={post.id}
+            locale={locale}
+            cover={
+              post.id === "mintaHillsVillas" ? (
+                <ArticleCover post={post} />
+              ) : undefined
+            }
+          />
+        ) : (
+          <ArticleContent
+            postId={post.id}
+            locale={locale}
+          />
+        )}
       </article>
     </main>
   );

@@ -858,6 +858,16 @@
 },
 
 "BlogPosts": {
+  "villaRentalBooking": {
+    "title": "Eine Villa bei Minta Hills in Kemer mieten",
+    "excerpt": "Wählen Sie Reisedaten und Gästezahl, prüfen Sie die aktuellen Zahlungsbedingungen und folgen Sie den Schritten bis zur Buchungsbestätigung.",
+    "imageAlt": "Minta Hills Villen, Garten und gemeinsamer Pool"
+  },
+  "mintaHillsVillas": {
+    "title": "Die Villen von Minta Hills in Kemer",
+    "excerpt": "Sehen Sie sich Grundriss, Balkone, Gemeinschaftspool und die Lage einer Villa bei Kemer genauer an.",
+    "imageAlt": "Minta Hills Villa mit Balkonen und Garten"
+  },
   "ciraliYanartasOlympos": {
   "title": "Çıralı, Yanartaş und Olympos: Eine Tagesroute durch Natur und Geschichte",
   "excerpt": "Ein Reiseführer, der einen ruhigen Strand, eine antike Stadt und natürliche Flammen bei Nacht auf einer Route verbindet.",

@@ -857,6 +857,16 @@
 },
 
 "BlogPosts": {
+  "villaRentalBooking": {
+    "title": "Kemer’de Minta Hills villası nasıl kiralanır?",
+    "excerpt": "Tarihlerinizi ve kişi sayısını doğru seçin; güncel ödeme koşullarını inceleyerek rezervasyon teyidine kadar olan adımları takip edin.",
+    "imageAlt": "Minta Hills villaları, bahçe ve ortak yüzme havuzu"
+  },
+  "mintaHillsVillas": {
+    "title": "Kemer’de Minta Hills villaları",
+    "excerpt": "Bir villanın oda düzenini, balkonlarını, ortak havuzunu ve Kemer çevresindeki konumunu yakından inceleyin.",
+    "imageAlt": "Minta Hills villa cephesi, balkonları ve bahçesi"
+  },
   "ciraliYanartasOlympos": {
   "title": "Çıralı, Yanartaş ve Olympos: Bir Günlük Doğa ve Tarih Rotası",
   "excerpt": "Sakin sahil, antik kent ve gece görülen doğal alevleri aynı rotada planlama rehberi.",

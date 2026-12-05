@@ -32,12 +32,6 @@ export const routing = defineRouting({
       de: "/villen",
       ru: "/villy",
     },
-    "/villas/rent-and-book": {
-      tr: "/villalar/kemerde-villa-kiralama-ve-rezervasyon",
-      en: "/villas/rent-and-book-a-villa-in-kemer",
-      de: "/villen/eine-villa-in-kemer-mieten-und-buchen",
-      ru: "/villy/arenda-i-bronirovanie-villy-v-kemere",
-    },
     "/gallery": {
       tr: "/galeri",
       en: "/gallery",

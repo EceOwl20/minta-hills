@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { formatBlogDate } from "@/lib/formatDate";
@@ -7,10 +8,12 @@ import type { BlogPostSummary } from "@/lib/blog";
 
 type Props = {
   post: BlogPostSummary;
+  description?: ReactNode;
 };
 
 export default async function ArticleHeader({
   post,
+  description,
 }: Props) {
   const t = await getTranslations("BlogDetailPage");
 
@@ -100,7 +103,7 @@ export default async function ArticleHeader({
           md:mt-7 text-[#65635d]
         "
       >
-        {post.excerpt}
+        {description ?? post.excerpt}
       </p>
     </header>
   );

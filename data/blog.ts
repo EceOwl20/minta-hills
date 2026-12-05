@@ -4,6 +4,8 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "villaRentalBooking"
+  | "mintaHillsVillas"
   | "ciraliYanartasOlympos"
   | "tahtaliCableCar"
   | "phaselisGuide"
@@ -20,6 +22,30 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+    id: "villaRentalBooking",
+    slugs: {
+      tr: "kemerde-villa-kiralama-ve-rezervasyon",
+      en: "rent-and-book-a-villa-in-kemer",
+      de: "eine-villa-in-kemer-mieten-und-buchen",
+      ru: "arenda-i-bronirovanie-villy-v-kemere",
+    },
+    image: "/images/exteriors/villa-night.jpg",
+    publishedAt: "2026-12-05",
+    status: "published",
+  },
+  {
+    id: "mintaHillsVillas",
+    slugs: {
+      tr: "kemerde-minta-hills-villalari",
+      en: "villas-at-minta-hills-in-kemer",
+      de: "villen-von-minta-hills-in-kemer",
+      ru: "villy-minta-hills-v-kemere",
+    },
+    image: "/images/exteriors/villa-1.jpg",
+    publishedAt: "2026-12-04",
+    status: "published",
+  },
   {
     id: "ciraliYanartasOlympos",
     slugs: {

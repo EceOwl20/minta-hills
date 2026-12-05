@@ -8,6 +8,8 @@ import {
   type StaticAppPathname,
 } from "@/i18n/routing";
 import { siteConfig } from "@/data/site";
+import { commercialBlogRental } from "@/data/commercialBlogRental";
+import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 
 import type {
   BlogLocale,
@@ -149,6 +151,21 @@ type BlogArticleMetadataProps = {
   config: BlogPostConfig;
 };
 
+function getCommercialArticleSeo(
+  locale: BlogLocale,
+  postId: BlogPostSummary["id"]
+) {
+  if (postId === "villaRentalBooking") {
+    return commercialBlogRental[locale];
+  }
+
+  if (postId === "mintaHillsVillas") {
+    return commercialBlogVilla[locale];
+  }
+
+  return undefined;
+}
+
 export function buildBlogArticleMetadata({
   locale,
   post,
@@ -159,7 +176,16 @@ export function buildBlogArticleMetadata({
     config
   );
 
-  const title = `${post.title} | ${siteConfig.name}`;
+  const commercialSeo = getCommercialArticleSeo(
+    locale,
+    post.id
+  );
+
+  const title =
+    commercialSeo?.seoTitle ??
+    `${post.title} | ${siteConfig.name}`;
+  const description =
+    commercialSeo?.metaDescription ?? post.excerpt;
 
   const image = new URL(
     post.image,
@@ -170,13 +196,13 @@ export function buildBlogArticleMetadata({
     title: {
       absolute: title,
     },
-    description: post.excerpt,
+    description,
     alternates,
 
     openGraph: {
       type: "article",
       title,
-      description: post.excerpt,
+      description,
       url: alternates.canonical,
       siteName: siteConfig.name,
       locale: openGraphLocales[locale],
@@ -198,7 +224,7 @@ export function buildBlogArticleMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description: post.excerpt,
+      description,
       images: [
         {
           url: image,
@@ -308,6 +334,10 @@ type BlogArticleJsonLdProps = {
   post: BlogPostSummary;
   homeLabel: string;
   blogLabel: string;
+  faqs?: readonly {
+    question: string;
+    answer: string;
+  }[];
 };
 
 export function buildBlogArticleJsonLd({
@@ -315,6 +345,7 @@ export function buildBlogArticleJsonLd({
   post,
   homeLabel,
   blogLabel,
+  faqs,
 }: BlogArticleJsonLdProps) {
   const url = getLocalizedAbsoluteUrl(
     `/blog/${post.slug}`,
@@ -331,6 +362,11 @@ export function buildBlogArticleJsonLd({
     siteConfig.url
   ).toString();
 
+  const commercialSeo = getCommercialArticleSeo(
+    locale,
+    post.id
+  );
+
   return {
     "@context": "https://schema.org",
 
@@ -341,7 +377,8 @@ export function buildBlogArticleJsonLd({
 
         url,
         headline: post.title,
-        description: post.excerpt,
+        description:
+          commercialSeo?.metaDescription ?? post.excerpt,
 
         image: [image],
 
@@ -397,6 +434,23 @@ export function buildBlogArticleJsonLd({
           url,
         },
       ]),
+
+      ...(faqs?.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 }

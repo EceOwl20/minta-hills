@@ -1,8 +1,15 @@
-import type { FaqItem } from "@/data/villaCommercialContent";
+import { Link } from "@/i18n/navigation";
 
 type Props = {
   title: string;
-  items: readonly FaqItem[];
+  items: readonly {
+    question: string;
+    answer: string;
+    answerLink?: {
+      label: string;
+      href: "/contact";
+    };
+  }[];
   id?: string;
 };
 
@@ -43,7 +50,20 @@ export default function FaqSection({
                 </span>
               </summary>
               <p className="max-w-[850px] pb-7 pr-10 text-[14px] leading-[1.9] text-text-body md:text-[15px]">
-                {item.answer}
+                {item.answerLink ? (
+                  <>
+                    {item.answer.split(item.answerLink.label)[0]}
+                    <Link
+                      href={item.answerLink.href}
+                      className="border-b border-current text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none"
+                    >
+                      {item.answerLink.label}
+                    </Link>
+                    {item.answer.split(item.answerLink.label)[1]}
+                  </>
+                ) : (
+                  item.answer
+                )}
               </p>
             </details>
           ))}
