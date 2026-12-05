@@ -15,6 +15,8 @@ import ArticleHeader from "@/components/blog/ArticleHeader";
 import ArticleCover from "@/components/blog/ArticleCover";
 import ArticleContent from "@/components/blog/ArticleContent";
 import JsonLd from "@/components/common/JsonLd";
+import VillaRentalCta from "@/components/villas/VillaRentalCta";
+import { rentalGuideCtaContent } from "@/data/villaCommercialContent";
 
 import {
   getBlogPostDetail,
@@ -130,6 +132,10 @@ export default async function BlogDetailPage({
         <ArticleContent
           postId={post.id}
           locale={locale}
+        />
+
+        <VillaRentalCta
+          content={rentalGuideCtaContent[locale]}
         />
       </article>
     </main>

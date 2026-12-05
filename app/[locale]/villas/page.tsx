@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import {
   getTranslations,
   setRequestLocale,
@@ -17,6 +20,15 @@ import DistancesSection from "@/components/sections/DistancesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import JsonLd from "@/components/common/JsonLd";
+import VillaOverviewSection from "@/components/villas/VillaOverviewSection";
+import FaqSection from "@/components/villas/FaqSection";
+import { routing } from "@/i18n/routing";
+import { villaOverviewContent } from "@/data/villaCommercialContent";
+import {
+  buildCommercialPageJsonLd,
+  buildPageMetadata,
+} from "@/lib/pageSeo";
 
 type Props = {
   params: Promise<{
@@ -24,26 +36,66 @@ type Props = {
   }>;
 };
 
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  const content = villaOverviewContent[locale];
+
+  return buildPageMetadata({
+    pathname: "/villas",
+    locale,
+    title: content.seoTitle,
+    description: content.metaDescription,
+    image: villasHero.image,
+    imageAlt: content.introTitle,
+  });
+}
+
 export default async function VillasPage({
   params,
 }: Props) {
   const { locale } = await params;
 
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
   setRequestLocale(locale);
+
+  const content = villaOverviewContent[locale];
 
   const t = await getTranslations({
     locale,
     namespace: "VillasPage.hero",
   });
 
+  const jsonLd = buildCommercialPageJsonLd({
+    pathname: "/villas",
+    locale,
+    title: content.seoTitle,
+    description: content.metaDescription,
+    breadcrumbs: [
+      { name: t("home"), pathname: "/" },
+      { name: t("current"), pathname: "/villas" },
+    ],
+    faqs: content.faqs,
+  });
+
   return (
     <main id="main">
+      <JsonLd data={jsonLd} />
       <PageHero
         image={villasHero.image}
         imageAlt={t("imageAlt")}
         eyebrow={t("eyebrow")}
-        title={t("title")}
-        subtitle={t("subtitle")}
+        title={content.heroTitle}
+        description={content.intro}
         breadcrumbLabel={t("breadcrumbLabel")}
         breadcrumbs={[
           {
@@ -65,6 +117,11 @@ export default async function VillasPage({
             capacity: villaConfig.specs.capacity,
           }),
         ]}
+      />
+
+      <VillaOverviewSection
+        content={content}
+        locale={locale}
       />
 
       <BookingChannels />
@@ -93,6 +150,12 @@ export default async function VillasPage({
 <SeasonsSection variant="villas" />
 
 <DistancesSection variant="villas" />
+
+<FaqSection
+  title={content.faqTitle}
+  items={content.faqs}
+  id="villa-faq-heading"
+/>
 
 <ClosingSection variant="villas" />
 

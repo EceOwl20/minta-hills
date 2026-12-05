@@ -11,6 +11,7 @@ const staticPaths = [
   "/hospitality",
   "/experiences",
   "/villas",
+  "/villas/rent-and-book",
   "/gallery",
   "/contact",
 ] as const;
