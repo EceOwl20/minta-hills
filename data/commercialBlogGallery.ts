@@ -1,0 +1,126 @@
+import type { BlogLocale } from "@/data/blog";
+import {
+  galleryPhotos,
+  type GalleryCategory,
+  type GalleryPhoto,
+} from "@/data/gallery";
+
+export type CommercialGalleryCategoryId =
+  | "general"
+  | "rooms"
+  | "pool"
+  | "garden";
+
+export type CommercialGalleryCategory = {
+  id: CommercialGalleryCategoryId;
+  photos: readonly GalleryPhoto[];
+};
+
+type CommercialGalleryCopy = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  categories: Record<CommercialGalleryCategoryId, string>;
+  photoCount: (count: number) => string;
+  openCategory: (category: string) => string;
+};
+
+const categorySources: Record<
+  CommercialGalleryCategoryId,
+  readonly GalleryCategory[]
+> = {
+  general: ["villaExterior", "socialArea", "walkingPaths"],
+  rooms: ["villaInterior"],
+  pool: ["pool", "poolOutdoor"],
+  garden: ["garden", "gardenEvening"],
+};
+
+function getUniquePhotos(
+  categories: readonly GalleryCategory[]
+): readonly GalleryPhoto[] {
+  const seenSources = new Set<string>();
+  const photos: GalleryPhoto[] = [];
+
+  categories.forEach((category) => {
+    galleryPhotos
+      .filter((photo) => photo.category === category)
+      .forEach((photo) => {
+        if (seenSources.has(photo.src)) return;
+
+        seenSources.add(photo.src);
+        photos.push(photo);
+      });
+  });
+
+  return photos;
+}
+
+export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory[] =
+  (Object.entries(categorySources) as Array<
+    [CommercialGalleryCategoryId, readonly GalleryCategory[]]
+  >).map(([id, categories]) => ({
+    id,
+    photos: getUniquePhotos(categories),
+  }));
+
+export const commercialBlogGalleryCopy: Record<
+  BlogLocale,
+  CommercialGalleryCopy
+> = {
+  tr: {
+    eyebrow: "MINTA HILLS FOTOĞRAF GALERİSİ",
+    title: "Villayı, bahçeyi ve havuzu yakından keşfedin.",
+    description:
+      "Konaklama kararınızı vermeden önce villaların yaşam alanlarını, odaları, ortak havuzu ve portakal bahçesini gerçek fotoğraflarla inceleyin.",
+    categories: {
+      general: "Genel",
+      rooms: "Odalar",
+      pool: "Havuz",
+      garden: "Bahçe",
+    },
+    photoCount: (count) => `${count} fotoğraf`,
+    openCategory: (category) => `${category} fotoğraflarını aç`,
+  },
+  en: {
+    eyebrow: "MINTA HILLS PHOTO GALLERY",
+    title: "Explore the villa, garden and pool up close.",
+    description:
+      "Before planning your stay, browse real photographs of the villas, bedrooms, shared swimming pool and orange garden.",
+    categories: {
+      general: "Overview",
+      rooms: "Rooms",
+      pool: "Pool",
+      garden: "Garden",
+    },
+    photoCount: (count) => `${count} photos`,
+    openCategory: (category) => `Open ${category} photos`,
+  },
+  de: {
+    eyebrow: "MINTA HILLS FOTOGALERIE",
+    title: "Entdecken Sie Villa, Garten und Pool aus der Nähe.",
+    description:
+      "Sehen Sie sich vor Ihrer Buchung echte Fotos der Villen, Schlafzimmer, des Gemeinschaftspools und des Orangengartens an.",
+    categories: {
+      general: "Überblick",
+      rooms: "Zimmer",
+      pool: "Pool",
+      garden: "Garten",
+    },
+    photoCount: (count) => `${count} Fotos`,
+    openCategory: (category) => `Fotos der Kategorie ${category} öffnen`,
+  },
+  ru: {
+    eyebrow: "ФОТОГАЛЕРЕЯ MINTA HILLS",
+    title: "Рассмотрите виллу, сад и бассейн в деталях.",
+    description:
+      "Перед бронированием посмотрите реальные фотографии вилл, спален, общего бассейна и апельсинового сада.",
+    categories: {
+      general: "Обзор",
+      rooms: "Комнаты",
+      pool: "Бассейн",
+      garden: "Сад",
+    },
+    photoCount: (count) => `${count} фото`,
+    openCategory: (category) => `Открыть фотографии: ${category}`,
+  },
+};

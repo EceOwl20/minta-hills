@@ -22,11 +22,11 @@ export default async function ArticleHeader({
       className="
         mx-auto
         w-[calc(100%_-_40px)]
-        max-w-[800px]
-        pt-36 pb-10
+        max-w-[1000px]
+        pt-28 pb-10
         text-center
-        md:pt-52 md:pb-12
-        xl:pt-64 xl:pb-16
+        md:pt-32 md:pb-12
+        xl:pt-36 xl:pb-16
       "
     >
       {/* Back to blog */}
@@ -65,7 +65,7 @@ export default async function ArticleHeader({
       <time
         dateTime={post.publishedAt}
         className="
-          mt-9 block
+          mt-8 block
           font-sans text-[10px]
           font-medium
           tracking-[0.14em]
@@ -79,7 +79,7 @@ export default async function ArticleHeader({
       {/* Article title */}
       <h1
         className="
-          mt-4
+          mt-3
           font-sans font-light
           text-[clamp(34px,4vw,76px)]
           leading-[1.02]
@@ -95,7 +95,7 @@ export default async function ArticleHeader({
       <p
         className="
           mx-auto mt-4
-          max-w-[720px]
+          max-w-[1020px]
           font-sans font-light
           text-[clamp(17px,1.2vw,23px)]
           leading-[1.6]

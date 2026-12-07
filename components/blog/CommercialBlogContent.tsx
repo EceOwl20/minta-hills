@@ -1,7 +1,7 @@
 import ReservationWidget from "@/components/home/ReservationWidget";
 import FaqSection from "@/components/villas/FaqSection";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 import type { BlogLocale, BlogPostId } from "@/data/blog";
@@ -15,7 +15,6 @@ type Props = {
     "villaRentalBooking" | "mintaHillsVillas"
   >;
   locale: BlogLocale;
-  cover?: ReactNode;
 };
 
 const articleClassName =
@@ -93,8 +92,6 @@ function RentalArticle({ locale }: { locale: BlogLocale }) {
 
   return (
     <>
-      <ReservationWidget />
-
       <div className={articleClassName}>
         <div className="space-y-14 md:space-y-20">
           {content.sections.map((section) => (
@@ -144,11 +141,9 @@ function RentalArticle({ locale }: { locale: BlogLocale }) {
 function VillaArticle({
   locale,
   bookingLabel,
-  cover,
 }: {
   locale: BlogLocale;
   bookingLabel: string;
-  cover?: ReactNode;
 }) {
   const content = commercialBlogVilla[locale];
 
@@ -193,8 +188,6 @@ function VillaArticle({
           </div>
         </section>
       </div>
-
-      {cover}
 
       <div className={articleClassName}>
         <div className="space-y-14 md:space-y-20">
@@ -256,20 +249,25 @@ export function isCommercialBlogPostId(
 export default async function CommercialBlogContent({
   postId,
   locale,
-  cover,
 }: Props) {
   const t = await getTranslations({
     locale,
     namespace: "ReservationWidget",
   });
 
-  return postId === "villaRentalBooking" ? (
-    <RentalArticle locale={locale} />
-  ) : (
-    <VillaArticle
-      locale={locale}
-      bookingLabel={t("submit")}
-      cover={cover}
-    />
+  return (
+    <>
+      <ReservationWidget />
+      <CommercialVillaGallery locale={locale} />
+
+      {postId === "villaRentalBooking" ? (
+        <RentalArticle locale={locale} />
+      ) : (
+        <VillaArticle
+          locale={locale}
+          bookingLabel={t("submit")}
+        />
+      )}
+    </>
   );
 }

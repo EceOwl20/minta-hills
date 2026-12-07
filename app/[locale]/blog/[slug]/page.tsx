@@ -148,19 +148,12 @@ export default async function BlogDetailPage({
           }
         />
 
-        {post.id !== "mintaHillsVillas" && (
-          <ArticleCover post={post} />
-        )}
+        <ArticleCover post={post} />
 
         {isCommercialBlogPostId(post.id) ? (
           <CommercialBlogContent
             postId={post.id}
             locale={locale}
-            cover={
-              post.id === "mintaHillsVillas" ? (
-                <ArticleCover post={post} />
-              ) : undefined
-            }
           />
         ) : (
           <ArticleContent

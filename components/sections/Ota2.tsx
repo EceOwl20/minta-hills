@@ -12,7 +12,7 @@ import { getReservationUrl } from "@/lib/reservation";
 const logoScales: Record<string, string> = {
   booking: "scale-[2.2]",
   expedia: "scale-[2.0]",
-  emergingTravel: "scale-110",
+  emergingTravel: "scale-120",
   airbnb: "scale-75",
   holidayGateTravel: "scale-110",
   jollytur: "scale-85",
@@ -37,31 +37,31 @@ export default async function Ota2() {
   return (
     <section
       aria-labelledby="ota2-title"
-      className="border-y border-black/10 bg-white"
+      className="border-y border-black/10 bg-brand-charcoal my-20"
     >
       <div className="mx-auto grid max-w-[1800px] lg:grid-cols-[0.78fr_1.22fr]">
-        <div className="flex items-center bg-white px-5 py-16 text-brand-dark md:px-[10%] md:py-20 lg:px-[12%] xl:py-24">
+        <div className="flex items-center bg-brand-charcoal px-5 py-16 text-brand-dark md:px-[10%] md:py-20 lg:px-[12%] xl:py-24">
           <div className="max-w-[560px]">
-            <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-text-label">
+            <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-text-label text-white">
               {t("eyebrow")}
             </p>
 
             <div
               aria-hidden="true"
-              className="my-6 h-px w-10 bg-black/25"
+              className="my-6 h-px w-10 bg-black/25 "
             />
 
             <h2
               id="ota2-title"
-              className="font-serif text-[clamp(40px,5vw,70px)] font-normal leading-[1.02] tracking-[-0.03em]"
+              className="font-serif text-[clamp(40px,5vw,70px)] font-normal leading-[1.02] tracking-[-0.03em] text-white"
             >
               {t("title")}
-              <span className="block italic text-brand-dark/55">
+              <span className="block italic text-white">
                 {t("subtitle")}
               </span>
             </h2>
 
-            <p className="mt-6 max-w-[500px] text-[14px] font-light leading-[1.9] text-text-body">
+            <p className="mt-6 max-w-[500px] text-[14px] font-light leading-[1.9] text-text-body text-white">
               {t("description")}
             </p>
 
@@ -69,12 +69,12 @@ export default async function Ota2() {
               href={getReservationUrl(locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 inline-flex min-h-11 items-center gap-3 border-b border-brand-dark pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+              className="group text-white mt-8 inline-flex min-h-11 items-center gap-3 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
             >
               {t("directBooking")}
               <span
                 aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                className="text-white transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
               >
                 ↗
               </span>
@@ -112,7 +112,7 @@ export default async function Ota2() {
                       unoptimized
                       draggable={false}
                       sizes="(min-width: 768px) 200px, 170px"
-                      className={`select-none object-contain ${channel.id === "emergingTravel" ? "brightness-0 invert" : ""} ${logoScales[channel.id] ?? "scale-100"}`}
+                      className={`select-none object-contain ${logoScales[channel.id] ?? "scale-100"}`}
                     />
                   </div>
                 </div>
@@ -124,7 +124,7 @@ export default async function Ota2() {
               return (
                 <li
                   key={channel.id}
-                  className="min-w-0 overflow-hidden border-b border-r border-white/10 bg-brand-charcoal"
+                  className="min-w-0 overflow-hidden border-b border-r border-black/10 bg-white"
                 >
                   {href ? (
                     <a
