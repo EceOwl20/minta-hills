@@ -18,6 +18,7 @@ import CommercialArticleIntro from "@/components/blog/CommercialArticleIntro";
 import CommercialBlogContent, {
   isCommercialBlogPostId,
 } from "@/components/blog/CommercialBlogContent";
+import Ota2 from "@/components/sections/Ota2";
 import JsonLd from "@/components/common/JsonLd";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
@@ -168,6 +169,8 @@ export default async function BlogDetailPage({
           />
         )}
       </article>
+
+      {isCommercialBlogPostId(post.id) && <Ota2 />}
     </main>
   );
 }
