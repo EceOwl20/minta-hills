@@ -35,6 +35,33 @@ const categorySources: Record<
   garden: ["garden", "gardenEvening"],
 };
 
+export const commercialBlogShowcasePhotos: readonly GalleryPhoto[] = [
+  {
+    id: "commercialOverview01",
+    category: "villaExterior",
+    src: "/images/exteriors/hero-1.jpg",
+    width: 1600,
+    height: 900,
+    captionKey: "poolAndVillas",
+  },
+  {
+    id: "commercialOverview02",
+    category: "villaExterior",
+    src: "/images/exteriors/hero-2.jpg",
+    width: 1600,
+    height: 900,
+    captionKey: "villaExterior",
+  },
+  {
+    id: "commercialOverview03",
+    category: "villaExterior",
+    src: "/images/exteriors/hero-3.jpg",
+    width: 1600,
+    height: 900,
+    captionKey: "villaAtNight",
+  },
+];
+
 function getUniquePhotos(
   categories: readonly GalleryCategory[]
 ): readonly GalleryPhoto[] {
@@ -58,10 +85,25 @@ function getUniquePhotos(
 export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory[] =
   (Object.entries(categorySources) as Array<
     [CommercialGalleryCategoryId, readonly GalleryCategory[]]
-  >).map(([id, categories]) => ({
-    id,
-    photos: getUniquePhotos(categories),
-  }));
+  >).map(([id, categories]) => {
+    const categoryPhotos = getUniquePhotos(categories);
+
+    return {
+      id,
+      photos:
+        id === "general"
+          ? [
+              ...commercialBlogShowcasePhotos,
+              ...categoryPhotos.filter(
+                (photo) =>
+                  !commercialBlogShowcasePhotos.some(
+                    (showcasePhoto) => showcasePhoto.src === photo.src
+                  )
+              ),
+            ]
+          : categoryPhotos,
+    };
+  });
 
 export const commercialBlogGalleryCopy: Record<
   BlogLocale,
