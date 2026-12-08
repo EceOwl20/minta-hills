@@ -26,7 +26,9 @@ type Props = {
   post: BlogPostSummary;
   postId: Extract<
     BlogPostId,
-    "villaRentalBooking" | "mintaHillsVillas"
+    | "yearRoundVillaRental"
+    | "villaRentalBooking"
+    | "mintaHillsVillas"
   >;
 };
 

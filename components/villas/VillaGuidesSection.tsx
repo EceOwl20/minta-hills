@@ -38,7 +38,7 @@ export default async function VillaGuidesSection({ posts }: Props) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:mt-16 xl:gap-12">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:mt-16 xl:grid-cols-3">
           {posts.map((post) => (
             <article key={post.id} className="min-w-0 bg-white">
               <Link
@@ -46,14 +46,14 @@ export default async function VillaGuidesSection({ posts }: Props) {
                   pathname: "/blog/[slug]",
                   params: { slug: post.slug },
                 }}
-                className="group grid h-full grid-cols-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark lg:grid-cols-[0.9fr_1.1fr]"
+                className="group grid h-full grid-cols-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark"
               >
-                <div className="relative min-h-[250px] overflow-hidden bg-brand-charcoal sm:min-h-[320px] lg:min-h-full">
+                <div className="relative min-h-[250px] overflow-hidden bg-brand-charcoal sm:min-h-[320px] xl:min-h-[280px]">
                   <Image
                     src={post.image}
                     alt={post.imageAlt}
                     fill
-                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 43vw, 32vw"
+                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 43vw, 28vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>

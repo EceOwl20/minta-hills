@@ -43,6 +43,7 @@ export default async function VillasPage({
     await getBlogPostSummaries(locale as BlogLocale)
   ).filter(
     (post) =>
+      post.id === "yearRoundVillaRental" ||
       post.id === "mintaHillsVillas" ||
       post.id === "villaRentalBooking"
   );

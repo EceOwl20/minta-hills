@@ -7,12 +7,15 @@ import {
   commercialBlogVilla,
   type CommercialBlogBlock,
 } from "@/data/commercialBlogVilla";
+import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 import type { BlogLocale, BlogPostId } from "@/data/blog";
 
 type Props = {
   postId: Extract<
     BlogPostId,
-    "villaRentalBooking" | "mintaHillsVillas"
+    | "yearRoundVillaRental"
+    | "villaRentalBooking"
+    | "mintaHillsVillas"
   >;
   locale: BlogLocale;
 };
@@ -63,6 +66,53 @@ function RentalArticle({ locale }: { locale: BlogLocale }) {
           href={content.closingAction.href}
           eventName="booking_click"
           landingGroup={25}
+          locale={locale}
+          className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
+        >
+          {content.closingAction.text}
+        </CommercialActionLink>
+      </section>
+    </>
+  );
+}
+
+function YearRoundArticle({ locale }: { locale: BlogLocale }) {
+  const content = commercialYearRoundVillaRental[locale];
+
+  return (
+    <>
+      <div className={articleClassName}>
+        {content.blocks.map((block, index) => (
+          <ArticleBlock
+            key={`${block.type}-${index}`}
+            block={block}
+            index={index}
+          />
+        ))}
+      </div>
+
+      <FaqSection
+        title={content.faqTitle}
+        items={content.faqs}
+        id="year-round-blog-faq-heading"
+      />
+
+      <section className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
+        <h2 className="mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]">
+          {content.closingTitle}
+        </h2>
+        {content.closingParagraphs.map((paragraph) => (
+          <p
+            key={paragraph}
+            className="mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]"
+          >
+            {paragraph}
+          </p>
+        ))}
+        <CommercialActionLink
+          href={content.closingAction.href}
+          eventName="availability_contact_click"
+          landingGroup={24}
           locale={locale}
           className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
         >
@@ -212,7 +262,8 @@ export function isCommercialBlogPostId(
 ): postId is Props["postId"] {
   return (
     postId === "villaRentalBooking" ||
-    postId === "mintaHillsVillas"
+    postId === "mintaHillsVillas" ||
+    postId === "yearRoundVillaRental"
   );
 }
 
@@ -220,17 +271,29 @@ export default function CommercialBlogContent({
   postId,
   locale,
 }: Props) {
+  const landingGroup =
+    postId === "yearRoundVillaRental"
+      ? 24
+      : postId === "mintaHillsVillas"
+        ? 26
+        : 25;
+  const contactHref =
+    postId === "yearRoundVillaRental"
+      ? commercialYearRoundVillaRental[locale].primaryAction.href
+      : undefined;
+
   return (
     <>
       <ReservationWidget
-        landingGroup={postId === "mintaHillsVillas" ? 26 : 25}
+        landingGroup={landingGroup}
+        contactHref={contactHref}
       />
 
-      <Ota2
-        landingGroup={postId === "mintaHillsVillas" ? 26 : 25}
-      />
+      <Ota2 landingGroup={landingGroup} />
 
-      {postId === "villaRentalBooking" ? (
+      {postId === "yearRoundVillaRental" ? (
+        <YearRoundArticle locale={locale} />
+      ) : postId === "villaRentalBooking" ? (
         <RentalArticle locale={locale} />
       ) : (
         <VillaArticle locale={locale} />

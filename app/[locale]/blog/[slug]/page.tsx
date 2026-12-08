@@ -21,6 +21,7 @@ import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import JsonLd from "@/components/common/JsonLd";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
+import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 
 import {
   getBlogPostDetail,
@@ -121,7 +122,9 @@ export default async function BlogDetailPage({
     homeLabel: t("breadcrumbs.home"),
     blogLabel: t("breadcrumbs.blog"),
     faqs:
-      post.id === "villaRentalBooking"
+      post.id === "yearRoundVillaRental"
+        ? commercialYearRoundVillaRental[locale].faqs
+        : post.id === "villaRentalBooking"
         ? commercialBlogRental[locale].faqs
         : post.id === "mintaHillsVillas"
           ? commercialBlogVilla[locale].faqs

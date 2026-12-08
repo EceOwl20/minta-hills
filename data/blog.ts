@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "yearRoundVillaRental"
   | "villaRentalBooking"
   | "mintaHillsVillas"
   | "ciraliYanartasOlympos"
@@ -22,6 +23,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+    id: "yearRoundVillaRental",
+    slugs: {
+      tr: "kemer-yaz-kis-kiralik-villa",
+      en: "year-round-villa-rental-in-kemer",
+      de: "villa-in-kemer-ganzjaehrig-mieten",
+      ru: "arenda-villy-v-kemere-kruglyy-god",
+    },
+    image: "/images/exteriors/hero-1.jpg",
+    publishedAt: "2026-12-08",
+    status: "published",
+  },
   {
     id: "villaRentalBooking",
     slugs: {
