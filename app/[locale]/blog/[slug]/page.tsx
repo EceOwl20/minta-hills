@@ -36,10 +36,12 @@ import {
 } from "@/lib/blogSeo";
 import ReviewCTA from "@/components/sections/ReviewCTA";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
+import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 import type { CommercialBlogPostId } from "@/data/blog";
 
 const commercialBlogContents = {
   heatedPoolVilla: commercialHeatedPoolVilla,
+  modernCountrysideVilla: commercialModernCountrysideVilla,
   villaCapacity: commercialVillaCapacity,
   yearRoundVillaRental: commercialYearRoundVillaRental,
   villaRentalBooking: commercialBlogRental,

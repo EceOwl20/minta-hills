@@ -23,6 +23,7 @@ import { getBlogPostSummaries } from "@/lib/blog";
 
 const villaGuidePostIds = new Set<string>([
   "heatedPoolVilla",
+  "modernCountrysideVilla",
   "mintaHillsVillas",
   "villaRentalBooking",
   "yearRoundVillaRental",

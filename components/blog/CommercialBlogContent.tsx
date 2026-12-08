@@ -14,6 +14,7 @@ import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 
 import type { BlogLocale, BlogPostId } from "@/data/blog";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
+import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 
 const commercialArticles = {
   heatedPoolVilla: {
@@ -21,6 +22,13 @@ const commercialArticles = {
     landingGroup: 1,
     eventName: "pool_heating_enquiry_click",
     faqId: "heated-pool-blog-faq-heading",
+    useContact: true,
+  },
+  modernCountrysideVilla: {
+    content: commercialModernCountrysideVilla,
+    landingGroup: 22,
+    eventName: "countryside_villa_enquiry_click",
+    faqId: "modern-countryside-villa-blog-faq-heading",
     useContact: true,
   },
   villaCapacity: {

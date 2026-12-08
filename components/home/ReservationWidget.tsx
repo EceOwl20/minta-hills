@@ -95,6 +95,8 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
   const eventName = contactHref
     ? landingGroup === 1
       ? "pool_heating_enquiry_click"
+      : landingGroup === 22
+        ? "countryside_villa_enquiry_click"
       : landingGroup === 23
         ? "capacity_enquiry_click"
         : "availability_contact_click"

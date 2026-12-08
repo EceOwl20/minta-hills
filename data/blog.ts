@@ -5,6 +5,7 @@ export type BlogLocale =
 
 export type BlogPostId =
   | "heatedPoolVilla"
+  | "modernCountrysideVilla"
   | "villaCapacity"
   | "yearRoundVillaRental"
   | "villaRentalBooking"
@@ -18,6 +19,7 @@ export type BlogPostId =
 export type CommercialBlogPostId = Extract<
   BlogPostId,
   | "heatedPoolVilla"
+  | "modernCountrysideVilla"
   | "villaCapacity"
   | "yearRoundVillaRental"
   | "villaRentalBooking"
@@ -43,6 +45,18 @@ export const blogPosts = [
       ru: "villa-s-podogrevaemym-basseynom-v-kemere",
     },
     image: "/images/exteriors/pool-2.jpg",
+    publishedAt: "2026-12-08",
+    status: "published",
+  },
+  {
+    id: "modernCountrysideVilla",
+    slugs: {
+      tr: "kemer-modern-kir-villasi",
+      en: "modern-countryside-villa-in-kemer",
+      de: "moderne-landvilla-in-kemer",
+      ru: "sovremennaya-zagorodnaya-villa-v-kemere",
+    },
+    image: "/images/exteriors/villa-1.jpg",
     publishedAt: "2026-12-08",
     status: "published",
   },

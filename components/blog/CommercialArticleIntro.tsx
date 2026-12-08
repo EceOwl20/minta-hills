@@ -3,6 +3,7 @@ import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
+import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 
 import type {
   BlogLocale,
@@ -19,6 +20,12 @@ const commercialArticleIntros = {
     content: commercialHeatedPoolVilla,
     eventName: "pool_heating_enquiry_click",
     landingGroup: 1,
+  },
+
+  modernCountrysideVilla: {
+    content: commercialModernCountrysideVilla,
+    eventName: "countryside_villa_enquiry_click",
+    landingGroup: 22,
   },
 
   villaCapacity: {
@@ -61,8 +68,9 @@ const commercialArticleIntros = {
       | "booking_click"
       | "availability_contact_click"
       | "capacity_enquiry_click"
+      | "countryside_villa_enquiry_click"
       | "pool_heating_enquiry_click";
-    landingGroup: 1 | 23 | 24 | 25 | 26;
+    landingGroup: 1 | 22 | 23 | 24 | 25 | 26;
   }
 >;
 
