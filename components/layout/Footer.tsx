@@ -1,15 +1,27 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import NextLink from "next/link";
 import { Link } from "@/i18n/navigation";
 import { navigationItems } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
 import { bookingPlatforms } from "@/data/footer";
+import { hasLocale } from "next-intl";
+import { routing } from "@/i18n/routing";
+import { getPublishedBlogPosts } from "@/lib/blog";
+import { isCommercialBlogPostId } from "@/components/blog/CommercialBlogContent";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
   const tNav = await getTranslations("Header.navigation");
-  const locale = await getLocale();
+  const requestedLocale = await getLocale();
+
+  const locale = hasLocale(routing.locales, requestedLocale)
+    ? requestedLocale
+    : routing.defaultLocale;
+
+  const tBlog = await getTranslations({
+    locale,
+    namespace: "BlogPosts",
+  });
 
     const blogNavigationItem = navigationItems.find(
     (item) => item.key === "blog"
@@ -19,16 +31,13 @@ export default async function Footer() {
     (item) => item.key !== "contact"
   );
 
-    const blogLinks = [
-    {
-      title: "Kemer Villa",
-      href: "/tr/blog/kemer-villa",
-    },
-    {
-      title: "Kemer'de Villa Kiralama ve Rezervasyon",
-      href: "/tr/blog/kemerde-villa-kiralama-ve-rezervasyon",
-    },
-  ];
+  const blogLinks = getPublishedBlogPosts()
+    .filter((post) => isCommercialBlogPostId(post.id))
+    .map((post) => ({
+      id: post.id,
+      title: tBlog(`${post.id}.title`),
+      slug: post.slugs[locale],
+    }));
 
   const year = new Date().getFullYear();
 
@@ -357,7 +366,7 @@ export default async function Footer() {
           {tNav(blogNavigationItem.key)}
         </Link>
 
-        {locale === "tr" && (
+        {blogLinks.length > 0 && (
           <ul
             className="
               mt-3 flex flex-col gap-2.5
@@ -365,9 +374,14 @@ export default async function Footer() {
             "
           >
             {blogLinks.map((blog) => (
-              <li key={blog.href} className="min-w-0">
-                <NextLink
-                  href={blog.href}
+              <li key={blog.id} className="min-w-0">
+                <Link
+                  href={{
+                    pathname: "/blog/[slug]",
+                    params: {
+                      slug: blog.slug,
+                    },
+                  }}
                   className="
                     block break-words
                     text-[11.5px] font-light
@@ -377,7 +391,7 @@ export default async function Footer() {
                   "
                 >
                   {blog.title}
-                </NextLink>
+                </Link>
               </li>
             ))}
           </ul>
