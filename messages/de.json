@@ -57,6 +57,7 @@
   "adults": "ERWACHSENE",
   "children": "KINDER",
   "submit": "JETZT RESERVIEREN",
+  "contactSubmit": "ANFRAGE SENDEN",
   "decreaseAdults": "Anzahl der Erwachsenen verringern",
   "increaseAdults": "Anzahl der Erwachsenen erhöhen",
   "decreaseChildren": "Anzahl der Kinder verringern",
@@ -791,7 +792,9 @@
   "socialArea": "Gemeinschaftsbereiche",
   "villaExterior": "Villa Außenansicht",
   "villaInterior": "Villa Innenbereich",
-  "walkingPaths": "Spazierwege"
+  "walkingPaths": "Spazierwege",
+  "villaHallway": "Flur der Villa",
+"villaStairs": "Innentreppe der Villa"
 },
 
 "intro": {
@@ -842,7 +845,9 @@
   "villaBedroom": "Schlafzimmer der Villa",
   "villaBathroom": "Badezimmer der Villa",
   "gardenPath": "Spazierweg durch den Garten",
-  "villaPath": "Spazierweg entlang der Villen"
+  "villaPath": "Spazierweg entlang der Villen",
+  "villaHallway": "Flur der Villa",
+"villaStairs": "Innentreppe der Villa"
 }
 },
 
@@ -869,6 +874,11 @@
 },
 
 "BlogPosts": {
+  "heatedPoolVilla": {
+    "title": "Villa in Kemer mit beheiztem Pool im Orangengarten",
+    "excerpt": "Eigenes Ferienhaus in Kemer mit beheizbarem Gemeinschaftspool und drei Schlafzimmern. Fragen Sie nach Poolbetrieb und Gesamtpreis für Ihre Reisedaten.",
+    "imageAlt": "Gemeinsamer Außenpool und die umliegenden Villen von Minta Hills"
+  },
   "yearRoundVillaRental": {
     "title": "Villa in Kemer ganzjährig mieten bei Minta Hills",
     "excerpt": "Villa in Kemer für Winter oder Sommer mieten. Entdecken Sie Fußbodenheizung, Klimaanlage und drei Schlafzimmer für bis zu sechs Gäste. Jetzt Termin anfragen.",

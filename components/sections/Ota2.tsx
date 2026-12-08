@@ -27,7 +27,7 @@ const logoScales: Record<string, string> = {
 export default async function Ota2({
   landingGroup,
 }: {
-  landingGroup: 23 | 24 | 25 | 26;
+  landingGroup: 1 | 23 | 24 | 25 | 26;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();
@@ -71,13 +71,14 @@ export default async function Ota2({
               {t("description")}
             </p>
 
-            <CommercialActionLink
-              href={getReservationUrl(locale)}
-              eventName="booking_click"
-              landingGroup={landingGroup}
-              locale={locale}
-              className="group text-black justify-center px-1 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
-            >
+           <CommercialActionLink
+  href={getReservationUrl(locale)}
+  eventName="booking_click"
+  landingGroup={landingGroup}
+  locale={locale}
+  ctaPosition="ota_direct_booking"
+  className="group text-black justify-center px-1 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+>
               <Image
                 src={mintalogo}
                 alt=""

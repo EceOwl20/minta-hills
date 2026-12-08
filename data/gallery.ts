@@ -58,9 +58,11 @@ export type GalleryGroupData = {
 
 type GalleryFolder =
   | "exteriors"
+  | "exteriors/new"
   | "gallery"
   | "hospitality"
-  | "interiors";
+  | "interiors"
+  | "interiors/new";
 
 // Gallery photo helper
 function createPhoto(
@@ -215,7 +217,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   ),
 
          createPhoto(
-    "poolOutdoor09", "poolOutdoor", "exteriors",
+    "poolOutdoor10", "poolOutdoor", "exteriors",
     "villa-1.jpg", 1400, 950, "poolDetail"
   ),
 
@@ -333,6 +335,288 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   createPhoto(
     "walking06", "walkingPaths", "exteriors",
     "garden-4.jpg", 900, 1200, "villaPath"
+  ),
+
+    // New garden images
+  createPhoto(
+    "new-exteriors-garden1", "garden", "exteriors/new",
+    "garden1.jpg", 6240, 4160, "villaGarden"
+  ),
+  createPhoto(
+    "new-exteriors-garden2", "garden", "exteriors/new",
+    "garden2.jpg", 6240, 4160, "villaGarden"
+  ),
+  createPhoto(
+    "new-exteriors-garden3", "garden", "exteriors/new",
+    "garden3.jpg", 5615, 3671, "villaGarden"
+  ),
+
+  // New walkingPaths images
+  createPhoto(
+    "new-exteriors-gardengate", "walkingPaths", "exteriors/new",
+    "gardengate.jpg", 6240, 4160, "villaPath"
+  ),
+  createPhoto(
+    "new-exteriors-gardengate2", "walkingPaths", "exteriors/new",
+    "gardengate2.jpg", 6240, 4160, "villaPath"
+  ),
+  createPhoto(
+    "new-exteriors-gardengate3", "walkingPaths", "exteriors/new",
+    "gardengate3.jpg", 6240, 4160, "villaPath"
+  ),
+
+  // New villaExterior images
+  createPhoto(
+    "new-exteriors-genel1", "villaExterior", "exteriors/new",
+    "genel1.jpg", 6240, 4160, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel2", "villaExterior", "exteriors/new",
+    "genel2.jpg", 5272, 2962, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel3", "villaExterior", "exteriors/new",
+    "genel3.jpg", 6048, 8064, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel4", "villaExterior", "exteriors/new",
+    "genel4.jpg", 8064, 6048, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel5", "villaExterior", "exteriors/new",
+    "genel5.jpg", 8064, 6048, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel6", "villaExterior", "exteriors/new",
+    "genel6.jpg", 8064, 6048, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel7", "villaExterior", "exteriors/new",
+    "genel7.jpg", 8064, 6048, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-genel8", "villaExterior", "exteriors/new",
+    "genel8.jpg", 8064, 6048, "villaExterior"
+  ),
+
+  // New pool images
+  createPhoto(
+    "new-exteriors-pool", "pool", "exteriors/new",
+    "pool.jpg", 6240, 4160, "outdoorPool"
+  ),
+  createPhoto(
+    "new-exteriors-pool2", "pool", "exteriors/new",
+    "pool2.jpg", 6240, 4160, "outdoorPool"
+  ),
+
+  // New poolOutdoor images
+  createPhoto(
+    "new-exteriors-poolgarden1", "poolOutdoor", "exteriors/new",
+    "poolgarden1.jpg", 6240, 4160, "poolGarden"
+  ),
+  createPhoto(
+    "new-exteriors-poolgarden2", "poolOutdoor", "exteriors/new",
+    "poolgarden2.jpg", 6240, 4160, "poolGarden"
+  ),
+  createPhoto(
+    "new-exteriors-poolgarden3", "poolOutdoor", "exteriors/new",
+    "poolgarden3.jpg", 6240, 4160, "poolGarden"
+  ),
+  createPhoto(
+    "new-exteriors-poolgarden4", "poolOutdoor", "exteriors/new",
+    "poolgarden4.jpg", 6240, 4160, "poolGarden"
+  ),
+
+  // New villaExterior images
+  createPhoto(
+    "new-exteriors-villa1", "villaExterior", "exteriors/new",
+    "villa1.jpg", 6240, 4160, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-villa2", "villaExterior", "exteriors/new",
+    "villa2.jpg", 6240, 4160, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-villa3", "villaExterior", "exteriors/new",
+    "villa3.jpg", 6240, 4160, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-villa4", "villaExterior", "exteriors/new",
+    "villa4.jpg", 6240, 4160, "villaExterior"
+  ),
+  createPhoto(
+    "new-exteriors-villa5", "villaExterior", "exteriors/new",
+    "villa5.jpg", 6240, 4160, "villaExterior"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-bath1", "villaInterior", "interiors/new",
+    "bath1.jpg", 6240, 4160, "villaBathroom"
+  ),
+  createPhoto(
+    "new-interiors-bath2", "villaInterior", "interiors/new",
+    "bath2.jpg", 6240, 4160, "villaBathroom"
+  ),
+  createPhoto(
+    "new-interiors-bath3", "villaInterior", "interiors/new",
+    "bath3.jpg", 6240, 4160, "villaBathroom"
+  ),
+  createPhoto(
+    "new-interiors-bath4", "villaInterior", "interiors/new",
+    "bath4.jpg", 6240, 4160, "villaBathroom"
+  ),
+  createPhoto(
+    "new-interiors-bath5", "villaInterior", "interiors/new",
+    "bath5.jpg", 6240, 4160, "villaBathroom"
+  ),
+  createPhoto(
+    "new-interiors-bath6", "villaInterior", "interiors/new",
+    "bath6.jpg", 6240, 4160, "villaBathroom"
+  ),
+  createPhoto(
+    "new-interiors-bath7", "villaInterior", "interiors/new",
+    "bath7.jpg", 6240, 4160, "villaBathroom"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-doublebedroom1", "villaInterior", "interiors/new",
+    "doublebedroom1.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom2", "villaInterior", "interiors/new",
+    "doublebedroom2.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom3", "villaInterior", "interiors/new",
+    "doublebedroom3.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom4", "villaInterior", "interiors/new",
+    "doublebedroom4.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom5", "villaInterior", "interiors/new",
+    "doublebedroom5.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom6", "villaInterior", "interiors/new",
+    "doublebedroom6.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom7", "villaInterior", "interiors/new",
+    "doublebedroom7.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom8", "villaInterior", "interiors/new",
+    "doublebedroom8.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom9", "villaInterior", "interiors/new",
+    "doublebedroom9.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom10", "villaInterior", "interiors/new",
+    "doublebedroom10.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-doublebedroom11", "villaInterior", "interiors/new",
+    "doublebedroom11.jpg", 6240, 4160, "villaBedroom"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-hallway", "villaInterior", "interiors/new",
+    "hallway.jpg", 6240, 4160, "villaHallway"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-kitchen1", "villaInterior", "interiors/new",
+    "kitchen1.jpg", 6240, 4160, "villaKitchen"
+  ),
+  createPhoto(
+    "new-interiors-kitchen2", "villaInterior", "interiors/new",
+    "kitchen2.jpg", 6240, 4160, "villaKitchen"
+  ),
+  createPhoto(
+    "new-interiors-kitchen3", "villaInterior", "interiors/new",
+    "kitchen3.jpg", 6240, 4160, "villaKitchen"
+  ),
+  createPhoto(
+    "new-interiors-kitchen4", "villaInterior", "interiors/new",
+    "kitchen4.jpg", 6240, 4160, "villaKitchen"
+  ),
+  createPhoto(
+    "new-interiors-kitchen5", "villaInterior", "interiors/new",
+    "kitchen5.jpg", 6240, 4160, "villaKitchen"
+  ),
+  createPhoto(
+    "new-interiors-kitchen6", "villaInterior", "interiors/new",
+    "kitchen6.jpg", 6240, 4160, "villaKitchen"
+  ),
+  createPhoto(
+    "new-interiors-kitchen7", "villaInterior", "interiors/new",
+    "kitchen7.jpg", 6240, 4160, "villaKitchen"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-saloon1", "villaInterior", "interiors/new",
+    "saloon1.jpg", 6240, 4160, "livingRoom"
+  ),
+  createPhoto(
+    "new-interiors-saloon2", "villaInterior", "interiors/new",
+    "saloon2.jpg", 6240, 4160, "livingRoom"
+  ),
+  createPhoto(
+    "new-interiors-saloon3", "villaInterior", "interiors/new",
+    "saloon3.jpg", 6240, 4160, "livingRoom"
+  ),
+  createPhoto(
+    "new-interiors-saloon4", "villaInterior", "interiors/new",
+    "saloon4.jpg", 6240, 4160, "livingRoom"
+  ),
+  createPhoto(
+    "new-interiors-saloon6", "villaInterior", "interiors/new",
+    "saloon6.jpg", 6240, 4160, "livingRoom"
+  ),
+  createPhoto(
+    "new-interiors-saloon7", "villaInterior", "interiors/new",
+    "saloon7.jpg", 6240, 4160, "livingRoom"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-stairs", "villaInterior", "interiors/new",
+    "stairs.jpg", 6240, 4160, "villaStairs"
+  ),
+  createPhoto(
+    "new-interiors-stairs2", "villaInterior", "interiors/new",
+    "stairs2.jpg", 6240, 4160, "villaStairs"
+  ),
+
+  // New villaInterior images
+  createPhoto(
+    "new-interiors-twobedroom1", "villaInterior", "interiors/new",
+    "twobedroom1.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-twobedroom2", "villaInterior", "interiors/new",
+    "twobedroom2.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-twobedroom3", "villaInterior", "interiors/new",
+    "twobedroom3.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-twobedroom4", "villaInterior", "interiors/new",
+    "twobedroom4.jpg", 6240, 4160, "villaBedroom"
+  ),
+  createPhoto(
+    "new-interiors-twobedroom5", "villaInterior", "interiors/new",
+    "twobedroom5.jpg", 6240, 4160, "villaBedroom"
   ),
 ];
 

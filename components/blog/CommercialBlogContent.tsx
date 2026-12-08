@@ -13,8 +13,16 @@ import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaR
 import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 
 import type { BlogLocale, BlogPostId } from "@/data/blog";
+import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 
 const commercialArticles = {
+  heatedPoolVilla: {
+    content: commercialHeatedPoolVilla,
+    landingGroup: 1,
+    eventName: "pool_heating_enquiry_click",
+    faqId: "heated-pool-blog-faq-heading",
+    useContact: true,
+  },
   villaCapacity: {
     content: commercialVillaCapacity,
     landingGroup: 23,
@@ -321,6 +329,7 @@ function CommercialArticle({
           eventName={config.eventName}
           landingGroup={config.landingGroup}
           locale={locale}
+          ctaPosition="closing"
           className={closingActionClassName}
         >
           {content.closingAction.text}

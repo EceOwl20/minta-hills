@@ -64,6 +64,9 @@ export default function ReservationWidget({
   const [childAges, setChildAges] = useState<string[]>([]);
   const [error, setError] = useState("");
 
+  const totalGuests = adults + children;
+const isGuestLimitReached = totalGuests >= MAX_GUESTS;
+
   const today = new Date().toISOString().slice(0, 10);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -86,17 +89,29 @@ export default function ReservationWidget({
 
     setError("");
 
-    if (landingGroup) {
-      const analyticsWindow = window as AnalyticsWindow;
-      analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
-      analyticsWindow.dataLayer.push({
-        event: contactHref
-          ? "availability_contact_click"
-          : "booking_click",
-        landing_group: landingGroup,
-        language: locale,
-      });
-    }
+   if (landingGroup) {
+  const analyticsWindow = window as AnalyticsWindow;
+
+  const eventName = contactHref
+    ? landingGroup === 1
+      ? "pool_heating_enquiry_click"
+      : landingGroup === 23
+        ? "capacity_enquiry_click"
+        : "availability_contact_click"
+    : "booking_click";
+
+  analyticsWindow.dataLayer =
+    analyticsWindow.dataLayer || [];
+
+  analyticsWindow.dataLayer.push({
+    event: eventName,
+    landing_group: landingGroup,
+    language: locale,
+    ad_group_id: String(landingGroup).padStart(2, "0"),
+    page_language: locale,
+    cta_position: "reservation_widget",
+  });
+}
 
     if (contactHref) {
       const contactUrl = new URL(contactHref, window.location.origin);
@@ -232,17 +247,17 @@ export default function ReservationWidget({
             >
               {adults}
             </output>
-            <CounterButton
-              label={t("increaseAdults")}
-              disabled={adults >= MAX_GUESTS}
-              onClick={() =>
-                setAdults((current) =>
-                  Math.min(MAX_GUESTS, current + 1)
-                )
-              }
-            >
-              +
-            </CounterButton>
+           <CounterButton
+  label={t("increaseAdults")}
+  disabled={isGuestLimitReached}
+  onClick={() =>
+    setAdults((current) =>
+      Math.min(MAX_GUESTS - children, current + 1)
+    )
+  }
+>
+  +
+</CounterButton>
           </div>
         </div>
 
@@ -276,18 +291,19 @@ export default function ReservationWidget({
             >
               {children}
             </output>
-            <CounterButton
-              label={t("increaseChildren")}
-              disabled={children >= MAX_GUESTS}
-              onClick={() => {
-                if (children >= MAX_GUESTS) return;
-                setChildren(children + 1);
-                setChildAges((ages) => [...ages, ""]);
-                setError("");
-              }}
-            >
-              +
-            </CounterButton>
+           <CounterButton
+  label={t("increaseChildren")}
+  disabled={isGuestLimitReached}
+  onClick={() => {
+    if (isGuestLimitReached) return;
+
+    setChildren((current) => current + 1);
+    setChildAges((ages) => [...ages, ""]);
+    setError("");
+  }}
+>
+  +
+</CounterButton>
           </div>
         </div>
 
@@ -363,7 +379,9 @@ export default function ReservationWidget({
               motion-reduce:transition-none max-w-[220px]
             "
           >
-            <span>{t("submit")}</span>
+         <span>
+  {t(contactHref ? "contactSubmit" : "submit")}
+</span>
             <span
               aria-hidden="true"
               className="text-[16px] transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none"

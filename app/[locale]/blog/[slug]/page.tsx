@@ -35,13 +35,16 @@ import {
   buildBlogArticleJsonLd,
 } from "@/lib/blogSeo";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
+import type { CommercialBlogPostId } from "@/data/blog";
 
 const commercialBlogContents = {
+  heatedPoolVilla: commercialHeatedPoolVilla,
   villaCapacity: commercialVillaCapacity,
   yearRoundVillaRental: commercialYearRoundVillaRental,
   villaRentalBooking: commercialBlogRental,
   mintaHillsVillas: commercialBlogVilla,
-} as const;
+} as const satisfies Record<CommercialBlogPostId, unknown>;
 
 type Props = {
   params: Promise<{

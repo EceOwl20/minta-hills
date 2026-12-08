@@ -58,6 +58,7 @@
   "adults": "ADULTS",
   "children": "CHILDREN",
   "submit": "BOOK NOW",
+  "contactSubmit": "SEND ENQUIRY",
   "decreaseAdults": "Decrease number of adults",
   "increaseAdults": "Increase number of adults",
   "decreaseChildren": "Decrease number of children",
@@ -791,7 +792,9 @@
   "socialArea": "Social Areas",
   "villaExterior": "Villa Exterior",
   "villaInterior": "Villa Interior",
-  "walkingPaths": "Walking Paths"
+  "walkingPaths": "Walking Paths",
+  "villaHallway": "Villa hallway",
+"villaStairs": "Villa interior staircase"
 },
 
 "intro": {
@@ -842,7 +845,9 @@
   "villaBedroom": "Villa bedroom",
   "villaBathroom": "Villa bathroom",
   "gardenPath": "Walking path through the garden",
-  "villaPath": "Walking path alongside the villas"
+  "villaPath": "Walking path alongside the villas",
+  "villaHallway": "Villa hallway",
+"villaStairs": "Villa interior staircase"
 }
 },
 
@@ -869,6 +874,11 @@
 },
 
 "BlogPosts": {
+  "heatedPoolVilla": {
+    "title": "Kemer Villa Guide | A Holiday Villa with a Heated Pool",
+    "excerpt": "Explore a private villa with a shared outdoor heated pool in Kemer, Antalya. Check swimming dates, the three-bedroom layout and a quote for your stay.",
+    "imageAlt": "Shared outdoor swimming pool and surrounding Minta Hills villas"
+  },
   "yearRoundVillaRental": {
     "title": "Year-round villa rental in Kemer at Minta Hills",
     "excerpt": "Plan a winter or summer villa stay in Kemer. Explore underfloor heating, air conditioning and three bedrooms for up to six, then enquire about your dates.",

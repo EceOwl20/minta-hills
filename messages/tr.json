@@ -57,6 +57,7 @@
   "adults": "YETİŞKİN",
   "children": "ÇOCUK",
   "submit": "REZERVASYON YAPIN",
+  "contactSubmit": "BİLGİ ALIN",
   "decreaseAdults": "Yetişkin sayısını azalt",
   "increaseAdults": "Yetişkin sayısını artır",
   "decreaseChildren": "Çocuk sayısını azalt",
@@ -791,7 +792,9 @@
   "socialArea": "Sosyal Alan",
   "villaExterior": "Villa Dış Görünüm",
   "villaInterior": "Villa İç Mekân",
-  "walkingPaths": "Yürüyüş Yolları"
+  "walkingPaths": "Yürüyüş Yolları",
+  "villaHallway": "Villa koridoru",
+"villaStairs": "Villa iç merdivenleri"
 },
 
 "intro": {
@@ -842,7 +845,9 @@
   "villaBedroom": "Villanın yatak odası",
   "villaBathroom": "Villanın banyosu",
   "gardenPath": "Bahçe içerisindeki yürüyüş yolu",
-  "villaPath": "Villaların yanındaki yürüyüş yolu"
+  "villaPath": "Villaların yanındaki yürüyüş yolu",
+  "villaHallway": "Villa koridoru",
+"villaStairs": "Villa iç merdivenleri"
 }
 },
 
@@ -868,6 +873,11 @@
 },
 
 "BlogPosts": {
+  "heatedPoolVilla": {
+    "title": "Kemer Villa Rehberi | Isıtmalı Havuzlu Villa Tatili",
+    "excerpt": "Kemer’de ortak ısıtmalı havuzlu villa arayanlar için ev planını, altı kişilik kapasiteyi ve bahçeyi inceleyin. Tarihleriniz için havuz koşullarını ve fiyatı sorun.",
+    "imageAlt": "Ortak açık havuz ve çevresindeki Minta Hills villaları"
+  },
   "yearRoundVillaRental": {
     "title": "Kemer Yaz Kış Kiralık Villa | Minta Hills’te Dört Mevsim",
     "excerpt": "Kemer’de yaz kış villa kiralayın. Minta Hills’te kışın yerden ısıtma, yazın her odada klima ve altı kişilik yerleşim için tarihlerinizin müsaitliğini sorun.",

@@ -10,6 +10,7 @@ import {
 import { siteConfig } from "@/data/site";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
+import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 
 import type {
@@ -156,6 +157,10 @@ function getCommercialArticleSeo(
   locale: BlogLocale,
   postId: BlogPostSummary["id"]
 ) {
+  if (postId === "heatedPoolVilla") {
+    return commercialHeatedPoolVilla[locale];
+  }
+
   if (postId === "yearRoundVillaRental") {
     return commercialYearRoundVillaRental[locale];
   }

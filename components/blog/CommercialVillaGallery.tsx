@@ -11,7 +11,10 @@ import {
   commercialBlogGalleryCopy,
   type CommercialGalleryCategoryId,
 } from "@/data/commercialBlogGallery";
-import type { BlogLocale, BlogPostId, CommercialBlogPostId } from "@/data/blog";
+import type {
+  BlogLocale,
+  CommercialBlogPostId,
+} from "@/data/blog";
 import { Link } from "@/i18n/navigation";
 import { formatBlogDate } from "@/lib/formatDate";
 import type { BlogPostSummary } from "@/lib/blog";

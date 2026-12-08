@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "heatedPoolVilla"
   | "villaCapacity"
   | "yearRoundVillaRental"
   | "villaRentalBooking"
@@ -14,8 +15,9 @@ export type BlogPostId =
   | "kemerVillaHoliday"
   | "kemerTravelGuide";
 
-  export type CommercialBlogPostId = Extract<
+export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "heatedPoolVilla"
   | "villaCapacity"
   | "yearRoundVillaRental"
   | "villaRentalBooking"
@@ -33,17 +35,29 @@ export type BlogPostConfig = {
 
 export const blogPosts = [
   {
-  id: "villaCapacity",
-  slugs: {
-    tr: "kemerde-villa-kapasitesi-ve-yatak-yerlesimi",
-    en: "villa-capacity-and-bedroom-layout-in-kemer",
-    de: "villa-in-kemer-belegung-und-schlafzimmer",
-    ru: "vmestimost-i-spalni-villy-v-kemere",
+    id: "heatedPoolVilla",
+    slugs: {
+      tr: "kemer-isitmali-havuzlu-villa",
+      en: "kemer-villa-with-heated-pool",
+      de: "villa-mit-beheiztem-pool-in-kemer",
+      ru: "villa-s-podogrevaemym-basseynom-v-kemere",
+    },
+    image: "/images/exteriors/pool-2.jpg",
+    publishedAt: "2026-12-08",
+    status: "published",
   },
-  image: "/images/exteriors/villa-1.jpg",
-  publishedAt: "2026-12-08",
-  status: "published",
-},
+  {
+    id: "villaCapacity",
+    slugs: {
+      tr: "kemerde-villa-kapasitesi-ve-yatak-yerlesimi",
+      en: "villa-capacity-and-bedroom-layout-in-kemer",
+      de: "villa-in-kemer-belegung-und-schlafzimmer",
+      ru: "vmestimost-i-spalni-villy-v-kemere",
+    },
+    image: "/images/exteriors/villa-1.jpg",
+    publishedAt: "2026-12-08",
+    status: "published",
+  },
   {
     id: "yearRoundVillaRental",
     slugs: {

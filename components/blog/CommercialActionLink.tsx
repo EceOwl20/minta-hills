@@ -11,11 +11,16 @@ type AnalyticsWindow = Window & {
 type Props = {
   href: string;
   eventName:
-  | "booking_click"
-  | "availability_contact_click"
-  | "capacity_enquiry_click";
-  landingGroup:  23 | 24 | 25 | 26;
+    | "booking_click"
+    | "availability_contact_click"
+    | "capacity_enquiry_click"
+    | "pool_heating_enquiry_click";
+  landingGroup: 1 | 23 | 24 | 25 | 26;
   locale: BlogLocale;
+  ctaPosition?:
+  | "primary"
+  | "closing"
+  | "ota_direct_booking";
   className?: string;
   children: ReactNode;
 };
@@ -25,6 +30,7 @@ export default function CommercialActionLink({
   eventName,
   landingGroup,
   locale,
+  ctaPosition,
   className,
   children,
 }: Props) {
@@ -41,11 +47,17 @@ export default function CommercialActionLink({
         : {})}
       onClick={() => {
         const analyticsWindow = window as AnalyticsWindow;
-        analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
+
+        analyticsWindow.dataLayer =
+          analyticsWindow.dataLayer || [];
+
         analyticsWindow.dataLayer.push({
           event: eventName,
           landing_group: landingGroup,
           language: locale,
+          ad_group_id: String(landingGroup).padStart(2, "0"),
+          page_language: locale,
+          cta_position: ctaPosition ?? null,
         });
       }}
       className={className}

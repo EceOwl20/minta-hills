@@ -22,6 +22,7 @@ import type { BlogLocale } from "@/data/blog";
 import { getBlogPostSummaries } from "@/lib/blog";
 
 const villaGuidePostIds = new Set<string>([
+  "heatedPoolVilla",
   "mintaHillsVillas",
   "villaRentalBooking",
   "yearRoundVillaRental",
