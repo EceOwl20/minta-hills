@@ -15,7 +15,10 @@ export default async function ArticleHeader({
   post,
   description,
 }: Props) {
-  const t = await getTranslations("BlogDetailPage");
+  const [t, blogT] = await Promise.all([
+    getTranslations("BlogDetailPage"),
+    getTranslations("BlogPage"),
+  ]);
 
   return (
     <header
@@ -29,37 +32,34 @@ export default async function ArticleHeader({
         xl:pt-36 xl:pb-16
       "
     >
-      {/* Back to blog */}
-      <Link
-        href="/blog"
-        className="
-          group
-          inline-flex items-center gap-1.5
-          font-sans text-[13px]
-          font-normal
-          text-text-body
-          transition-colors duration-300
-          hover:text-brand-dark
-          focus-visible:outline-2
-          focus-visible:outline-offset-4
-          focus-visible:outline-brand-dark
-          motion-reduce:transition-none text-[#65635d]
-        "
-      >
-        <span
-          aria-hidden="true"
-          className="
-            transition-transform duration-300
-            group-hover:-translate-x-1
-            motion-reduce:transition-none
-            motion-reduce:group-hover:translate-x-0
-          "
-        >
-          ←
-        </span>
-
-        {t("backToBlog")}
-      </Link>
+      <nav aria-label={t("backToBlog")}>
+        <ol className="flex flex-wrap items-center justify-center gap-2 text-[12px] text-[#65635d]">
+          <li>
+            <Link
+              href="/"
+              className="transition-colors hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+            >
+              {blogT("breadcrumbs.home")}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link
+              href="/blog"
+              className="transition-colors hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+            >
+              {blogT("breadcrumbs.blog")}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li
+            aria-current="page"
+            className="max-w-[360px] truncate text-brand-dark"
+          >
+            {post.title}
+          </li>
+        </ol>
+      </nav>
 
       {/* Publication date */}
       <time

@@ -2,6 +2,7 @@ import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 import type { BlogLocale } from "@/data/blog";
 import { getReservationUrl } from "@/lib/reservation";
+import CommercialActionLink from "@/components/blog/CommercialActionLink";
 
 const rentalLinkLabels: Record<BlogLocale, string> = {
   tr: "Tarihlerim için müsaitliği kontrol et",
@@ -20,7 +21,26 @@ export default function CommercialArticleIntro({
   locale,
 }: Props) {
   if (postId === "mintaHillsVillas") {
-    return commercialBlogVilla[locale].intro;
+    const content = commercialBlogVilla[locale];
+    const eventName =
+      locale === "de"
+        ? "availability_contact_click"
+        : "booking_click";
+
+    return (
+      <>
+        <span>{content.intro}</span>
+        <br />
+        <CommercialActionLink
+          href={content.primaryAction.href}
+          eventName={eventName}
+          locale={locale}
+          className="relative -left-6 mt-4 inline-flex min-h-12 items-center justify-center border border-[#a98656] px-7 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a693d] transition-colors hover:bg-[#a98656] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a693d] motion-reduce:transition-none sm:left-0 sm:mt-7"
+        >
+          {content.primaryAction.text}
+        </CommercialActionLink>
+      </>
+    );
   }
 
   const content = commercialBlogRental[locale];

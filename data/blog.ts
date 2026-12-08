@@ -37,13 +37,14 @@ export const blogPosts = [
   {
     id: "mintaHillsVillas",
     slugs: {
-      tr: "kemerde-minta-hills-villalari",
-      en: "villas-at-minta-hills-in-kemer",
-      de: "villen-von-minta-hills-in-kemer",
-      ru: "villy-minta-hills-v-kemere",
+      tr: "kemer-villa",
+      en: "villas-in-kemer",
+      de: "villen-in-kemer",
+      ru: "villy-v-kemere",
     },
     image: "/images/exteriors/villa-1.jpg",
     publishedAt: "2026-12-04",
+    updatedAt: "2026-12-08",
     status: "published",
   },
   {

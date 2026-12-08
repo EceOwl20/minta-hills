@@ -9,6 +9,15 @@ const MIN_ADULTS = 1;
 const MAX_GUESTS = 6;
 const CHILD_AGES = Array.from({ length: 13 }, (_, age) => age);
 
+type Props = {
+  contactHref?: string;
+  landingGroup?: number;
+};
+
+type AnalyticsWindow = Window & {
+  dataLayer?: Record<string, unknown>[];
+};
+
 function CounterButton({
   label,
   disabled,
@@ -41,7 +50,10 @@ function CounterButton({
   );
 }
 
-export default function ReservationWidget() {
+export default function ReservationWidget({
+  contactHref,
+  landingGroup,
+}: Props = {}) {
   const t = useTranslations("ReservationWidget");
   const locale = useLocale();
 
@@ -73,6 +85,28 @@ export default function ReservationWidget() {
     }
 
     setError("");
+
+    if (landingGroup) {
+      const analyticsWindow = window as AnalyticsWindow;
+      analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
+      analyticsWindow.dataLayer.push({
+        event: contactHref
+          ? "availability_contact_click"
+          : "booking_click",
+        landing_group: landingGroup,
+        language: locale,
+      });
+    }
+
+    if (contactHref) {
+      const contactUrl = new URL(contactHref, window.location.origin);
+      if (checkIn) contactUrl.searchParams.set("checkIn", checkIn);
+      if (checkOut) contactUrl.searchParams.set("checkOut", checkOut);
+      contactUrl.searchParams.set("adults", String(adults));
+      contactUrl.searchParams.set("children", String(children));
+      window.location.assign(contactUrl.toString());
+      return;
+    }
 
     const reservationUrl = buildReservationUrl(locale, {
       checkIn: checkIn || undefined,

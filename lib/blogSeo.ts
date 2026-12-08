@@ -372,6 +372,22 @@ export function buildBlogArticleJsonLd({
 
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: post.title,
+        description:
+          commercialSeo?.metaDescription ?? post.excerpt,
+        inLanguage: locale,
+        breadcrumb: {
+          "@id": `${url}#breadcrumb`,
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: image,
+        },
+      },
+      {
         "@type": "BlogPosting",
         "@id": `${url}#article`,
 
@@ -417,23 +433,26 @@ export function buildBlogArticleJsonLd({
         },
       },
 
-      buildBreadcrumbJsonLd([
-        {
-          name: homeLabel,
-          url: getLocalizedAbsoluteUrl(
-            "/",
-            locale
-          ),
-        },
-        {
-          name: blogLabel,
-          url: blogUrl,
-        },
-        {
-          name: post.title,
-          url,
-        },
-      ]),
+      {
+        ...buildBreadcrumbJsonLd([
+          {
+            name: homeLabel,
+            url: getLocalizedAbsoluteUrl(
+              "/",
+              locale
+            ),
+          },
+          {
+            name: blogLabel,
+            url: blogUrl,
+          },
+          {
+            name: post.title,
+            url,
+          },
+        ]),
+        "@id": `${url}#breadcrumb`,
+      },
 
       ...(faqs?.length
         ? [

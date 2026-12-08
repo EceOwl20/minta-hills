@@ -1,13 +1,15 @@
 import ReservationWidget from "@/components/home/ReservationWidget";
 import FaqSection from "@/components/villas/FaqSection";
-import { getTranslations } from "next-intl/server";
+import CommercialActionLink from "@/components/blog/CommercialActionLink";
 import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
-import { commercialBlogVilla } from "@/data/commercialBlogVilla";
+import {
+  commercialBlogVilla,
+  type CommercialBlogBlock,
+} from "@/data/commercialBlogVilla";
 import type { BlogLocale, BlogPostId } from "@/data/blog";
 import { Link } from "@/i18n/navigation";
 import { getLocalizedBlogSlug } from "@/lib/blog";
-import { getReservationUrl } from "@/lib/reservation";
 
 type Props = {
   postId: Extract<
@@ -25,63 +27,6 @@ const paragraphClassName =
 
 const linkClassName =
   "inline-flex border-b border-brand-dark pb-1 text-[13px] font-semibold tracking-[0.04em] text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none";
-
-const villaSectionLinkLabels: Record<
-  BlogLocale,
-  Record<"gallery" | "map", string>
-> = {
-  tr: {
-    gallery: "galerideki geniş dış çekimlere",
-    map: "konum haritasında",
-  },
-  en: {
-    gallery: "wide shots in the gallery",
-    map: "property map",
-  },
-  de: {
-    gallery: "Außenaufnahmen in der Fotogalerie",
-    map: "Karte mit dem Standort der Anlage",
-  },
-  ru: {
-    gallery: "общие планы территории в фотогалерее",
-    map: "карте с расположением вилл",
-  },
-};
-
-function VillaParagraph({
-  paragraph,
-  locale,
-  link,
-}: {
-  paragraph: string;
-  locale: BlogLocale;
-  link?: "gallery" | "map";
-}) {
-  if (!link) {
-    return <p className={paragraphClassName}>{paragraph}</p>;
-  }
-
-  const label = villaSectionLinkLabels[locale][link];
-
-  if (!paragraph.includes(label)) {
-    return <p className={paragraphClassName}>{paragraph}</p>;
-  }
-
-  const [before, after] = paragraph.split(label);
-
-  return (
-    <p className={paragraphClassName}>
-      {before}
-      <Link
-        href={link === "gallery" ? "/gallery" : "/contact"}
-        className="border-b border-current text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none"
-      >
-        {label}
-      </Link>
-      {after}
-    </p>
-  );
-}
 
 function RentalArticle({ locale }: { locale: BlogLocale }) {
   const content = commercialBlogRental[locale];
@@ -138,75 +83,110 @@ function RentalArticle({ locale }: { locale: BlogLocale }) {
   );
 }
 
-function VillaArticle({
-  locale,
-  bookingLabel,
+function InlineContent({ block }: { block: CommercialBlogBlock }) {
+  if (!block.segments) {
+    return block.text;
+  }
+
+  return block.segments.map((segment, index) => {
+    if (!segment.href) {
+      return <span key={index}>{segment.text}</span>;
+    }
+
+    const isExternal = segment.href.startsWith("http");
+
+    return (
+      <a
+        key={`${segment.href}-${index}`}
+        href={segment.href}
+        {...(isExternal
+          ? {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            }
+          : {})}
+        className="border-b border-current text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none"
+      >
+        {segment.text}
+      </a>
+    );
+  });
+}
+
+function ArticleBlock({
+  block,
+  index,
 }: {
-  locale: BlogLocale;
-  bookingLabel: string;
+  block: CommercialBlogBlock;
+  index: number;
 }) {
+  if (block.type === "h2") {
+    return (
+      <h2
+        id={`section-${index}`}
+        className="mt-16 scroll-mt-28 font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.1] tracking-[-0.03em] first:mt-0 md:mt-24"
+      >
+        <InlineContent block={block} />
+      </h2>
+    );
+  }
+
+  if (block.type === "h3") {
+    return (
+      <h3 className="mt-10 font-serif text-[clamp(23px,2.2vw,32px)] font-normal leading-[1.25] tracking-[-0.02em]">
+        <InlineContent block={block} />
+      </h3>
+    );
+  }
+
+  if (block.type === "link" && block.href) {
+    const isExternal = block.href.startsWith("http");
+
+    return (
+      <p className="mt-7">
+        <a
+          href={block.href}
+          {...(isExternal
+            ? {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              }
+            : {})}
+          className={linkClassName}
+        >
+          {block.text}
+          <span aria-hidden="true" className="ml-2">
+            ↗
+          </span>
+        </a>
+      </p>
+    );
+  }
+
+  return (
+    <p className={paragraphClassName}>
+      <InlineContent block={block} />
+    </p>
+  );
+}
+
+function VillaArticle({ locale }: { locale: BlogLocale }) {
   const content = commercialBlogVilla[locale];
+  const eventName =
+    locale === "de"
+      ? "availability_contact_click"
+      : "booking_click";
 
   return (
     <>
       <div className={articleClassName}>
-        <section>
-          <h2 className="font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.1] tracking-[-0.03em]">
-            {content.summaryTitle}
-          </h2>
-          <div className="mt-8 border-y border-black/20">
-            <table className="w-full table-fixed border-collapse text-left">
-              <thead>
-                <tr className="border-b border-black/20">
-                  {content.summaryHeaders.map((header) => (
-                    <th
-                      key={header}
-                      scope="col"
-                      className="px-2 py-4 text-[9px] font-semibold uppercase leading-5 tracking-[0.08em] text-text-label first:w-[36%] first:pl-0 last:pr-0 sm:px-4 sm:py-5 sm:text-[11px] sm:tracking-[0.12em]"
-                    >
-                      {header}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {content.summaryRows.map(([label, value]) => (
-                  <tr key={label} className="border-b border-black/10 last:border-0">
-                    <th
-                      scope="row"
-                      className="break-words px-2 py-4 pl-0 align-top text-[12px] font-semibold leading-6 sm:px-4 sm:py-5 sm:text-[15px] sm:leading-7"
-                    >
-                      {label}
-                    </th>
-                    <td className="break-words px-2 py-4 pr-0 align-top text-[12px] leading-6 text-text-body sm:px-4 sm:py-5 sm:text-[15px] sm:leading-7">
-                      {value}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <div className={articleClassName}>
-        <div className="space-y-14 md:space-y-20">
-          {content.sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.1] tracking-[-0.03em]">
-                {section.title}
-              </h2>
-              {section.paragraphs.map((paragraph) => (
-                <VillaParagraph
-                  key={paragraph}
-                  paragraph={paragraph}
-                  locale={locale}
-                  link={section.link}
-                />
-              ))}
-            </section>
-          ))}
-        </div>
+        {content.blocks.map((block, index) => (
+          <ArticleBlock
+            key={`${block.type}-${index}`}
+            block={block}
+            index={index}
+          />
+        ))}
       </div>
 
       <FaqSection
@@ -216,22 +196,25 @@ function VillaArticle({
       />
 
       <section className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        <p className="mx-auto max-w-[760px] font-serif text-[clamp(28px,3vw,44px)] leading-[1.2] tracking-[-0.025em]">
-          {content.availabilityCta}
-        </p>
-        <a
-          href={getReservationUrl(locale)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <h2 className="mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]">
+          {content.closingTitle}
+        </h2>
+        {content.closingParagraphs.map((paragraph) => (
+          <p
+            key={paragraph}
+            className="mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]"
+          >
+            {paragraph}
+          </p>
+        ))}
+        <CommercialActionLink
+          href={content.closingAction.href}
+          eventName={eventName}
+          locale={locale}
           className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
         >
-          {bookingLabel}
-        </a>
-        {content.calendarNote && (
-          <p className="mx-auto mt-4 max-w-[620px] text-[12px] leading-6 text-white/70">
-            {content.calendarNote}
-          </p>
-        )}
+          {content.closingAction.text}
+        </CommercialActionLink>
       </section>
     </>
   );
@@ -246,27 +229,28 @@ export function isCommercialBlogPostId(
   );
 }
 
-export default async function CommercialBlogContent({
+export default function CommercialBlogContent({
   postId,
   locale,
 }: Props) {
-  const t = await getTranslations({
-    locale,
-    namespace: "ReservationWidget",
-  });
+  const villaContent = commercialBlogVilla[locale];
 
   return (
     <>
-      <ReservationWidget />
+      <ReservationWidget
+        landingGroup={postId === "mintaHillsVillas" ? 26 : undefined}
+        contactHref={
+          postId === "mintaHillsVillas" && locale === "de"
+            ? villaContent.primaryAction.href
+            : undefined
+        }
+      />
       <CommercialVillaGallery locale={locale} />
 
       {postId === "villaRentalBooking" ? (
         <RentalArticle locale={locale} />
       ) : (
-        <VillaArticle
-          locale={locale}
-          bookingLabel={t("submit")}
-        />
+        <VillaArticle locale={locale} />
       )}
     </>
   );
