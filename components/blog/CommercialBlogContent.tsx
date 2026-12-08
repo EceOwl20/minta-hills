@@ -2,23 +2,82 @@ import ReservationWidget from "@/components/home/ReservationWidget";
 import Ota2 from "@/components/sections/Ota2";
 import FaqSection from "@/components/villas/FaqSection";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
+
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import {
   commercialBlogVilla,
   type CommercialBlogBlock,
+  type CommercialBlogTextBlock,
 } from "@/data/commercialBlogVilla";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
+import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
+
 import type { BlogLocale, BlogPostId } from "@/data/blog";
 
+const commercialArticles = {
+  villaCapacity: {
+    content: commercialVillaCapacity,
+    landingGroup: 23,
+    eventName: "capacity_enquiry_click",
+    faqId: "villa-capacity-blog-faq-heading",
+    useContact: true,
+  },
+
+  yearRoundVillaRental: {
+    content: commercialYearRoundVillaRental,
+    landingGroup: 24,
+    eventName: "availability_contact_click",
+    faqId: "year-round-blog-faq-heading",
+    useContact: true,
+  },
+
+  villaRentalBooking: {
+    content: commercialBlogRental,
+    landingGroup: 25,
+    eventName: "booking_click",
+    faqId: "rental-blog-faq-heading",
+    useContact: false,
+  },
+
+  mintaHillsVillas: {
+    content: commercialBlogVilla,
+    landingGroup: 26,
+    eventName: "booking_click",
+    faqId: "villa-blog-faq-heading",
+    useContact: false,
+  },
+} as const;
+
+type CommercialPostId = Extract<
+  BlogPostId,
+  keyof typeof commercialArticles
+>;
+
 type Props = {
-  postId: Extract<
-    BlogPostId,
-    | "yearRoundVillaRental"
-    | "villaRentalBooking"
-    | "mintaHillsVillas"
-  >;
+  postId: CommercialPostId;
   locale: BlogLocale;
 };
+
+type ArticleAction = {
+  type: "link";
+  text: string;
+  href: string;
+};
+
+type ArticleContentData = {
+  primaryAction: ArticleAction;
+  blocks: readonly CommercialBlogBlock[];
+  faqTitle: string;
+  faqs: readonly {
+    question: string;
+    answer: string;
+  }[];
+  closingTitle: string;
+  closingParagraphs: readonly string[];
+  closingLinks?: readonly ArticleAction[];
+  closingAction: ArticleAction;
+};
+
 
 const articleClassName =
   "mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-16 md:py-24";
@@ -29,103 +88,37 @@ const paragraphClassName =
 const linkClassName =
   "inline-flex border-b border-brand-dark pb-1 text-[13px] font-semibold tracking-[0.04em] text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none";
 
-function RentalArticle({ locale }: { locale: BlogLocale }) {
-  const content = commercialBlogRental[locale];
+const closingTitleClassName =
+  "mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]";
 
-  return (
-    <>
-      <div className={articleClassName}>
-        {content.blocks.map((block, index) => (
-          <ArticleBlock
-            key={`${block.type}-${index}`}
-            block={block}
-            index={index}
-          />
-        ))}
-      </div>
+const closingParagraphClassName =
+  "mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]";
 
-      <FaqSection
-        title={content.faqTitle}
-        items={content.faqs}
-        id="rental-blog-faq-heading"
-      />
+const closingActionClassName =
+  "mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
 
-      <section className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        <h2 className="mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]">
-          {content.closingTitle}
-        </h2>
-        {content.closingParagraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]"
-          >
-            {paragraph}
-          </p>
-        ))}
-        <CommercialActionLink
-          href={content.closingAction.href}
-          eventName="booking_click"
-          landingGroup={25}
-          locale={locale}
-          className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-        >
-          {content.closingAction.text}
-        </CommercialActionLink>
-      </section>
-    </>
-  );
+function isExternalLink(href: string) {
+  try {
+    const url = new URL(href, "https://mintahills.com");
+
+    return (
+      ["http:", "https:"].includes(url.protocol) &&
+      !["mintahills.com", "www.mintahills.com"].includes(
+        url.hostname
+      )
+    );
+  } catch {
+    return false;
+  }
 }
 
-function YearRoundArticle({ locale }: { locale: BlogLocale }) {
-  const content = commercialYearRoundVillaRental[locale];
-
-  return (
-    <>
-      <div className={articleClassName}>
-        {content.blocks.map((block, index) => (
-          <ArticleBlock
-            key={`${block.type}-${index}`}
-            block={block}
-            index={index}
-          />
-        ))}
-      </div>
-
-      <FaqSection
-        title={content.faqTitle}
-        items={content.faqs}
-        id="year-round-blog-faq-heading"
-      />
-
-      <section className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        <h2 className="mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]">
-          {content.closingTitle}
-        </h2>
-        {content.closingParagraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]"
-          >
-            {paragraph}
-          </p>
-        ))}
-        <CommercialActionLink
-          href={content.closingAction.href}
-          eventName="availability_contact_click"
-          landingGroup={24}
-          locale={locale}
-          className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
-        >
-          {content.closingAction.text}
-        </CommercialActionLink>
-      </section>
-    </>
-  );
-}
-
-function InlineContent({ block }: { block: CommercialBlogBlock }) {
-  if (!block.segments) {
-    return block.text;
+function InlineContent({
+  block,
+}: {
+  block: CommercialBlogTextBlock;
+}) {
+  if (!block.segments?.length) {
+    return block.text ?? "";
   }
 
   return block.segments.map((segment, index) => {
@@ -133,7 +126,7 @@ function InlineContent({ block }: { block: CommercialBlogBlock }) {
       return <span key={index}>{segment.text}</span>;
     }
 
-    const isExternal = segment.href.startsWith("http");
+    const isExternal = isExternalLink(segment.href);
 
     return (
       <a
@@ -160,6 +153,61 @@ function ArticleBlock({
   block: CommercialBlogBlock;
   index: number;
 }) {
+  if (block.type === "table") {
+    return (
+      <div
+        role="region"
+        aria-label={block.headers.join(", ")}
+        tabIndex={0}
+        className="my-8 w-full overflow-x-auto rounded-sm border border-brand-dark/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark md:my-10"
+      >
+        <table className="w-full min-w-[600px] border-collapse text-left text-[14px] leading-relaxed md:text-[16px]">
+          <thead className="bg-brand-dark text-white">
+            <tr>
+              {block.headers.map((header, headerIndex) => (
+                <th
+                  key={headerIndex}
+                  scope="col"
+                  className="px-5 py-4 font-semibold"
+                >
+                  {header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody>
+            {block.rows.map((row, rowIndex) => (
+              <tr
+                key={rowIndex}
+                className="border-b border-brand-dark/10 last:border-b-0 even:bg-brand-dark/[0.035]"
+              >
+                {row.map((cell, cellIndex) =>
+                  cellIndex === 0 ? (
+                    <th
+                      key={cellIndex}
+                      scope="row"
+                      className="px-5 py-4 align-top font-semibold text-brand-dark"
+                    >
+                      {cell}
+                    </th>
+                  ) : (
+                    <td
+                      key={cellIndex}
+                      className="px-5 py-4 align-top text-text-body"
+                    >
+                      {cell}
+                    </td>
+                  )
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   if (block.type === "h2") {
     return (
       <h2
@@ -180,7 +228,7 @@ function ArticleBlock({
   }
 
   if (block.type === "link" && block.href) {
-    const isExternal = block.href.startsWith("http");
+    const isExternal = isExternalLink(block.href);
 
     return (
       <p className="mt-7">
@@ -195,6 +243,7 @@ function ArticleBlock({
           className={linkClassName}
         >
           {block.text}
+
           <span aria-hidden="true" className="ml-2">
             ↗
           </span>
@@ -210,8 +259,14 @@ function ArticleBlock({
   );
 }
 
-function VillaArticle({ locale }: { locale: BlogLocale }) {
-  const content = commercialBlogVilla[locale];
+function CommercialArticle({
+  postId,
+  locale,
+}: Props) {
+  const config = commercialArticles[postId];
+
+  const content: ArticleContentData =
+    config.content[locale];
 
   return (
     <>
@@ -228,42 +283,59 @@ function VillaArticle({ locale }: { locale: BlogLocale }) {
       <FaqSection
         title={content.faqTitle}
         items={content.faqs}
-        id="villa-blog-faq-heading"
+        id={config.faqId}
       />
 
-      <section className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        <h2 className="mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]">
-          {content.closingTitle}
-        </h2>
-        {content.closingParagraphs.map((paragraph) => (
-          <p
-            key={paragraph}
-            className="mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]"
-          >
-            {paragraph}
-          </p>
-        ))}
+      {!!content.closingLinks?.length && (
+        <div className="mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-10 md:py-14">
+          {content.closingLinks.map((link, index) => (
+            <ArticleBlock
+              key={`${link.href}-${index}`}
+              block={link}
+              index={index}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
+        {content.closingTitle.trim() && (
+          <h2 className={closingTitleClassName}>
+            {content.closingTitle}
+          </h2>
+        )}
+
+        {content.closingParagraphs.map(
+          (paragraph, index) => (
+            <p
+              key={index}
+              className={closingParagraphClassName}
+            >
+              {paragraph}
+            </p>
+          )
+        )}
+
         <CommercialActionLink
           href={content.closingAction.href}
-          eventName="booking_click"
-          landingGroup={26}
+          eventName={config.eventName}
+          landingGroup={config.landingGroup}
           locale={locale}
-          className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
+          className={closingActionClassName}
         >
           {content.closingAction.text}
         </CommercialActionLink>
-      </section>
+      </div>
     </>
   );
 }
 
 export function isCommercialBlogPostId(
   postId: BlogPostId
-): postId is Props["postId"] {
-  return (
-    postId === "villaRentalBooking" ||
-    postId === "mintaHillsVillas" ||
-    postId === "yearRoundVillaRental"
+): postId is CommercialPostId {
+  return Object.prototype.hasOwnProperty.call(
+    commercialArticles,
+    postId
   );
 }
 
@@ -271,33 +343,25 @@ export default function CommercialBlogContent({
   postId,
   locale,
 }: Props) {
-  const landingGroup =
-    postId === "yearRoundVillaRental"
-      ? 24
-      : postId === "mintaHillsVillas"
-        ? 26
-        : 25;
-  const contactHref =
-    postId === "yearRoundVillaRental"
-      ? commercialYearRoundVillaRental[locale].primaryAction.href
-      : undefined;
+  const config = commercialArticles[postId];
+
+  const contactHref = config.useContact
+    ? config.content[locale].primaryAction.href
+    : undefined;
 
   return (
     <>
       <ReservationWidget
-        landingGroup={landingGroup}
+        landingGroup={config.landingGroup}
         contactHref={contactHref}
       />
 
-      <Ota2 landingGroup={landingGroup} />
+      <Ota2 landingGroup={config.landingGroup} />
 
-      {postId === "yearRoundVillaRental" ? (
-        <YearRoundArticle locale={locale} />
-      ) : postId === "villaRentalBooking" ? (
-        <RentalArticle locale={locale} />
-      ) : (
-        <VillaArticle locale={locale} />
-      )}
+      <CommercialArticle
+        postId={postId}
+        locale={locale}
+      />
     </>
   );
 }

@@ -15,6 +15,6 @@ export const bookingPlatforms = [
     id: "airbnb",
     name: "Airbnb",
     logo: "/images/branding/airbnb.svg",
-    href: "https://www.airbnb.com/s/Minta-Hills-Kemer/homes",
+    href: "airbnb.com/h/mintapromo",
   },
 ] as const;

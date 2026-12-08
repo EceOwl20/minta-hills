@@ -22,6 +22,7 @@ import JsonLd from "@/components/common/JsonLd";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
+import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 
 import {
   getBlogPostDetail,
@@ -34,6 +35,13 @@ import {
   buildBlogArticleJsonLd,
 } from "@/lib/blogSeo";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+
+const commercialBlogContents = {
+  villaCapacity: commercialVillaCapacity,
+  yearRoundVillaRental: commercialYearRoundVillaRental,
+  villaRentalBooking: commercialBlogRental,
+  mintaHillsVillas: commercialBlogVilla,
+} as const;
 
 type Props = {
   params: Promise<{
@@ -116,20 +124,15 @@ export default async function BlogDetailPage({
     notFound();
   }
 
-  const jsonLd = buildBlogArticleJsonLd({
-    locale,
-    post,
-    homeLabel: t("breadcrumbs.home"),
-    blogLabel: t("breadcrumbs.blog"),
-    faqs:
-      post.id === "yearRoundVillaRental"
-        ? commercialYearRoundVillaRental[locale].faqs
-        : post.id === "villaRentalBooking"
-        ? commercialBlogRental[locale].faqs
-        : post.id === "mintaHillsVillas"
-          ? commercialBlogVilla[locale].faqs
-          : undefined,
-  });
+const jsonLd = buildBlogArticleJsonLd({
+  locale,
+  post,
+  homeLabel: t("breadcrumbs.home"),
+  blogLabel: t("breadcrumbs.blog"),
+  faqs: isCommercialBlogPostId(post.id)
+    ? commercialBlogContents[post.id][locale].faqs
+    : undefined,
+});
 
   return (
     <main

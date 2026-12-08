@@ -454,7 +454,7 @@
     "eyebrow": "INSIDE THE VILLA",
     "title": "Your daily routine,",
     "subtitle": "uninterrupted.",
-    "description": "Mevcut İngilizce açıklamanız"
+   "description": "Our villas are fully equipped to make your stay comfortable and allow you to enjoy your daily routine just as you would at home."
   },
   "villas": {
     "eyebrow": "IN EVERY VILLA",
@@ -498,8 +498,8 @@
 },
 
 "contact": {
-  "eyebrow": "Yol tarifi",
-  "title": "Tesise <italic>ne kadar</italic> uzaktasınız?"
+  "eyebrow": "DIRECTIONS",
+  "title": "<italic>How far</italic> are you from Minta Hills?"
 }
   },
   "distance": "{distance, number} KM",
@@ -884,6 +884,11 @@
     "excerpt": "Explore three-bedroom villas for up to six in Arslanbucak, Kemer. See the sleeping layout, orange grove and routes to the coast, then check your dates.",
     "imageAlt": "Minta Hills villa exterior, balconies and garden"
   },
+  "villaCapacity": {
+  "title": "Three-bedroom villa in Kemer for two to six guests",
+  "excerpt": "See how two to six guests can share a villa in Kemer. Compare the three bedrooms, two double beds and two singles, then enquire for your group.",
+  "imageAlt": "Bedroom and sleeping arrangement at a Minta Hills villa"
+},
   "ciraliYanartasOlympos": {
   "title": "Çıralı, Yanartaş and Olympos: A One-Day Nature and History Itinerary",
   "excerpt": "A guide to combining a peaceful beach, an ancient city and natural flames after dark in a single itinerary.",

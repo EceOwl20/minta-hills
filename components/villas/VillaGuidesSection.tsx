@@ -15,6 +15,11 @@ export default async function VillaGuidesSection({ posts }: Props) {
     getTranslations("BlogPage"),
   ]);
 
+  const gridColumns =
+  posts.length === 4
+    ? "xl:grid-cols-4"
+    : "xl:grid-cols-3";
+
   return (
     <section
       aria-labelledby="villa-guides-heading"
@@ -38,7 +43,8 @@ export default async function VillaGuidesSection({ posts }: Props) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:mt-16 xl:grid-cols-3">
+       <div className={`mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:mt-16 ${gridColumns}`}
+>
           {posts.map((post) => (
             <article key={post.id} className="min-w-0 bg-white">
               <Link
@@ -53,17 +59,23 @@ export default async function VillaGuidesSection({ posts }: Props) {
                     src={post.image}
                     alt={post.imageAlt}
                     fill
-                    sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 43vw, 28vw"
+                   sizes={`(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 43vw, ${
+  posts.length === 4 ? "21vw" : "28vw"
+}`}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
 
-                <div className="flex flex-col justify-center p-7 md:p-8 xl:p-10">
-                  <h3 className="font-sans text-[clamp(24px,2vw,34px)] font-normal leading-[1.15] tracking-[0.02em] text-brand-dark">
+               <div
+  className={`flex flex-col justify-center p-7 md:p-8 ${
+    posts.length === 4 ? "xl:p-6" : "xl:p-10"
+  }`}
+>
+                  <h3 className="font-sans text-[clamp(20px,2vw,24px)] font-normal leading-[1.15] tracking-[0.02em] text-brand-dark">
                     {post.title}
                   </h3>
 
-                  <p className="mt-4 text-[15px] leading-[1.7] text-text-body">
+                  <p className="mt-4 text-[15px] leading-[1.5] text-text-body">
                     {post.excerpt}
                   </p>
 

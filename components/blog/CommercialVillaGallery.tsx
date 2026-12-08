@@ -11,7 +11,7 @@ import {
   commercialBlogGalleryCopy,
   type CommercialGalleryCategoryId,
 } from "@/data/commercialBlogGallery";
-import type { BlogLocale, BlogPostId } from "@/data/blog";
+import type { BlogLocale, BlogPostId, CommercialBlogPostId } from "@/data/blog";
 import { Link } from "@/i18n/navigation";
 import { formatBlogDate } from "@/lib/formatDate";
 import type { BlogPostSummary } from "@/lib/blog";
@@ -24,12 +24,7 @@ type ActiveGallery = {
 type Props = {
   locale: BlogLocale;
   post: BlogPostSummary;
-  postId: Extract<
-    BlogPostId,
-    | "yearRoundVillaRental"
-    | "villaRentalBooking"
-    | "mintaHillsVillas"
-  >;
+  postId: CommercialBlogPostId;
 };
 
 export default function CommercialVillaGallery({

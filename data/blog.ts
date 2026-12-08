@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "villaCapacity"
   | "yearRoundVillaRental"
   | "villaRentalBooking"
   | "mintaHillsVillas"
@@ -12,6 +13,14 @@ export type BlogPostId =
   | "phaselisGuide"
   | "kemerVillaHoliday"
   | "kemerTravelGuide";
+
+  export type CommercialBlogPostId = Extract<
+  BlogPostId,
+  | "villaCapacity"
+  | "yearRoundVillaRental"
+  | "villaRentalBooking"
+  | "mintaHillsVillas"
+>;
 
 export type BlogPostConfig = {
   id: BlogPostId;
@@ -23,6 +32,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "villaCapacity",
+  slugs: {
+    tr: "kemerde-villa-kapasitesi-ve-yatak-yerlesimi",
+    en: "villa-capacity-and-bedroom-layout-in-kemer",
+    de: "villa-in-kemer-belegung-und-schlafzimmer",
+    ru: "vmestimost-i-spalni-villy-v-kemere",
+  },
+  image: "/images/exteriors/villa-1.jpg",
+  publishedAt: "2026-12-08",
+  status: "published",
+},
   {
     id: "yearRoundVillaRental",
     slugs: {

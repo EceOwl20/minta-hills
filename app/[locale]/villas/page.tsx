@@ -21,6 +21,13 @@ import VillaGuidesSection from "@/components/villas/VillaGuidesSection";
 import type { BlogLocale } from "@/data/blog";
 import { getBlogPostSummaries } from "@/lib/blog";
 
+const villaGuidePostIds = new Set<string>([
+  "mintaHillsVillas",
+  "villaRentalBooking",
+  "yearRoundVillaRental",
+  "villaCapacity",
+]);
+
 type Props = {
   params: Promise<{
     locale: string;
@@ -39,14 +46,9 @@ export default async function VillasPage({
     namespace: "VillasPage.hero",
   });
 
-  const guidePosts = (
-    await getBlogPostSummaries(locale as BlogLocale)
-  ).filter(
-    (post) =>
-      post.id === "yearRoundVillaRental" ||
-      post.id === "mintaHillsVillas" ||
-      post.id === "villaRentalBooking"
-  );
+const guidePosts = (
+  await getBlogPostSummaries(locale as BlogLocale)
+).filter((post) => villaGuidePostIds.has(post.id));
 
   return (
     <main id="main">

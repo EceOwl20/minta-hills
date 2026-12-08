@@ -10,8 +10,11 @@ type AnalyticsWindow = Window & {
 
 type Props = {
   href: string;
-  eventName: "booking_click" | "availability_contact_click";
-  landingGroup: 24 | 25 | 26;
+  eventName:
+  | "booking_click"
+  | "availability_contact_click"
+  | "capacity_enquiry_click";
+  landingGroup:  23 | 24 | 25 | 26;
   locale: BlogLocale;
   className?: string;
   children: ReactNode;

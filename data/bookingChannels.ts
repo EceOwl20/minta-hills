@@ -17,7 +17,7 @@ export const bookingChannels: readonly BookingChannel[] = [
   id: "airbnb",
   name: "Airbnb",
   logo: "/images/partners/airbnb.svg",
-  href: "https://www.airbnb.com.tr/rooms/1172269538581171084?adults=1&s=67&unique_share_id=e112f6cd-af77-46e7-8d52-23a32ef8a5bb",
+  href: "airbnb.com/h/mintapromo",
   enabled: true,
 },
 

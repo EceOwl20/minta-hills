@@ -452,7 +452,7 @@
     "eyebrow": "IN DER VILLA",
     "title": "Ihr gewohnter Alltag,",
     "subtitle": "ohne Unterbrechung.",
-    "description": "Mevcut Almanca açıklamanız"
+   "description": "Unsere Villen sind vollständig ausgestattet, damit Sie Ihren Aufenthalt komfortabel genießen und Ihren gewohnten Alltag wie zu Hause fortführen können."
   },
   "villas": {
     "eyebrow": "IN JEDER VILLA",
@@ -884,6 +884,11 @@
     "excerpt": "Entdecken Sie die Villen von Minta Hills in Arslanbucak bei Kemer. Drei Schlafzimmer für bis zu sechs Gäste, Orangenhain und Infos zur Anreise. Termine anfragen.",
     "imageAlt": "Minta Hills Villa mit Balkonen und Garten"
   },
+  "villaCapacity": {
+  "title": "Villa in Kemer für zwei bis sechs Personen mit drei Schlafzimmern",
+  "excerpt": "Vergleichen Sie die Belegung für zwei bis sechs Gäste in Kemer. Drei Schlafzimmer, zwei Doppelbetten und zwei Einzelbetten stehen zur Verfügung.",
+  "imageAlt": "Schlafzimmer und Bettenanordnung in einer Villa bei Minta Hills"
+},
   "ciraliYanartasOlympos": {
   "title": "Çıralı, Yanartaş und Olympos: Eine Tagesroute durch Natur und Geschichte",
   "excerpt": "Ein Reiseführer, der einen ruhigen Strand, eine antike Stadt und natürliche Flammen bei Nacht auf einer Route verbindet.",

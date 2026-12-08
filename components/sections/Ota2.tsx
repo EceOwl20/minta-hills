@@ -27,7 +27,7 @@ const logoScales: Record<string, string> = {
 export default async function Ota2({
   landingGroup,
 }: {
-  landingGroup: 24 | 25 | 26;
+  landingGroup: 23 | 24 | 25 | 26;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();

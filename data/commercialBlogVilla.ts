@@ -5,12 +5,22 @@ export type CommercialBlogInline = {
   href?: string;
 };
 
-export type CommercialBlogBlock = {
+export type CommercialBlogTextBlock = {
   type: "h2" | "h3" | "p" | "link";
   text?: string;
   href?: string;
   segments?: readonly CommercialBlogInline[];
 };
+
+export type CommercialBlogTableBlock = {
+  type: "table";
+  headers: readonly string[];
+  rows: readonly (readonly string[])[];
+};
+
+export type CommercialBlogBlock =
+  | CommercialBlogTextBlock
+  | CommercialBlogTableBlock;
 
 export type CommercialBlogAction = {
   type: "link";
@@ -34,6 +44,7 @@ export type VillaBlogContent = {
   }[];
   closingTitle: string;
   closingParagraphs: readonly string[];
+  closingLinks?: readonly CommercialBlogAction[];
   closingAction: CommercialBlogAction;
 };
 
