@@ -40,7 +40,7 @@ const actionClassName = `
   flex min-h-16 flex-col items-center
   justify-center gap-1.5 px-2 py-2
   text-center text-[10px] font-medium
-  leading-snug text-[#131313]
+  leading-snug text-[#232323]
   transition-colors duration-200
   hover:bg-[#f7f5f0]
   focus-visible:outline-2
@@ -248,9 +248,9 @@ export default function MintaHillsAssistant({
             inline-flex size-12 items-center
             justify-center rounded-full
             border border-white/70
-            bg-[#131313] text-white
+            bg-[#232323] text-white
             shadow-lg transition-colors
-            hover:bg-white hover:text-[#131313]
+            hover:bg-white hover:text-[#232323]
           "
         >
           <Astroid
@@ -265,7 +265,7 @@ export default function MintaHillsAssistant({
             fixed inset-x-3 bottom-4 z-[70]
             flex h-[min(42rem,calc(100dvh-2rem))]
             flex-col overflow-hidden
-            border border-[#131313]/15
+            border border-[#232323]/15
             bg-[#f7f5f0]
             shadow-[0_24px_80px_rgba(0,0,0,0.25)]
             sm:inset-x-auto sm:bottom-6
@@ -278,7 +278,7 @@ export default function MintaHillsAssistant({
             className="
               flex shrink-0 items-center
               justify-between gap-4
-              bg-[#131313] px-5 py-4
+              bg-[#232323] px-5 py-4
               text-white
             "
           >
@@ -352,7 +352,7 @@ export default function MintaHillsAssistant({
                 className="
                   mt-1 inline-flex size-7 shrink-0
                   items-center justify-center
-                  rounded-full bg-[#131313]
+                  rounded-full bg-[#232323]
                   text-white
                 "
               >
@@ -366,7 +366,7 @@ export default function MintaHillsAssistant({
                 className="
                   max-w-[85%] whitespace-pre-line
                   rounded-[1.1rem_1.1rem_1.1rem_0.25rem]
-                  border border-[#131313]/10
+                  border border-[#232323]/10
                   bg-white px-4 py-3
                   text-[13px] leading-6
                   text-[#525252]
@@ -392,10 +392,10 @@ export default function MintaHillsAssistant({
                       sendMessage(item.question)
                     }
                     className="
-                      border border-[#131313]/15
+                      border border-[#232323]/15
                       bg-white px-3 py-2
                       text-left text-xs leading-5
-                      text-[#131313]
+                      text-[#232323]
                       transition-colors
                       hover:border-[#b99b6c]
                       hover:bg-[#fcfaf6]
@@ -422,7 +422,7 @@ export default function MintaHillsAssistant({
                     className="
                       mt-1 inline-flex size-7 shrink-0
                       items-center justify-center
-                      rounded-full bg-[#131313]
+                      rounded-full bg-[#232323]
                       text-white
                     "
                   >
@@ -442,11 +442,11 @@ export default function MintaHillsAssistant({
                       message.role === "user"
                         ? `
                           rounded-[1.1rem_1.1rem_0.25rem_1.1rem]
-                          bg-[#131313] text-white
+                          bg-[#232323] text-white
                         `
                         : `
                           rounded-[1.1rem_1.1rem_1.1rem_0.25rem]
-                          border border-[#131313]/10
+                          border border-[#232323]/10
                           bg-white text-[#525252]
                         `
                     }
@@ -462,8 +462,8 @@ export default function MintaHillsAssistant({
           <div
             className="
               grid shrink-0 grid-cols-3
-              divide-x divide-[#131313]/10
-              border-y border-[#131313]/10
+              divide-x divide-[#232323]/10
+              border-y border-[#232323]/10
               bg-white
             "
           >
@@ -476,7 +476,7 @@ export default function MintaHillsAssistant({
             >
               <CalendarCheck
                 aria-hidden="true"
-                className="size-4 text-[#131313]"
+                className="size-4 text-[#232323]"
               />
 
               {copy.booking}
@@ -490,7 +490,7 @@ export default function MintaHillsAssistant({
             >
               <House
                 aria-hidden="true"
-                className="size-4 text-[#131313]"
+                className="size-4 text-[#232323]"
               />
 
               {copy.villas}
@@ -504,7 +504,7 @@ export default function MintaHillsAssistant({
             >
               <Headphones
                 aria-hidden="true"
-                className="size-4 text-[#131313]"
+                className="size-4 text-[#232323]"
               />
 
               {copy.liveSupport}
@@ -522,7 +522,7 @@ export default function MintaHillsAssistant({
             <div
               className="
                 flex items-end gap-2
-                border border-[#131313]/15
+                border border-[#232323]/15
                 bg-[#faf9f6] p-2
                 focus-within:border-[#b99b6c]
               "
@@ -562,7 +562,7 @@ export default function MintaHillsAssistant({
                 className="
                   inline-flex size-10 shrink-0
                   items-center justify-center
-                  bg-[#131313] text-white
+                  bg-[#232323] text-white
                   transition-opacity
                   disabled:cursor-not-allowed
                   disabled:opacity-35
@@ -597,10 +597,10 @@ export default function MintaHillsAssistant({
             inline-flex size-[52px]
             items-center justify-center
             rounded-full border border-white
-            bg-[#131313] text-white
+            bg-[#232323] text-white
             shadow-[0_14px_38px_rgba(0,0,0,0.25)]
             transition-colors duration-200
-            hover:border-[#131313]
+            hover:border-[#232323]
             hover:bg-white hover:text-[#b99b6c]
             lg:right-7 lg:size-[60px]
           "
