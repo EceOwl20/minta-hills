@@ -11,6 +11,7 @@ type AnalyticsWindow = Window & {
 type Props = {
   href: string;
   eventName: "booking_click" | "availability_contact_click";
+  landingGroup: 25 | 26;
   locale: BlogLocale;
   className?: string;
   children: ReactNode;
@@ -19,6 +20,7 @@ type Props = {
 export default function CommercialActionLink({
   href,
   eventName,
+  landingGroup,
   locale,
   className,
   children,
@@ -39,7 +41,7 @@ export default function CommercialActionLink({
         analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
         analyticsWindow.dataLayer.push({
           event: eventName,
-          landing_group: 26,
+          landing_group: landingGroup,
           language: locale,
         });
       }}

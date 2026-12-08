@@ -32,6 +32,7 @@ export const blogPosts = [
     },
     image: "/images/exteriors/villa-night.jpg",
     publishedAt: "2026-12-05",
+    updatedAt: "2026-12-08",
     status: "published",
   },
   {

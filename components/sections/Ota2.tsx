@@ -8,7 +8,8 @@ import {
 import { bookingChannels } from "@/data/bookingChannels";
 import { routing } from "@/i18n/routing";
 import { getReservationUrl } from "@/lib/reservation";
-import mintalogo from "@/public/images/branding/logo-crest.png"
+import CommercialActionLink from "@/components/blog/CommercialActionLink";
+import mintalogo from "@/public/images/branding/logo-crest.png";
 
 const logoScales: Record<string, string> = {
   booking: "scale-[2.2]",
@@ -23,7 +24,11 @@ const logoScales: Record<string, string> = {
   tatilox: "scale-125",
 };
 
-export default async function Ota2() {
+export default async function Ota2({
+  landingGroup,
+}: {
+  landingGroup: 25 | 26;
+}) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();
   const locale = hasLocale(routing.locales, requestedLocale)
@@ -66,21 +71,27 @@ export default async function Ota2() {
               {t("description")}
             </p>
 
-            <a
+            <CommercialActionLink
               href={getReservationUrl(locale)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group text-white mt-8 inline-flex min-h-11 items-center gap-3 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+              eventName="booking_click"
+              landingGroup={landingGroup}
+              locale={locale}
+              className="group text-black justify-center px-1 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
             >
-                <Image src={mintalogo} alt="mintahills" width={72} height={72}/>
+              <Image
+                src={mintalogo}
+                alt=""
+                width={65}
+                height={65}
+              />
               {t("directBooking")}
               <span
                 aria-hidden="true"
-                className="text-white transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                className="text-black transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
               >
                 ↗
               </span>
-            </a>
+            </CommercialActionLink>
           </div>
         </div>
 
