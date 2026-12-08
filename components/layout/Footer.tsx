@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
-
+import { getLocale, getTranslations } from "next-intl/server";
+import NextLink from "next/link";
 import { Link } from "@/i18n/navigation";
 import { navigationItems } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
@@ -9,10 +9,26 @@ import { bookingPlatforms } from "@/data/footer";
 export default async function Footer() {
   const t = await getTranslations("Footer");
   const tNav = await getTranslations("Header.navigation");
+  const locale = await getLocale();
+
+    const blogNavigationItem = navigationItems.find(
+    (item) => item.key === "blog"
+  );
 
   const footerNavigation = navigationItems.filter(
     (item) => item.key !== "contact"
   );
+
+    const blogLinks = [
+    {
+      title: "Kemer Villa",
+      href: "/tr/blog/kemer-villa",
+    },
+    {
+      title: "Kemer'de Villa Kiralama ve Rezervasyon",
+      href: "/tr/blog/kemerde-villa-kiralama-ve-rezervasyon",
+    },
+  ];
 
   const year = new Date().getFullYear();
 
@@ -321,7 +337,58 @@ export default async function Footer() {
               </a>
 
             </div>
+            {/* Blog navigation */}
+{blogNavigationItem && (
+  <nav
+    aria-label={tNav(blogNavigationItem.key)}
+    className="mt-7 w-full min-w-0"
+  >
+    <ul>
+      <li>
+        <Link
+          href={blogNavigationItem.href}
+          className="
+            text-[12px] font-medium
+            leading-relaxed text-white/85
+            transition-colors duration-200
+            hover:text-white
+          "
+        >
+          {tNav(blogNavigationItem.key)}
+        </Link>
+
+        {locale === "tr" && (
+          <ul
+            className="
+              mt-3 flex flex-col gap-2.5
+              border-l border-white/20 pl-3
+            "
+          >
+            {blogLinks.map((blog) => (
+              <li key={blog.href} className="min-w-0">
+                <NextLink
+                  href={blog.href}
+                  className="
+                    block break-words
+                    text-[11.5px] font-light
+                    leading-relaxed text-white/65
+                    transition-colors duration-200
+                    hover:text-white
+                  "
+                >
+                  {blog.title}
+                </NextLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    </ul>
+  </nav>
+)}
           </div>
+
+          
         </div>
 
         {/* Bottom footer */}
