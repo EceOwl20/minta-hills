@@ -10,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/common/CookieConsent";
 import FloatingActions from "@/components/common/FloatingActions";
 import PagePreloader from "@/components/common/PagePreloader";
-import ConnexeaseLiveChat from "@/components/common/ConnexeaseLiveChat";
+import MintaHillsAssistant from "@/components/common/MintaHillsAssistant";
 import GoogleTagManager from "@/components/common/GoogleTagManager";
 import { siteConfig } from "@/data/site";
 
@@ -79,7 +79,11 @@ export default async function LocaleLayout({
           <FloatingActions />
           <CookieConsent />
           <GoogleTagManager />
-          <ConnexeaseLiveChat locale={locale} />
+         <MintaHillsAssistant
+  key={locale}
+  locale={locale}
+  bookingUrl="https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+/>
         </NextIntlClientProvider>
       </body>
     </html>

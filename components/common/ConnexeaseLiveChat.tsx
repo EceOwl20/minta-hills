@@ -1,13 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 
 import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/routing";
 
-const AUTO_OPEN_DELAY = 3500;
 const WEB_MESSENGER_SRC =
   "https://cdn.livechat.connexease.com/connexease.1.1.15.min.js";
 
@@ -45,50 +50,48 @@ declare global {
 
 type Props = {
   locale: Locale;
+  active?: boolean;
+  onFailure?: () => void;
 };
 
-export default function ConnexeaseLiveChat({ locale }: Props) {
+export default function ConnexeaseLiveChat({
+  locale,
+  active = false,
+  onFailure,
+}: Props) {
   const t = useTranslations("ConnexeaseChat");
-  const openTimerRef = useRef<number | null>(null);
-  const initializationRef = useRef<Promise<void> | null>(null);
 
-  const clearOpenTimer = useCallback(() => {
-    if (openTimerRef.current === null) return;
+  const [scriptReady, setScriptReady] = useState(false);
+  const [scriptFailed, setScriptFailed] = useState(false);
 
-    window.clearTimeout(openTimerRef.current);
-    openTimerRef.current = null;
-  }, []);
+  const initializationRef =
+    useRef<Promise<void> | null>(null);
 
-  const scheduleAutoOpen = useCallback(() => {
-    clearOpenTimer();
-
-    openTimerRef.current = window.setTimeout(() => {
-      try {
-        window.Connexease?.open();
-      } catch (error) {
-        console.error("Connexease chat could not be opened.", error);
-      }
-    }, AUTO_OPEN_DELAY);
-  }, [clearOpenTimer]);
-
-  const initializeChat = useCallback(() => {
+  const initializeChat = useCallback(async () => {
     const messenger = window.Connexease;
 
     if (!messenger) {
-      console.error("Connexease messenger could not be loaded.");
-      return Promise.resolve();
+      throw new Error(
+        "Connexease messenger could not be loaded."
+      );
     }
 
     if (
       window.__connexeaseInitialized &&
       window.__connexeaseLocale === locale
     ) {
-      scheduleAutoOpen();
-      return Promise.resolve();
+      return;
     }
 
     if (initializationRef.current) {
-      return initializationRef.current;
+      await initializationRef.current;
+
+      if (
+        window.__connexeaseInitialized &&
+        window.__connexeaseLocale === locale
+      ) {
+        return;
+      }
     }
 
     const initialization = (async () => {
@@ -98,55 +101,124 @@ export default function ConnexeaseLiveChat({ locale }: Props) {
         );
 
         if (!response.ok) {
-          throw new Error(`Settings request failed with ${response.status}.`);
+          throw new Error(
+            `Settings request failed with ${response.status}.`
+          );
         }
 
-        const data = (await response.json()) as SettingsResponse;
-        const defaultSettings = data.setting?.default_settings ?? {};
+        const data =
+          (await response.json()) as SettingsResponse;
+
+        const defaultSettings =
+          data.setting?.default_settings ?? {};
 
         if (window.__connexeaseInitialized) {
           await messenger.destroy();
+
+          window.__connexeaseInitialized = false;
         }
 
         await messenger.init({
           ...defaultSettings,
+
           integrationId: data.integration_id,
+
           locale: connexeaseLocales[locale],
+
           customText: {
             ...defaultSettings.customText,
+
             headerText: t("header"),
             introAppText: t("greeting"),
             inputPlaceholder: t("inputPlaceholder"),
             sendButtonText: t("send"),
-            conversationListHeaderText: t("conversations"),
-            conversationListPreviewUserText: t("you"),
-            newConversationButtonText: t("newConversation"),
-            prechatCaptureGreetingText: t("greeting"),
+
+            conversationListHeaderText:
+              t("conversations"),
+
+            conversationListPreviewUserText:
+              t("you"),
+
+            newConversationButtonText:
+              t("newConversation"),
+
+            prechatCaptureGreetingText:
+              t("greeting"),
           },
         });
 
         window.__connexeaseInitialized = true;
         window.__connexeaseLocale = locale;
-        scheduleAutoOpen();
       } catch (error) {
         window.__connexeaseInitialized = false;
-        console.error("Connexease initialization failed.", error);
-      } finally {
-        initializationRef.current = null;
+        throw error;
       }
     })();
 
     initializationRef.current = initialization;
-    return initialization;
-  }, [locale, scheduleAutoOpen, t]);
+
+    try {
+      await initialization;
+    } finally {
+      if (
+        initializationRef.current === initialization
+      ) {
+        initializationRef.current = null;
+      }
+    }
+  }, [locale, t]);
 
   useEffect(() => {
-    if (window.Connexease) {
-      void initializeChat();
+    if (!active) return;
+
+    if (scriptFailed) {
+      onFailure?.();
+      return;
     }
 
-    return clearOpenTimer;
-  }, [clearOpenTimer, initializeChat]);
+    if (!scriptReady && !window.Connexease) {
+      return;
+    }
+
+    let cancelled = false;
+
+    async function openChat() {
+      try {
+        await initializeChat();
+
+        if (cancelled) return;
+
+        if (!window.Connexease) {
+          throw new Error(
+            "Connexease is unavailable."
+          );
+        }
+
+        await window.Connexease.open();
+      } catch (error) {
+        console.error(
+          "Connexease chat could not be opened.",
+          error
+        );
+
+        if (!cancelled) {
+          onFailure?.();
+        }
+      }
+    }
+
+    void openChat();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    active,
+    scriptReady,
+    scriptFailed,
+    initializeChat,
+    onFailure,
+  ]);
 
   return (
     <Script
@@ -154,10 +226,14 @@ export default function ConnexeaseLiveChat({ locale }: Props) {
       src={WEB_MESSENGER_SRC}
       strategy="afterInteractive"
       onReady={() => {
-        void initializeChat();
+        setScriptReady(true);
       }}
       onError={() => {
-        console.error("Connexease script failed to load.");
+        setScriptFailed(true);
+
+        console.error(
+          "Connexease script failed to load."
+        );
       }}
     />
   );

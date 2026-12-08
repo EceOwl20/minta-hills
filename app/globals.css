@@ -203,3 +203,38 @@ html body #web-messenger-container {
     transform: translateX(-100%);
   }
 }
+
+
+/* Minta Hills assistant and live support visibility */
+
+body:has(
+  #minta-hills-chat[data-live-support="false"]
+) #web-messenger-container {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes minta-chat-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+
+  75%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+#minta-hills-chat .pulse-ring {
+  pointer-events: none;
+  animation: minta-chat-pulse 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #minta-hills-chat .pulse-ring {
+    animation: none;
+  }
+}
