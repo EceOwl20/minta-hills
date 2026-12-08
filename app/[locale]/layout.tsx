@@ -12,6 +12,7 @@ import FloatingActions from "@/components/common/FloatingActions";
 import PagePreloader from "@/components/common/PagePreloader";
 import ConnexeaseLiveChat from "@/components/common/ConnexeaseLiveChat";
 import GoogleTagManager from "@/components/common/GoogleTagManager";
+import { siteConfig } from "@/data/site";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -29,8 +30,14 @@ const cormorantGaramond = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "Minta Hills",
-  description: "Minta Hills",
+  metadataBase: new URL(siteConfig.url),
+
+  title: {
+    default: siteConfig.name,
+    template: `%s | ${siteConfig.name}`,
+  },
+
+  applicationName: siteConfig.name,
 };
 
 type Props = {

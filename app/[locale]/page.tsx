@@ -1,4 +1,12 @@
+
+import type { Metadata } from "next";
+
+import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+
+import { routing } from "@/i18n/routing";
+import { createTranslatedMetadata } from "@/lib/metadata";
 
 import MainBanner from "@/components/home/MainBanner";
 import ReservationWidget from "@/components/home/ReservationWidget";
@@ -10,7 +18,6 @@ import GallerySection from "@/components/home/GallerySection";
 import BookingSection from "@/components/home/BookingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
-import ReviewCTA2 from "@/components/sections/ReviewCTA2";
 import VirtualTourSection from "@/components/sections/VirtualTourSection";
 
 type Props = {
@@ -19,10 +26,30 @@ type Props = {
   }>;
 };
 
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  return createTranslatedMetadata({
+    locale,
+    pathname: "/",
+    image: "/images/exteriors/banner-about.jpg",
+  });
+}
+
 export default async function HomePage({
   params,
 }: Props) {
   const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
 
   setRequestLocale(locale);
 
@@ -32,7 +59,7 @@ export default async function HomePage({
 
       <ReservationWidget />
 
-       <BookingChannels />
+      <BookingChannels />
 
       <HighlightsSection />
 
@@ -44,13 +71,11 @@ export default async function HomePage({
 
       <GallerySection />
 
-     <VirtualTourSection />
+      <VirtualTourSection />
 
       <BookingSection />
 
       <ReviewCTA />
-
-      {/* <ReviewCTA2 /> */}
     </main>
   );
 }
