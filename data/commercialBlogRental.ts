@@ -151,7 +151,7 @@ export const commercialBlogRental: Record<
     title: "Eine Villa bei Minta Hills in Kemer mieten",
     excerpt: "Wählen Sie Reisedaten und Gästezahl, prüfen Sie die aktuellen Zahlungsbedingungen und folgen Sie den Schritten bis zur Buchungsbestätigung.",
     imageAlt: "Minta Hills Villen, Garten und gemeinsamer Pool",
-    intro: "Legen Sie zuerst fest, in welchen Nächten Sie bleiben und wie viele Personen mitreisen. Verfügbarkeit prüfen – Buchungskalender auf Englisch. Sobald Sie eine freie Villa gefunden haben, können Sie den Gesamtbetrag für Ihren Aufenthalt und die Zahlungsbedingungen des Angebots prüfen.",
+    intro: "Legen Sie zuerst fest, in welchen Nächten Sie bleiben und wie viele Personen mitreisen. Verfügbarkeit prüfen. Sobald Sie eine freie Villa gefunden haben, können Sie den Gesamtbetrag für Ihren Aufenthalt und die Zahlungsbedingungen des Angebots prüfen.",
     sections: [
       {
         title: "Die richtigen Übernachtungen auswählen",

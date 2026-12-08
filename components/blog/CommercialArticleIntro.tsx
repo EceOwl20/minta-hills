@@ -7,9 +7,12 @@ import CommercialActionLink from "@/components/blog/CommercialActionLink";
 const rentalLinkLabels: Record<BlogLocale, string> = {
   tr: "Tarihlerim için müsaitliği kontrol et",
   en: "Check availability for my dates",
-  de: "Verfügbarkeit prüfen – Buchungskalender auf Englisch",
+  de: "Verfügbarkeit prüfen ",
   ru: "Проверить свободные даты",
 };
+
+const actionClassName =
+  "mt-6 inline-flex min-h-12 items-center justify-center border border-[#a98656] px-7 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8a693d] transition-colors hover:bg-[#a98656] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a693d] motion-reduce:transition-none sm:text-[11px]";
 
 type Props = {
   postId: "villaRentalBooking" | "mintaHillsVillas";
@@ -22,10 +25,6 @@ export default function CommercialArticleIntro({
 }: Props) {
   if (postId === "mintaHillsVillas") {
     const content = commercialBlogVilla[locale];
-    const eventName =
-      locale === "de"
-        ? "availability_contact_click"
-        : "booking_click";
 
     return (
       <>
@@ -33,9 +32,9 @@ export default function CommercialArticleIntro({
         <br />
         <CommercialActionLink
           href={content.primaryAction.href}
-          eventName={eventName}
+          eventName="booking_click"
           locale={locale}
-          className="relative -left-6 mt-4 inline-flex min-h-12 items-center justify-center border border-[#a98656] px-7 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a693d] transition-colors hover:bg-[#a98656] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a693d] motion-reduce:transition-none sm:left-0 sm:mt-7"
+          className={actionClassName}
         >
           {content.primaryAction.text}
         </CommercialActionLink>
@@ -46,19 +45,20 @@ export default function CommercialArticleIntro({
   const content = commercialBlogRental[locale];
   const label = rentalLinkLabels[locale];
   const [before, after] = content.intro.split(label);
+  const intro = `${before.trim()} ${after.replace(/^\.\s*/, "").trim()}`;
 
   return (
     <>
-      {before}
-      <a
+      <span>{intro}</span>
+      <br />
+      <CommercialActionLink
         href={getReservationUrl(locale)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="border-b border-current text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none"
+        eventName="booking_click"
+        locale={locale}
+        className={actionClassName}
       >
         {label}
-      </a>
-      {after}
+      </CommercialActionLink>
     </>
   );
 }

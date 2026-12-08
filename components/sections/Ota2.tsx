@@ -8,6 +8,7 @@ import {
 import { bookingChannels } from "@/data/bookingChannels";
 import { routing } from "@/i18n/routing";
 import { getReservationUrl } from "@/lib/reservation";
+import mintalogo from "@/public/images/branding/logo-crest.png"
 
 const logoScales: Record<string, string> = {
   booking: "scale-[2.2]",
@@ -71,6 +72,7 @@ export default async function Ota2() {
               rel="noopener noreferrer"
               className="group text-white mt-8 inline-flex min-h-11 items-center gap-3 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
             >
+                <Image src={mintalogo} alt="mintahills" width={72} height={72}/>
               {t("directBooking")}
               <span
                 aria-hidden="true"

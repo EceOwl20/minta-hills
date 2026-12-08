@@ -14,11 +14,10 @@ import { routing } from "@/i18n/routing";
 import ArticleHeader from "@/components/blog/ArticleHeader";
 import ArticleCover from "@/components/blog/ArticleCover";
 import ArticleContent from "@/components/blog/ArticleContent";
-import CommercialArticleIntro from "@/components/blog/CommercialArticleIntro";
 import CommercialBlogContent, {
   isCommercialBlogPostId,
 } from "@/components/blog/CommercialBlogContent";
-import Ota2 from "@/components/sections/Ota2";
+import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import JsonLd from "@/components/common/JsonLd";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
@@ -136,34 +135,30 @@ export default async function BlogDetailPage({
       <JsonLd data={jsonLd} />
 
       <article>
-        <ArticleHeader
-          post={post}
-          description={
-            isCommercialBlogPostId(post.id) ? (
-              <CommercialArticleIntro
-                postId={post.id}
-                locale={locale}
-              />
-            ) : undefined
-          }
-        />
-
-        <ArticleCover post={post} />
-
         {isCommercialBlogPostId(post.id) ? (
-          <CommercialBlogContent
-            postId={post.id}
-            locale={locale}
-          />
+          <>
+            <CommercialVillaGallery
+              post={post}
+              postId={post.id}
+              locale={locale}
+            />
+            <CommercialBlogContent
+              postId={post.id}
+              locale={locale}
+            />
+          </>
         ) : (
-          <ArticleContent
-            postId={post.id}
-            locale={locale}
-          />
+          <>
+            <ArticleHeader post={post} />
+            <ArticleCover post={post} />
+            <ArticleContent
+              postId={post.id}
+              locale={locale}
+            />
+          </>
         )}
       </article>
 
-      {isCommercialBlogPostId(post.id) && <Ota2 />}
     </main>
   );
 }

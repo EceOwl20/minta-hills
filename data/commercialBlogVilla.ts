@@ -1019,8 +1019,8 @@ export const commercialBlogVilla = {
     "intro": "Wer nach Villen in Kemer sucht, hat oft schon eine Vorstellung vom ersten Morgen. Einer setzt Kaffee auf, zwei schlafen noch, auf dem Balkon ist Platz für die erste Tasse. Bei Minta Hills wohnen Sie in Arslanbucak, einem Ortsteil von Kemer in der Provinz Antalya in der Türkei. Acht Häuser stehen hier in einem Orangenhain vor der Kulisse des Beygebirges. Jede Villa hat drei Schlafzimmer, eine offene Küche und Platz für bis zu sechs Personen. Zum Meer unternehmen Sie von hier aus einen Ausflug.",
     "primaryAction": {
       "type": "link",
-      "text": "Verfügbarkeit für den Reisezeitraum anfragen",
-      "href": "/de/kontakt"
+      "text": "Verfügbarkeit prüfen",
+      "href": "https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
     },
     "blocks": [
       {
@@ -1307,8 +1307,8 @@ export const commercialBlogVilla = {
     ],
     "closingAction": {
       "type": "link",
-      "text": "Auf Deutsch nach freien Reiseterminen fragen",
-      "href": "/de/kontakt"
+      "text": "Freie Reisetermine prüfen – Buchungskalender auf Englisch",
+      "href": "https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
     }
   }
 } as const satisfies Record<BlogLocale, VillaBlogContent>;

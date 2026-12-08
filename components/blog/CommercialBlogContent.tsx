@@ -1,7 +1,7 @@
 import ReservationWidget from "@/components/home/ReservationWidget";
+import Ota2 from "@/components/sections/Ota2";
 import FaqSection from "@/components/villas/FaqSection";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
-import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import { commercialBlogRental } from "@/data/commercialBlogRental";
 import {
   commercialBlogVilla,
@@ -172,10 +172,6 @@ function ArticleBlock({
 
 function VillaArticle({ locale }: { locale: BlogLocale }) {
   const content = commercialBlogVilla[locale];
-  const eventName =
-    locale === "de"
-      ? "availability_contact_click"
-      : "booking_click";
 
   return (
     <>
@@ -209,7 +205,7 @@ function VillaArticle({ locale }: { locale: BlogLocale }) {
         ))}
         <CommercialActionLink
           href={content.closingAction.href}
-          eventName={eventName}
+          eventName="booking_click"
           locale={locale}
           className="mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
         >
@@ -233,19 +229,13 @@ export default function CommercialBlogContent({
   postId,
   locale,
 }: Props) {
-  const villaContent = commercialBlogVilla[locale];
-
   return (
     <>
       <ReservationWidget
         landingGroup={postId === "mintaHillsVillas" ? 26 : undefined}
-        contactHref={
-          postId === "mintaHillsVillas" && locale === "de"
-            ? villaContent.primaryAction.href
-            : undefined
-        }
       />
-      <CommercialVillaGallery locale={locale} />
+
+      <Ota2 />
 
       {postId === "villaRentalBooking" ? (
         <RentalArticle locale={locale} />
