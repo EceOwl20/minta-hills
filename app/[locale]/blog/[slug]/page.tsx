@@ -32,6 +32,7 @@ import {
   buildBlogArticleMetadata,
   buildBlogArticleJsonLd,
 } from "@/lib/blogSeo";
+import ReviewCTA from "@/components/sections/ReviewCTA";
 
 type Props = {
   params: Promise<{
@@ -158,6 +159,8 @@ export default async function BlogDetailPage({
           </>
         )}
       </article>
+
+      <ReviewCTA/>
 
     </main>
   );
