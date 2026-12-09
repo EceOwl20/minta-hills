@@ -894,6 +894,12 @@
 "breadcrumbs": {
   "home": "Главная",
   "blog": "Блог"
+},
+
+"commercialNavigation": {
+  "summaryTitle": "Кратко о статье",
+  "title": "Содержание",
+  "sectionCount": "{count, plural, one {# раздел} few {# раздела} many {# разделов} other {# раздела}}"
 }
 },
 

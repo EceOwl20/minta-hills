@@ -12,6 +12,7 @@ import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
+import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 
 import type {
@@ -164,6 +165,10 @@ function getCommercialArticleSeo(
 
   if (postId === "modernCountrysideVilla") {
     return commercialModernCountrysideVilla[locale];
+  }
+
+  if (postId === "villaCapacity") {
+    return commercialVillaCapacity[locale];
   }
 
   if (postId === "yearRoundVillaRental") {

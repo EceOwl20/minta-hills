@@ -15,6 +15,7 @@ import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 import type { BlogLocale, BlogPostId } from "@/data/blog";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
+import CommercialArticleNavigation from "@/components/blog/CommercialArticleNavigation";
 
 const commercialArticles = {
   heatedPoolVilla: {
@@ -81,6 +82,7 @@ type ArticleAction = {
 };
 
 type ArticleContentData = {
+  excerpt: string;
   primaryAction: ArticleAction;
   blocks: readonly CommercialBlogBlock[];
   faqTitle: string;
@@ -323,13 +325,21 @@ function CommercialArticle({
   return (
     <>
       <div className={articleClassName}>
-        {content.blocks.map((block, index) => (
-          <ArticleBlock
-            key={`${block.type}-${index}`}
-            block={block}
-            index={index}
-          />
-        ))}
+        <CommercialArticleNavigation
+          locale={locale}
+          summary={content.excerpt}
+          blocks={content.blocks}
+        />
+
+        <div>
+          {content.blocks.map((block, index) => (
+            <ArticleBlock
+              key={`${block.type}-${index}`}
+              block={block}
+              index={index}
+            />
+          ))}
+        </div>
       </div>
 
       <FaqSection

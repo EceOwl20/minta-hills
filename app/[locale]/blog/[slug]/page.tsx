@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
-
 import { hasLocale } from "next-intl";
-
 import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
-
 import { notFound } from "next/navigation";
-
 import { routing } from "@/i18n/routing";
-
 import ArticleHeader from "@/components/blog/ArticleHeader";
 import ArticleCover from "@/components/blog/ArticleCover";
 import ArticleContent from "@/components/blog/ArticleContent";
@@ -23,13 +18,11 @@ import { commercialBlogRental } from "@/data/commercialBlogRental";
 import { commercialBlogVilla } from "@/data/commercialBlogVilla";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
-
 import {
   getBlogPostDetail,
   getBlogPostBySlug,
   getPublishedBlogPosts,
 } from "@/lib/blog";
-
 import {
   buildBlogArticleMetadata,
   buildBlogArticleJsonLd,

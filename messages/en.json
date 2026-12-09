@@ -894,7 +894,13 @@
 "breadcrumbs": {
     "home": "Homepage",
     "blog": "Blog"
-  }
+  },
+
+  "commercialNavigation": {
+  "summaryTitle": "Article at a Glance",
+  "title": "Table of Contents",
+  "sectionCount": "{count, plural, one {# section} other {# sections}}"
+}
 },
 
 "BlogPosts": {

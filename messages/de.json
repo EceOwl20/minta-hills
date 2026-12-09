@@ -894,7 +894,13 @@
 "breadcrumbs": {
     "home": "Homepage",
     "blog": "Blog"
-  }
+  },
+
+  "commercialNavigation": {
+  "summaryTitle": "Auf einen Blick",
+  "title": "Inhaltsverzeichnis",
+  "sectionCount": "{count, plural, one {# Abschnitt} other {# Abschnitte}}"
+}
 },
 
 "BlogPosts": {

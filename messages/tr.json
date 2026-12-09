@@ -893,7 +893,13 @@
 "breadcrumbs": {
     "home": "Ana Sayfa",
     "blog": "Blog"
-  }
+  },
+
+  "commercialNavigation": {
+  "summaryTitle": "Kısaca Bu Yazı",
+  "title": "İçindekiler",
+  "sectionCount": "{count} bölüm"
+}
 },
 
 "BlogPosts": {
