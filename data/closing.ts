@@ -27,7 +27,7 @@ export const closingConfig = {
   },
 
   contact: {
-    image: "/images/exteriors/pool-2.jpg",
+    image: "/images/exteriors/new/villa2.jpg",
     actions: ["reservation", "villas"],
   },
 } as const satisfies Record<string, ClosingConfig>;

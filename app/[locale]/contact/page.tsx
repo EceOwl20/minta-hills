@@ -47,8 +47,6 @@ export default async function ContactPage({
 
       <ContactDistances />
 
-      
-
       <ContactClosing />
 
       <ReviewCTA />

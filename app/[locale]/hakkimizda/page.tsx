@@ -30,10 +30,12 @@ export default async function AboutPage({
     namespace: "AboutPage.hero",
   });
 
+  // "/images/exteriors/hero-3.jpg"
+
   return (
     <main id="main">
       <PageHero
-        image="/images/exteriors/hero-3.jpg"
+        image="/images/exteriors/new/poolgarden1.jpg"
         imageAlt={t("imageAlt")}
         eyebrow={t("eyebrow")}
         title={t("title")}

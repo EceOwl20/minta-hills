@@ -1,7 +1,8 @@
 export const villaConfig = {
   count: 8,
 
-  image: "/images/exteriors/villa-night.jpg",
+  // image: "/images/exteriors/villa-night.jpg",
+  image: "/images/exteriors/new/pool2.jpg",
 
   href: "/villas",
 
@@ -39,7 +40,8 @@ export type VillaEquipmentId =
   (typeof villaEquipment)[number];
 
   export const villasHero = {
-  image: "/images/exteriors/villa-1.jpg",
+  // image: "/images/exteriors/villa-1.jpg",
+  image: "/images/exteriors/new/garden3.jpg",
 } as const;
 
 type VillaTourRoomConfig = {

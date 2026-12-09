@@ -18,8 +18,9 @@ export default async function EscapeSection() {
       "
     >
       {/* Background image */}
+      {/* "/images/exteriors/pool-wide.jpg" */}
       <Image
-        src="/images/exteriors/pool-wide.jpg"
+        src="/images/exteriors/new/genel7.jpg"
         alt={t("imageAlt")}
         fill
         sizes="100vw"

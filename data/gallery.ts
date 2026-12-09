@@ -19,7 +19,8 @@ export const homeGalleryImages = [
 
 // Gallery page hero
 export const galleryHero = {
-  image: "/images/exteriors/banner-about.jpg",
+  // image: "/images/exteriors/banner-about.jpg",
+  image: "/images/exteriors/new/poolgarden4.jpg",
 } as const;
 
 // Gallery categories

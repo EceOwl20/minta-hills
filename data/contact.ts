@@ -1,5 +1,6 @@
 export const contactHero = {
-  image: "/images/hospitality/cafe-3.jpg",
+  // image: "/images/hospitality/cafe-3.jpg",
+  image: "/images/exteriors/new/villa4.jpg",
 } as const;
 
 export type ContactChannelId =

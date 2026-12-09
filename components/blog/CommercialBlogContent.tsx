@@ -94,6 +94,35 @@ type ArticleContentData = {
   closingAction: ArticleAction;
 };
 
+const commercialClosingFallbacks: Record<
+  BlogLocale,
+  {
+    title: string;
+    paragraph: string;
+  }
+> = {
+  tr: {
+    title: "Minta Hills’te konaklamanızı planlayın",
+    paragraph:
+      "Seyahat tarihlerinizi ve kişi sayınızı paylaşın; villa seçeneklerini, güncel müsaitliği ve konaklamanızla ilgili ayrıntıları birlikte netleştirelim.",
+  },
+  en: {
+    title: "Plan your stay at Minta Hills",
+    paragraph:
+      "Share your travel dates and party size so we can help you confirm the right villa, current availability and the details of your stay.",
+  },
+  de: {
+    title: "Planen Sie Ihren Aufenthalt bei Minta Hills",
+    paragraph:
+      "Teilen Sie uns Ihre Reisedaten und die Personenzahl mit, damit wir die passende Villa, die aktuelle Verfügbarkeit und die Einzelheiten Ihres Aufenthalts gemeinsam klären können.",
+  },
+  ru: {
+    title: "Спланируйте отдых в Minta Hills",
+    paragraph:
+      "Сообщите даты поездки и количество гостей, чтобы мы помогли подобрать подходящую виллу, проверить актуальную доступность и уточнить детали проживания.",
+  },
+};
+
 
 const articleClassName =
   "mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-16 md:py-24";
@@ -283,6 +312,13 @@ function CommercialArticle({
 
   const content: ArticleContentData =
     config.content[locale];
+  const fallback = commercialClosingFallbacks[locale];
+  const closingTitle =
+    content.closingTitle.trim() || fallback.title;
+  const closingParagraphs =
+    content.closingParagraphs.length > 0
+      ? content.closingParagraphs
+      : [fallback.paragraph];
 
   return (
     <>
@@ -315,13 +351,11 @@ function CommercialArticle({
       )}
 
       <div className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        {content.closingTitle.trim() && (
-          <h2 className={closingTitleClassName}>
-            {content.closingTitle}
-          </h2>
-        )}
+        <h2 className={closingTitleClassName}>
+          {closingTitle}
+        </h2>
 
-        {content.closingParagraphs.map(
+        {closingParagraphs.map(
           (paragraph, index) => (
             <p
               key={index}
