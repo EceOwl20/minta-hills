@@ -2,7 +2,9 @@
 import "server-only";
 
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 
 import {
   routing,
@@ -34,6 +36,28 @@ type MetadataProps = {
   image?: string;
   index?: boolean;
 };
+
+type PageMetadataProps = Omit<MetadataProps, "locale"> & {
+  params: Promise<{
+    locale: string;
+  }>;
+};
+
+export async function createPageMetadata({
+  params,
+  ...metadataProps
+}: PageMetadataProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  return createTranslatedMetadata({
+    locale,
+    ...metadataProps,
+  });
+}
 
 export async function createTranslatedMetadata({
   locale,

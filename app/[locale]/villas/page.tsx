@@ -21,6 +21,7 @@ import VillaGuidesSection from "@/components/villas/VillaGuidesSection";
 import type { BlogLocale } from "@/data/blog";
 import { getBlogPostSummaries } from "@/lib/blog";
 import VillaLocationSection from "@/components/villas/VillaLocationSection";
+import { createPageMetadata } from "@/lib/metadata";
 
 const villaGuidePostIds = new Set<string>([
   "heatedPoolVilla",
@@ -36,6 +37,14 @@ type Props = {
     locale: string;
   }>;
 };
+
+export function generateMetadata({ params }: Props) {
+  return createPageMetadata({
+    params,
+    pathname: "/villas",
+    image: "/images/exteriors/villa-1.jpg",
+  });
+}
 
 export default async function VillasPage({
   params,

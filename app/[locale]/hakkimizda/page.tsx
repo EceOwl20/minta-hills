@@ -11,12 +11,21 @@ import VillaAnatomySection from "@/components/about/VillaAnatomySection";
 import SeasonsSection from "@/components/sections/SeasonsSection";
 import FacilitiesSection from "@/components/sections/FacilitiesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
+import { createPageMetadata } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{
     locale: string;
   }>;
 };
+
+export function generateMetadata({ params }: Props) {
+  return createPageMetadata({
+    params,
+    pathname: "/hakkimizda",
+    image: "/images/exteriors/banner-about.jpg",
+  });
+}
 
 export default async function AboutPage({
   params,

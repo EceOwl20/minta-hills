@@ -6,12 +6,21 @@ import FeaturedExperienceSection from "@/components/experiences/FeaturedExperien
 import ExperienceGridSection from "@/components/experiences/ExperienceGridSection";
 import DistancesSection from "@/components/sections/DistancesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
+import { createPageMetadata } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{
     locale: string;
   }>;
 };
+
+export function generateMetadata({ params }: Props) {
+  return createPageMetadata({
+    params,
+    pathname: "/experiences",
+    image: "/images/destinations/tahtali.jpg",
+  });
+}
 
 export default async function ExperiencesPage({ params }: Props) {
   const { locale } = await params;

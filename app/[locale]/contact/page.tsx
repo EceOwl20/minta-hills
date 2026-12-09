@@ -12,12 +12,21 @@ import ContactDistances from "@/components/contact/ContactDistances";
 import ContactClosing from "@/components/contact/ContactClosing";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import { createPageMetadata } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{
     locale: string;
   }>;
 };
+
+export function generateMetadata({ params }: Props) {
+  return createPageMetadata({
+    params,
+    pathname: "/contact",
+    image: "/images/exteriors/banner-header.jpg",
+  });
+}
 
 export default async function ContactPage({
   params,

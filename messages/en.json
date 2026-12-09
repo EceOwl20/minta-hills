@@ -3,6 +3,30 @@
   "home": {
     "title": "Luxury Villa Holidays Surrounded by Nature",
     "description": "Discover luxury villa accommodation, exclusive privileges and personalised holiday experiences surrounded by nature at Minta Hills."
+  },
+  "about": {
+    "title": "Our Story and Villa Living in Kemer",
+    "description": "Discover the story of Minta Hills, eight private villas set in an orange grove in Arslanbucak, Kemer, and an approach to stays shaped by nature."
+  },
+  "hospitality": {
+    "title": "Villa Facilities and Minta Hills Privileges",
+    "description": "Explore the garden, shared pool, café, underfloor heating, air conditioning and thoughtful facilities that shape a stay at Minta Hills."
+  },
+  "experiences": {
+    "title": "Things to Do and Places to Visit in Kemer",
+    "description": "Discover Mount Tahtalı, Phaselis, Çıralı, Chimaera, the Lycian Way and the nature, history and coastal experiences around Kemer."
+  },
+  "villas": {
+    "title": "Three-bedroom Villas to Rent in Kemer",
+    "description": "Explore eight 145 m² Minta Hills villas in Arslanbucak, Kemer, each with three bedrooms and accommodation for up to six guests."
+  },
+  "gallery": {
+    "title": "Minta Hills Villa Photos and Gallery",
+    "description": "View current photographs of the Minta Hills villas, bedrooms, shared swimming pool, orange grove and indoor and outdoor living spaces."
+  },
+  "contact": {
+    "title": "Contact, Availability and Directions",
+    "description": "Contact Minta Hills for villa availability, prices and booking questions, or find the address and directions to Arslanbucak, Kemer."
   }
 },
 

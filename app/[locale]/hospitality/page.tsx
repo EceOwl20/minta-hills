@@ -14,12 +14,21 @@ import ContactSection from "@/components/hospitality/ContactSection";
 import ClosingSection from "@/components/sections/ClosingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import { createPageMetadata } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{
     locale: string;
   }>;
 };
+
+export function generateMetadata({ params }: Props) {
+  return createPageMetadata({
+    params,
+    pathname: "/hospitality",
+    image: "/images/exteriors/villa-night.jpg",
+  });
+}
 
 export default async function HospitalityPage({
   params,

@@ -11,12 +11,21 @@ import {
 } from "@/data/gallery";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
+import { createPageMetadata } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{
     locale: string;
   }>;
 };
+
+export function generateMetadata({ params }: Props) {
+  return createPageMetadata({
+    params,
+    pathname: "/gallery",
+    image: "/images/exteriors/pool-2.jpg",
+  });
+}
 
 export default async function GalleryPage({
   params,

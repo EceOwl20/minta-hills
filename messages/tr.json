@@ -3,6 +3,30 @@
   "home": {
     "title": "Doğayla İç İçe Lüks Villa Tatili",
     "description": "Minta Hills ile doğayla iç içe lüks villa konaklamasını, ayrıcalıklı hizmetleri ve size özel tatil deneyimlerini keşfedin."
+  },
+  "about": {
+    "title": "Kemer’de Doğayla İç İçe Villa Hikâyemiz",
+    "description": "Kemer Arslanbucak’taki portakal bahçesinde doğan Minta Hills’in hikâyesini, sekiz özel villayı ve doğayla uyumlu konaklama anlayışını keşfedin."
+  },
+  "hospitality": {
+    "title": "Villa Olanakları ve Minta Hills Ayrıcalıkları",
+    "description": "Minta Hills villalarının bahçe, havuz, kafe, yerden ısıtma, klima ve konaklamanızı kolaylaştıran ayrıcalıklı olanaklarını inceleyin."
+  },
+  "experiences": {
+    "title": "Kemer Deneyimleri ve Gezilecek Yerler",
+    "description": "Tahtalı Dağı, Phaselis, Çıralı, Yanartaş, Likya Yolu ve Kemer çevresindeki doğa, tarih ve deniz deneyimlerini Minta Hills’ten keşfedin."
+  },
+  "villas": {
+    "title": "Kemer’de 3 Yatak Odalı Kiralık Villalar",
+    "description": "Kemer Arslanbucak’ta 145 m², üç yatak odalı ve altı kişiye kadar konaklama sunan sekiz Minta Hills villasının planını ve olanaklarını inceleyin."
+  },
+  "gallery": {
+    "title": "Minta Hills Villa Fotoğrafları ve Galeri",
+    "description": "Minta Hills villalarını, odaları, ortak havuzu, portakal bahçesini ve yaşam alanlarını güncel fotoğraflarla yakından inceleyin."
+  },
+  "contact": {
+    "title": "Minta Hills İletişim, Müsaitlik ve Yol Tarifi",
+    "description": "Villa müsaitliği, fiyat bilgisi ve rezervasyon sorularınız için Minta Hills’e ulaşın; Kemer Arslanbucak adresini ve yol tarifini görüntüleyin."
   }
 },
   "HomePage": {
