@@ -22,7 +22,7 @@ export const closingConfig = {
   },
 
   villas: {
-    image: "/images/exteriors/hero-4.jpg",
+    image: "/images/exteriors/new/poolgarden1.jpg",
     actions: ["reservation", "gallery"],
   },
 

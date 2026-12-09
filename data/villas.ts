@@ -52,15 +52,15 @@ type VillaTourRoomConfig = {
 export const villaTourRooms = [
   {
     id: "living",
-    image: "/images/interiors/living.jpg",
+    image: "/images/interiors/new/saloon3.jpg",
   },
   {
     id: "kitchen",
-    image: "/images/interiors/kitchen.jpg",
+    image: "/images/interiors/new/kitchen2.jpg",
   },
   {
     id: "bedrooms",
-    image: "/images/interiors/bedroom.jpg",
+    image: "/images/interiors/new/doublebedroom5.jpg",
   },
   {
     id: "bathrooms",
@@ -68,7 +68,7 @@ export const villaTourRooms = [
   },
   {
     id: "balconies",
-    image: "/images/exteriors/villa-2.jpg",
+    image: "/images/exteriors/new/garden3.jpg",
   },
 ] as const satisfies readonly VillaTourRoomConfig[];
 

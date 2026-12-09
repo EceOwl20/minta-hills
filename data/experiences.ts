@@ -6,7 +6,7 @@ export const experiences = [
   },
   {
     id: "pool",
-    image: "/images/exteriors/pool-detail.jpg",
+    image: "/images/exteriors/new/poolgarden1.jpg",
     href: "/experiences",
   },
   {

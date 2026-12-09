@@ -13,6 +13,7 @@ import ContactClosing from "@/components/contact/ContactClosing";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
 import { createPageMetadata } from "@/lib/metadata";
+import ReservationWidget from "@/components/home/ReservationWidget";
 
 type Props = {
   params: Promise<{
@@ -45,6 +46,8 @@ export default async function ContactPage({
       className="bg-brand-paper text-brand-dark"
     >
       <ContactHero />
+
+      <ReservationWidget />
 
       <BookingChannels />
 
