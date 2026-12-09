@@ -20,6 +20,7 @@ import ReviewCTA from "@/components/sections/ReviewCTA";
 import VillaGuidesSection from "@/components/villas/VillaGuidesSection";
 import type { BlogLocale } from "@/data/blog";
 import { getBlogPostSummaries } from "@/lib/blog";
+import VillaLocationSection from "@/components/villas/VillaLocationSection";
 
 const villaGuidePostIds = new Set<string>([
   "heatedPoolVilla",
@@ -103,6 +104,8 @@ const guidePosts = (
 <VillaTourSection />
 
 <VillaCapacitySection />
+
+  <VillaLocationSection />
 
 <VillaEquipmentSection variant="villas" />
 

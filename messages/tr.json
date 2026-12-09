@@ -1342,5 +1342,45 @@
       "imageAlt": "Kemer Minta Hills villalarının dış mimarisi ve bahçe alanları"
     }
   }
+},
+
+"VillaLocationSection": {
+  "eyebrow": "VİLLA KONUM SEÇENEKLERİ",
+  "title": "Aynı Konfor,",
+  "subtitle": "Farklı Perspektifler.",
+  "description": "Minta Hills'in özenle tasarlanan villaları, aynı yaşam alanını ve konforu farklı konumlarla buluşturuyor. Havuz, bahçe ve köşe konumlarını keşfederek tatilinize uygun atmosferi bulun.",
+  "imageAlt": "Minta Hills villa yerleşiminin, ortak yüzme havuzunun ve bahçelerinin havadan görünümü",
+  "mapLabel": "Minta Hills interaktif villa konumları",
+  "mapHint": "Villa konumlarını keşfetmek için görsel üzerindeki numaralara dokunun.",
+  "viewDetails": "Konumu keşfedin",
+  "locations": {
+    "corner": {
+      "title": "Köşe Villa",
+      "highlight": "Köşe konumu",
+      "description": "Villa yerleşiminin köşe noktasında bulunan konaklama seçeneğimiz, farklı bir bakış açısı sunarken Minta Hills'in tüm ortak yaşam alanlarına ve villa olanaklarına erişim sağlar."
+    },
+    "pool": {
+      "title": "Havuz Manzaralı Villa",
+      "highlight": "Havuza bakan konum",
+      "description": "Ortak yüzme havuzuna bakan villa seçeneklerimiz, suyun ve açık hava yaşamının tatilinize eşlik ettiği bir konaklama atmosferi sunar."
+    },
+    "garden": {
+      "title": "Bahçe Manzaralı Villa",
+      "highlight": "Bahçeye bakan konum",
+      "description": "Bahçeye ve yeşil alanlara yönelen villa konumumuz, Minta Hills'in doğal çevresini konaklama deneyiminizin bir parçası haline getirir."
+    }
+  },
+  "sharedTitle": "Her Konumda Aynı Konfor",
+  "sharedDescription": "Konum tercihiniz ne olursa olsun tüm villalarımız aynı iç mimariye, yaşam alanına, donanıma ve konaklama olanaklarına sahiptir.",
+  "specs": {
+    "livingArea": "Yaşam Alanı",
+    "capacity": "Konaklama Kapasitesi",
+    "capacityValue": "6 Kişi",
+    "bedrooms": "Yatak Odası",
+    "bedroomsValue": "3 Oda"
+  },
+  "availabilityNote": "Villa konum tercihleri rezervasyon tarihindeki müsaitliğe bağlıdır. Konum tercihiniz için ekibimizle iletişime geçebilirsiniz.",
+  "booking": "Fiyat ve Müsaitlik Bilgisi",
+  "contact": "Konum Tercihinizi İletin"
 }
 }

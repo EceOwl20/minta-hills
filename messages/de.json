@@ -1342,5 +1342,45 @@
       "imageAlt": "Außenansicht der Minta Hills Villen und Gartenanlagen in Kemer"
     }
   }
+},
+
+"VillaLocationSection": {
+  "eyebrow": "VILLA-LAGEOPTIONEN",
+  "title": "Gleicher Komfort,",
+  "subtitle": "Unterschiedliche Perspektiven.",
+  "description": "Die sorgfältig gestalteten Villen von Minta Hills verbinden denselben Wohnkomfort mit unterschiedlichen Lagen. Entdecken Sie unsere Eckvillen sowie Villen mit Pool- oder Gartenblick und finden Sie das passende Ambiente für Ihren Urlaub.",
+  "imageAlt": "Luftaufnahme der Minta Hills Villen, des Gemeinschaftspools und der Gartenanlagen",
+  "mapLabel": "Interaktive Übersicht der Villenlagen von Minta Hills",
+  "mapHint": "Wählen Sie die nummerierten Punkte im Bild aus, um die verschiedenen Villenlagen zu entdecken.",
+  "viewDetails": "Lage entdecken",
+  "locations": {
+    "corner": {
+      "title": "Eckvilla",
+      "highlight": "Ecklage",
+      "description": "Diese Villa befindet sich an einer Ecke der Anlage und bietet eine andere Perspektive sowie Zugang zu allen Gemeinschaftsbereichen und Annehmlichkeiten von Minta Hills."
+    },
+    "pool": {
+      "title": "Villa mit Poolblick",
+      "highlight": "Lage mit Poolblick",
+      "description": "Mit Blick auf den Gemeinschaftspool bieten diese Villen ein Urlaubsambiente, das vom Wasser und dem Leben im Freien geprägt ist."
+    },
+    "garden": {
+      "title": "Villa mit Gartenblick",
+      "highlight": "Lage mit Gartenblick",
+      "description": "Mit Blick auf die Gärten und Grünflächen lässt diese Villenlage die natürliche Umgebung von Minta Hills zu einem Teil Ihres Aufenthalts werden."
+    }
+  },
+  "sharedTitle": "Gleicher Komfort in jeder Lage",
+  "sharedDescription": "Unabhängig von Ihrer bevorzugten Lage bieten alle unsere Villen dieselbe Innenausstattung, Wohnfläche und dieselben Unterkunftseinrichtungen.",
+  "specs": {
+    "livingArea": "Wohnfläche",
+    "capacity": "Gästekapazität",
+    "capacityValue": "6 Gäste",
+    "bedrooms": "Schlafzimmer",
+    "bedroomsValue": "3 Zimmer"
+  },
+  "availabilityNote": "Die gewünschte Villenlage hängt von der Verfügbarkeit zu Ihren Reisedaten ab. Bitte kontaktieren Sie unser Team bezüglich Ihrer bevorzugten Lage.",
+  "booking": "Preise und Verfügbarkeit",
+  "contact": "Lagewunsch mitteilen"
 }
 }

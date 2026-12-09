@@ -1342,6 +1342,46 @@
       "imageAlt": "Minta Hills villa exteriors and landscaped gardens in Kemer"
     }
   }
+},
+
+"VillaLocationSection": {
+  "eyebrow": "VILLA LOCATION OPTIONS",
+  "title": "The Same Comfort,",
+  "subtitle": "Different Perspectives.",
+  "description": "The thoughtfully designed villas of Minta Hills combine the same living spaces and comfort with different settings. Explore our corner, pool-view and garden-view locations to discover the atmosphere that suits your holiday.",
+  "imageAlt": "Aerial view of Minta Hills villas, the shared swimming pool and gardens",
+  "mapLabel": "Interactive Minta Hills villa locations",
+  "mapHint": "Select the numbered points on the image to explore our villa locations.",
+  "viewDetails": "Explore the location",
+  "locations": {
+    "corner": {
+      "title": "Corner Villa",
+      "highlight": "Corner location",
+      "description": "Situated at the corner of the villa complex, this accommodation option offers a different perspective while providing access to all shared areas and villa amenities at Minta Hills."
+    },
+    "pool": {
+      "title": "Pool View Villa",
+      "highlight": "Pool-facing location",
+      "description": "Overlooking the shared swimming pool, these villa locations offer a holiday atmosphere accompanied by the water and outdoor living."
+    },
+    "garden": {
+      "title": "Garden View Villa",
+      "highlight": "Garden-facing location",
+      "description": "Facing the gardens and green spaces, this villa location brings the natural surroundings of Minta Hills into your accommodation experience."
+    }
+  },
+  "sharedTitle": "The Same Comfort in Every Location",
+  "sharedDescription": "Regardless of your preferred location, all our villas offer the same interior design, living space, equipment and accommodation facilities.",
+  "specs": {
+    "livingArea": "Living Area",
+    "capacity": "Guest Capacity",
+    "capacityValue": "6 Guests",
+    "bedrooms": "Bedrooms",
+    "bedroomsValue": "3 Rooms"
+  },
+  "availabilityNote": "Villa location preferences are subject to availability for your travel dates. Please contact our team regarding your preferred location.",
+  "booking": "Rates and Availability",
+  "contact": "Share Your Location Preference"
 }
 
 }
