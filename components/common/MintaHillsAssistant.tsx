@@ -98,6 +98,9 @@ export default function MintaHillsAssistant({
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
 
+  const [functionalAllowed, setFunctionalAllowed] =
+    useState(false);
+
   const [hasRequestedLiveSupport, setHasRequestedLiveSupport] =
     useState(false);
 
@@ -111,45 +114,50 @@ export default function MintaHillsAssistant({
   const autoOpenCancelledRef = useRef(false);
 
   useEffect(() => {
-  function handleConsentChange() {
-    if (hasCookieConsent("functional")) {
-      // Preserve the auto-open preference after consent.
-      if (assistantOpenedInMemory) {
-        rememberAssistantOpened();
+    function handleConsentChange() {
+      const nextFunctionalAllowed =
+        hasCookieConsent("functional");
+
+      setFunctionalAllowed(nextFunctionalAllowed);
+
+      if (nextFunctionalAllowed) {
+        // Preserve the auto-open preference after consent.
+        if (assistantOpenedInMemory) {
+          rememberAssistantOpened();
+        }
+
+        return;
       }
 
-      return;
+      // Remove optional browser storage.
+      try {
+        window.sessionStorage.removeItem(
+          AUTO_OPEN_STORAGE_KEY
+        );
+      } catch {
+        // Storage may be unavailable.
+      }
+
+      setHasRequestedLiveSupport(false);
+
+      // Return to the assistant if live support was active.
+      if (isLiveSupportActive) {
+        setIsLiveSupportActive(false);
+        setIsOpen(true);
+      }
     }
 
-    // Remove optional browser storage.
-    try {
-      window.sessionStorage.removeItem(
-        AUTO_OPEN_STORAGE_KEY
-      );
-    } catch {
-      // Storage may be unavailable.
-    }
+    const unsubscribe =
+      subscribeToCookieConsent(handleConsentChange);
 
-    setHasRequestedLiveSupport(false);
+    handleConsentChange();
 
-    // Return to the assistant if live support was active.
-    if (isLiveSupportActive) {
-      setIsLiveSupportActive(false);
-      setIsOpen(true);
-    }
-  }
-
-  const unsubscribe =
-    subscribeToCookieConsent(handleConsentChange);
-
-  handleConsentChange();
-
-  return unsubscribe;
-}, [isLiveSupportActive]);
-
+    return unsubscribe;
+  }, [isLiveSupportActive]);
 
   // Automatically open once per browser tab session.
   useEffect(() => {
+    if (!functionalAllowed) return;
     if (hasAssistantOpened()) return;
 
     const timeout = window.setTimeout(() => {
@@ -165,7 +173,7 @@ export default function MintaHillsAssistant({
     }, AUTO_OPEN_DELAY);
 
     return () => window.clearTimeout(timeout);
-  }, []);
+  }, [functionalAllowed]);
 
   // Automatically scroll to the latest message.
   useEffect(() => {
