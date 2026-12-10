@@ -115,7 +115,10 @@ export default function HeroSlider({
                 fill
                 sizes="100vw"
                 preload={index === 0}
-                loading={index === 0 ? undefined : "eager"}
+                loading={index === 0 ? undefined : "lazy"}
+                fetchPriority={
+                  index === 0 ? undefined : "low"
+                }
                 className="object-cover object-center"
               />
             </div>

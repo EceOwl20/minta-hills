@@ -126,6 +126,8 @@ export default async function ReviewCTA() {
                     alt={channel.name}
                     fill
                     unoptimized
+                    loading="eager"
+                    fetchPriority="low"
                     draggable={false}
                     sizes="(min-width: 768px) 200px, 150px"
                     className={`
