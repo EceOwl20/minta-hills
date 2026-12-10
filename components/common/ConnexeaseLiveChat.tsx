@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import Script from "next/script";
@@ -12,6 +13,15 @@ import { useTranslations } from "next-intl";
 
 import { siteConfig } from "@/data/site";
 import type { Locale } from "@/i18n/routing";
+
+import {
+  COOKIE_CONSENT_KEY,
+  getCookieConsent,
+  getServerCookieConsentSnapshot,
+  hasCookieConsent,
+  subscribeToCookieConsent,
+  type CookieConsentSnapshot,
+} from "@/lib/cookieConsent";
 
 const WEB_MESSENGER_SRC =
   "https://cdn.livechat.connexease.com/connexease.1.1.15.min.js";
@@ -54,6 +64,78 @@ type Props = {
   onFailure?: () => void;
 };
 
+// Keep watching consent while the third-party runtime
+// may still be active, even if the component unmounts.
+let stopWatchingFunctionalConsent:
+  | (() => void)
+  | undefined;
+
+// Destroy the messenger when functional consent is withdrawn.
+async function destroyChatAfterWithdrawal(): Promise<void> {
+  try {
+    await window.Connexease?.destroy();
+  } catch (error) {
+    console.error(
+      "Connexease chat could not be destroyed.",
+      error
+    );
+  } finally {
+    window.__connexeaseInitialized = false;
+    window.__connexeaseLocale = undefined;
+  }
+}
+
+// Avoid restoring an older consent after a failed storage write.
+function canReloadWithoutFunctionalConsent(): boolean {
+  try {
+    const raw = window.localStorage.getItem(
+      COOKIE_CONSENT_KEY
+    );
+
+    if (raw === null) return true;
+
+    const stored = JSON.parse(raw) as {
+      functional?: unknown;
+      expiresAt?: unknown;
+    } | null;
+
+    return (
+      stored?.functional !== true ||
+      (
+        typeof stored.expiresAt === "number" &&
+        stored.expiresAt <= Date.now()
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Stop the messenger when functional consent is withdrawn.
+function watchFunctionalConsent(): void {
+  if (stopWatchingFunctionalConsent) return;
+
+  function handleConsentChange() {
+    if (hasCookieConsent("functional")) return;
+
+    stopWatchingFunctionalConsent?.();
+    stopWatchingFunctionalConsent = undefined;
+
+    void destroyChatAfterWithdrawal();
+
+    // Reload to remove the already executed third-party runtime.
+    // Only reload if the stored preference will remain denied.
+    if (canReloadWithoutFunctionalConsent()) {
+      window.location.reload();
+    }
+  }
+
+  stopWatchingFunctionalConsent =
+    subscribeToCookieConsent(handleConsentChange);
+
+  handleConsentChange();
+}
+
 export default function ConnexeaseLiveChat({
   locale,
   active = false,
@@ -61,13 +143,36 @@ export default function ConnexeaseLiveChat({
 }: Props) {
   const t = useTranslations("ConnexeaseChat");
 
+  const consent =
+    useSyncExternalStore<CookieConsentSnapshot>(
+      subscribeToCookieConsent,
+      getCookieConsent,
+      getServerCookieConsentSnapshot
+    );
+
+  const functionalAllowed =
+    consent !== "pending" &&
+    consent?.functional === true;
+
   const [scriptReady, setScriptReady] = useState(false);
   const [scriptFailed, setScriptFailed] = useState(false);
 
   const initializationRef =
     useRef<Promise<void> | null>(null);
 
+  // Watch for consent withdrawal after the script is allowed.
+  useEffect(() => {
+    if (!functionalAllowed) return;
+
+    watchFunctionalConsent();
+  }, [functionalAllowed]);
+
   const initializeChat = useCallback(async () => {
+    // Do not initialize without functional consent.
+    if (!hasCookieConsent("functional")) {
+      return;
+    }
+
     const messenger = window.Connexease;
 
     if (!messenger) {
@@ -85,6 +190,11 @@ export default function ConnexeaseLiveChat({
 
     if (initializationRef.current) {
       await initializationRef.current;
+
+      // Consent may have changed while waiting.
+      if (!hasCookieConsent("functional")) {
+        return;
+      }
 
       if (
         window.__connexeaseInitialized &&
@@ -109,6 +219,11 @@ export default function ConnexeaseLiveChat({
         const data =
           (await response.json()) as SettingsResponse;
 
+        // Check consent again after the asynchronous request.
+        if (!hasCookieConsent("functional")) {
+          return;
+        }
+
         const defaultSettings =
           data.setting?.default_settings ?? {};
 
@@ -116,6 +231,11 @@ export default function ConnexeaseLiveChat({
           await messenger.destroy();
 
           window.__connexeaseInitialized = false;
+        }
+
+        // Do not start the messenger if consent was withdrawn.
+        if (!hasCookieConsent("functional")) {
+          return;
         }
 
         await messenger.init({
@@ -147,6 +267,12 @@ export default function ConnexeaseLiveChat({
           },
         });
 
+        // Consent may have been withdrawn during initialization.
+        if (!hasCookieConsent("functional")) {
+          await destroyChatAfterWithdrawal();
+          return;
+        }
+
         window.__connexeaseInitialized = true;
         window.__connexeaseLocale = locale;
       } catch (error) {
@@ -169,7 +295,8 @@ export default function ConnexeaseLiveChat({
   }, [locale, t]);
 
   useEffect(() => {
-    if (!active) return;
+    // Require functional consent before opening the chat.
+    if (!active || !functionalAllowed) return;
 
     if (scriptFailed) {
       onFailure?.();
@@ -186,7 +313,12 @@ export default function ConnexeaseLiveChat({
       try {
         await initializeChat();
 
-        if (cancelled) return;
+        if (
+          cancelled ||
+          !hasCookieConsent("functional")
+        ) {
+          return;
+        }
 
         if (!window.Connexease) {
           throw new Error(
@@ -196,14 +328,20 @@ export default function ConnexeaseLiveChat({
 
         await window.Connexease.open();
       } catch (error) {
+        // Withdrawing consent is not a messenger failure.
+        if (
+          cancelled ||
+          !hasCookieConsent("functional")
+        ) {
+          return;
+        }
+
         console.error(
           "Connexease chat could not be opened.",
           error
         );
 
-        if (!cancelled) {
-          onFailure?.();
-        }
+        onFailure?.();
       }
     }
 
@@ -214,11 +352,17 @@ export default function ConnexeaseLiveChat({
     };
   }, [
     active,
+    functionalAllowed,
     scriptReady,
     scriptFailed,
     initializeChat,
     onFailure,
   ]);
+
+  // Do not load the third-party script without consent.
+  if (!functionalAllowed) {
+    return null;
+  }
 
   return (
     <Script

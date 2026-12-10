@@ -28,6 +28,7 @@ const pageMetadataKeys = {
   "/gallery": "gallery",
   "/blog": "blog",
   "/contact": "contact",
+  "/cookie-policy": "cookiePolicy",
 } as const satisfies Record<StaticAppPathname, string>;
 
 type MetadataProps = {

@@ -8,10 +8,13 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { getPublishedBlogPosts } from "@/lib/blog";
 import { isCommercialBlogPostId } from "@/components/blog/CommercialBlogContent";
+import CookieSettingsButton from "@/components/common/CookieSettingsButton";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
   const tNav = await getTranslations("Header.navigation");
+  const tConsent = await getTranslations("CookieConsent");
+
   const requestedLocale = await getLocale();
 
   const locale = hasLocale(routing.locales, requestedLocale)
@@ -405,28 +408,48 @@ export default async function Footer() {
           
         </div>
 
-        {/* Bottom footer */}
-        <div
-          className="
-            flex flex-col items-start justify-between
-            gap-4 border-t border-white/15 py-6
-            text-[7px] font-normal
-            leading-relaxed tracking-[0.1em]
-            text-white/60
-            md:flex-row md:items-center 
-          "
-        >
-          <p className="font-light text-[]">
-            © {year} MINTA HILLS. {t("rights")}
-          </p>
+     {/* Bottom footer */}
+<div
+  className="
+    flex flex-col items-start justify-between
+    gap-4 border-t border-white/15 py-6
+    text-[7px] font-normal
+    leading-relaxed tracking-[0.1em]
+    text-white/60
+    md:flex-row md:items-center
+  "
+>
+  <p className="font-light text-[]">
+    © {year} MINTA HILLS. {t("rights")}
+  </p>
 
-          <Link
-            href="/contact"
-            className="transition-colors  hover:text-white"
-          >
-            {t("privacy")}
-          </Link>
-        </div>
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <Link
+      href="/contact"
+      className="transition-colors hover:text-white"
+    >
+      {t("privacy")}
+    </Link>
+
+    <Link
+      href="/cookie-policy"
+      className="transition-colors hover:text-white"
+    >
+      {tConsent("cookiePolicy")}
+    </Link>
+
+    <CookieSettingsButton
+      className="
+        cursor-pointer
+        transition-colors hover:text-white
+        focus-visible:outline
+        focus-visible:outline-1
+        focus-visible:outline-offset-4
+        focus-visible:outline-white
+      "
+    />
+  </div>
+</div>
       </div>
     </footer>
   );

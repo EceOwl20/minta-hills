@@ -27,7 +27,12 @@
   "contact": {
     "title": "Minta Hills İletişim, Müsaitlik ve Yol Tarifi",
     "description": "Villa müsaitliği, fiyat bilgisi ve rezervasyon sorularınız için Minta Hills’e ulaşın; Kemer Arslanbucak adresini ve yol tarifini görüntüleyin."
-  }
+  },
+
+  "cookiePolicy": {
+  "title": "Çerez Politikası",
+  "description": "Minta Hills web sitesinde kullanılan çerezler, kullanım amaçları, saklama süreleri ve çerez tercihlerinizi nasıl yönetebileceğiniz hakkında bilgi edinin."
+}
 },
   "HomePage": {
     "title": "Minta Hills",
@@ -229,10 +234,25 @@
 },
 
 "CookieConsent": {
-  "title": "ÇEREZ BİLDİRİMİ",
-  "description": "Bu site temel işlevler ve tercihlerinizi hatırlamak için gerekli depolamayı kullanır. İsteğe bağlı çerezlere ilişkin tercihinizi belirleyebilirsiniz.",
-  "accept": "KABUL ET",
-  "reject": "REDDET"
+  "title": "ÇEREZ TERCİHLERİ",
+  "description": "Web sitemizde temel işlevleri sağlamak, isteğe bağlı hizmetler sunmak ve izniniz doğrultusunda ziyaret istatistiklerini analiz etmek için çerezler ve benzer teknolojiler kullanıyoruz.",
+  "accept": "TÜMÜNÜ KABUL ET",
+  "reject": "TÜMÜNÜ REDDET",
+  "managePreferences": "TERCİHLERİ YÖNET",
+  "preferencesTitle": "ÇEREZ TERCİHLERİ",
+  "preferencesDescription": "İzin vermek istediğiniz çerez kategorilerini seçebilirsiniz. Tercihlerinizi dilediğiniz zaman değiştirebilir veya onayınızı geri çekebilirsiniz.",
+  "necessaryTitle": "Zorunlu Çerezler",
+  "necessaryDescription": "Web sitesinin temel işlevlerinin çalışması ve çerez tercihlerinizin saklanması için gereklidir.",
+  "functionalTitle": "İşlevsel Çerezler",
+  "functionalDescription": "Canlı destek gibi isteğe bağlı ek hizmetlerin sunulmasını sağlar.",
+  "analyticsTitle": "Analitik Çerezler",
+  "analyticsDescription": "Ziyaret istatistiklerini ve web sitesi performansını ölçmemize yardımcı olur.",
+  "alwaysActive": "Her zaman aktif",
+  "savePreferences": "TERCİHLERİMİ KAYDET",
+  "close": "Kapat",
+  "cookiePolicy": "Çerez Politikası",
+  "cookieSettings": "Çerez Ayarları",
+  "liveSupportConsentRequired": "Canlı destek hizmetini kullanabilmek için işlevsel çerezlere izin vermeniz gerekmektedir. Tercihlerinizi kaydettikten sonra canlı destek butonuna tekrar basabilirsiniz."
 },
 "FloatingActions": {
   "backToTop": "Sayfanın başına dön",
@@ -1479,5 +1499,56 @@
   "metaTitle": "Promo Villa – Kemer Villa Konaklama",
   "metaDescription": "Minta Hills Promo Villa'nın kısmen sınırlı görüş açısına sahip konumunu ve diğer kategorilerle aynı villa konforunu sunan konaklama özelliklerini keşfedin."
 }
+},
+
+"CookiePolicy": {
+  "title": "Çerez Politikası",
+  "intro": "Bu politika, Minta Hills web sitesinde kullanılan çerezler ve benzer depolama teknolojileri, bunların kullanım amaçları ve tercihlerinizi nasıl yönetebileceğiniz hakkında bilgi vermektedir.",
+
+  "controllerTitle": "Veri Sorumlusu",
+  "controllerDescription": "Bu politika kapsamında veri sorumlusu Minta Elektrik Enerji Tarım Sanayi ve Ticaret Limited Şirketi’dir.",
+
+  "aboutTitle": "Çerezler Nedir?",
+  "aboutDescription": "Çerezler, web sitelerini ziyaret ettiğinizde tarayıcınız aracılığıyla cihazınızda saklanan küçük veri kayıtlarıdır. Web sitemizde çerezlerin yanı sıra LocalStorage ve SessionStorage gibi tarayıcı depolama teknolojileri de kullanılmaktadır.",
+
+  "categoriesTitle": "Çerez Kategorileri",
+  "necessaryDescription": "Web sitesinin gerekli işlevlerini desteklemek ve çerez tercihlerinizi hatırlamak için kullanılan depolama teknolojileridir.",
+  "functionalDescription": "Canlı destek ve dijital asistan gibi isteğe bağlı hizmetleri destekler. Bu kategori kapsamındaki isteğe bağlı depolama işlemleri tercihinize bağlıdır.",
+  "analyticsDescription": "Web sitesindeki ziyaretleri, sayfa etkileşimlerini ve kullanım istatistiklerini değerlendirmek için kullanılır. Analitik ölçümler onayınıza bağlıdır.",
+
+  "inventoryTitle": "Kullanılan Çerezler ve Depolama Teknolojileri",
+  "inventoryDescription": "Web sitemizde kullanılan ve tespit edilen başlıca depolama kayıtları aşağıda açıklanmaktadır.",
+
+  "tableName": "Çerez / Kayıt Adı",
+  "tableProvider": "Sağlayıcı",
+  "tableTechnology": "Teknoloji / Tür",
+  "tableCategory": "Kategori",
+  "tablePurpose": "Kullanım Amacı",
+  "tableDuration": "Saklama Süresi",
+
+  "firstPartyCookie": "Birinci taraf çerezi",
+  "consentStoragePurpose": "Çerez tercihlerini, onay tarihini ve politika versiyonunu hatırlar.",
+  "consentStorageDuration": "180 gün geçerli",
+  "assistantStoragePurpose": "Dijital asistanın aynı sekme oturumunda tekrar otomatik olarak açılmasını önler.",
+  "sessionDuration": "Sekme oturumu",
+  "gaPurpose": "Ziyaretçileri birbirinden ayırt etmek için kullanılır.",
+  "gaSessionPurpose": "Google Analytics oturum durumunun korunmasını sağlar.",
+  "analyticsDuration": "Varsayılan 2 yıl",
+  "durationNote": "Analitik çerezlerin gerçek saklama süreleri tarayıcı sınırlarına ve hizmet yapılandırmasına göre değişebilir. Çerez tercih kaydı 180 gün sonunda geçersiz sayılır; LocalStorage kayıtları tarayıcıdan otomatik olarak silinmeyebilir.",
+
+  "thirdPartyTitle": "Üçüncü Taraf Hizmetleri",
+  "googleDescription": "Web sitesi kullanım istatistiklerinin değerlendirilmesi amacıyla Google Analytics ve Google Tag Manager hizmetlerinden yararlanılmaktadır. Analitik etiketlerin çalışması ilgili çerez onayına bağlıdır.",
+  "googlePrivacy": "Google Gizlilik Politikası",
+  "connexeaseDescription": "Canlı destek hizmeti Connexease altyapısı üzerinden sunulmaktadır. Canlı destek hizmetinin etkinleştirilmesi işlevsel çerez tercihlerinize bağlıdır.",
+  "connexeasePrivacy": "Connexease Gizlilik Sözleşmesi",
+  "externalServicesDescription": "Web sitemizden harici rezervasyon platformlarına, sosyal medya hizmetlerine veya diğer internet sitelerine yönlendirildiğinizde ilgili hizmet sağlayıcılarının kendi gizlilik ve çerez politikaları geçerli olabilir.",
+
+  "manageTitle": "Çerez Tercihlerinizi Yönetme",
+  "manageDescription": "Zorunlu olmayan çerezleri kabul edebilir, reddedebilir veya kategorilere göre tercihlerinizi belirleyebilirsiniz. Çerez ayarları üzerinden tercihlerinizi değiştirebilir ve verdiğiniz onayı geri çekebilirsiniz.",
+  "browserDescription": "Tarayıcınızın ayarları üzerinden mevcut çerezleri ve yerel depolama kayıtlarını silebilir veya çerez kullanımını sınırlandırabilirsiniz. Bazı isteğe bağlı özellikler bu durumda kullanılamayabilir.",
+
+  "contactTitle": "İletişim",
+  "contactDescription": "Web sitemizde kullanılan çerezler ve benzer teknolojiler hakkında sorularınız için iletişim sayfamız üzerinden bizimle iletişime geçebilirsiniz.",
+  "contactLink": "İletişim Sayfası"
 }
 }

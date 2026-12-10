@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { buildReservationUrl } from "@/lib/reservation";
+import { hasCookieConsent } from "@/lib/cookieConsent";
 
 const MIN_ADULTS = 1;
 const MAX_GUESTS = 6;
@@ -89,31 +90,34 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
 
     setError("");
 
-   if (landingGroup) {
-  const analyticsWindow = window as AnalyticsWindow;
+    if (
+      landingGroup &&
+      hasCookieConsent("analytics")
+    ) {
+      const analyticsWindow = window as AnalyticsWindow;
 
-  const eventName = contactHref
-    ? landingGroup === 1
-      ? "pool_heating_enquiry_click"
-      : landingGroup === 22
-        ? "countryside_villa_enquiry_click"
-      : landingGroup === 23
-        ? "capacity_enquiry_click"
-        : "availability_contact_click"
-    : "booking_click";
+      const eventName = contactHref
+        ? landingGroup === 1
+          ? "pool_heating_enquiry_click"
+          : landingGroup === 22
+            ? "countryside_villa_enquiry_click"
+            : landingGroup === 23
+              ? "capacity_enquiry_click"
+              : "availability_contact_click"
+        : "booking_click";
 
-  analyticsWindow.dataLayer =
-    analyticsWindow.dataLayer || [];
+      analyticsWindow.dataLayer =
+        analyticsWindow.dataLayer || [];
 
-  analyticsWindow.dataLayer.push({
-    event: eventName,
-    landing_group: landingGroup,
-    language: locale,
-    ad_group_id: String(landingGroup).padStart(2, "0"),
-    page_language: locale,
-    cta_position: "reservation_widget",
-  });
-}
+      analyticsWindow.dataLayer.push({
+        event: eventName,
+        landing_group: landingGroup,
+        language: locale,
+        ad_group_id: String(landingGroup).padStart(2, "0"),
+        page_language: locale,
+        cta_position: "reservation_widget",
+      });
+    }
 
     if (contactHref) {
       const contactUrl = new URL(contactHref, window.location.origin);

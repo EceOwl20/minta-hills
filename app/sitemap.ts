@@ -15,6 +15,7 @@ const staticPaths = [
   "/villas",
   "/gallery",
   "/contact",
+  "/cookie-policy",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

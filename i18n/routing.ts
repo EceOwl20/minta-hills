@@ -5,6 +5,7 @@ export const routing = defineRouting({
   defaultLocale: "tr",
   localePrefix: "always",
   localeDetection: false,
+  localeCookie: false,
 
   pathnames: {
     "/": "/",
@@ -52,6 +53,13 @@ export const routing = defineRouting({
       en: "/villas/[slug]",
       de: "/villen/[slug]",
       ru: "/villy/[slug]",
+    },
+
+    "/cookie-policy": {
+      tr: "/cerez-politikasi",
+      en: "/cookie-policy",
+      de: "/cookie-richtlinie",
+      ru: "/politika-cookie",
     },
   },
 

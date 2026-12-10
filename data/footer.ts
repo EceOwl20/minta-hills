@@ -15,6 +15,6 @@ export const bookingPlatforms = [
     id: "airbnb",
     name: "Airbnb",
     logo: "/images/branding/airbnb.svg",
-    href: "airbnb.com/h/mintapromo",
+    href: "https://www.airbnb.com.tr/rooms/1169607738161973766?adults=1&s=67&unique_share_id=dddaf6f9-664d-4c7e-b036-e33fc01c3940",
   },
 ] as const;

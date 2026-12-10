@@ -27,7 +27,12 @@
   "contact": {
     "title": "Contact, Availability and Directions",
     "description": "Contact Minta Hills for villa availability, prices and booking questions, or find the address and directions to Arslanbucak, Kemer."
-  }
+  },
+
+  "cookiePolicy": {
+  "title": "Cookie Policy",
+  "description": "Learn about the cookies used on the Minta Hills website, their purposes, retention periods and how to manage your cookie preferences."
+}
 },
 
   "HomePage": {
@@ -231,10 +236,25 @@
 },
 
 "CookieConsent": {
-  "title": "COOKIE NOTICE",
-  "description": "This website uses essential storage for basic functionality and to remember your preferences. You can choose whether to allow optional cookies.",
-  "accept": "ACCEPT",
-  "reject": "REJECT"
+  "title": "COOKIE PREFERENCES",
+  "description": "We use cookies and similar technologies to provide essential website functionality, offer optional services and analyse visitor statistics with your permission.",
+  "accept": "ACCEPT ALL",
+  "reject": "REJECT ALL",
+  "managePreferences": "MANAGE PREFERENCES",
+  "preferencesTitle": "COOKIE PREFERENCES",
+  "preferencesDescription": "Choose which cookie categories you wish to allow. You can change your preferences or withdraw your consent at any time.",
+  "necessaryTitle": "Strictly Necessary Cookies",
+  "necessaryDescription": "These are required for essential website functionality and for storing your cookie preferences.",
+  "functionalTitle": "Functional Cookies",
+  "functionalDescription": "These enable optional services such as live chat support.",
+  "analyticsTitle": "Analytics Cookies",
+  "analyticsDescription": "These help us measure visitor statistics and website performance.",
+  "alwaysActive": "Always active",
+  "savePreferences": "SAVE PREFERENCES",
+  "close": "Close",
+  "cookiePolicy": "Cookie Policy",
+  "cookieSettings": "Cookie Settings",
+  "liveSupportConsentRequired": "To use our live support service, please allow functional cookies. After saving your preferences, you can select the live support button again."
 },
 "FloatingActions": {
   "backToTop": "Back to top",
@@ -1479,6 +1499,57 @@
   "metaTitle": "Promo Villa – Villa Accommodation in Kemer",
   "metaDescription": "Discover Minta Hills Promo Villa, featuring a partially restricted front view and the same spacious accommodation and facilities as our other villa categories."
 }
+},
+
+"CookiePolicy": {
+  "title": "Cookie Policy",
+  "intro": "This policy explains the cookies and similar storage technologies used on the Minta Hills website, their purposes and how you can manage your preferences.",
+
+  "controllerTitle": "Data Controller",
+  "controllerDescription": "The data controller under this policy is Minta Elektrik Enerji Tarım Sanayi ve Ticaret Limited Şirketi.",
+
+  "aboutTitle": "What Are Cookies?",
+  "aboutDescription": "Cookies are small data records stored on your device through your browser when you visit a website. Our website also uses browser storage technologies such as LocalStorage and SessionStorage.",
+
+  "categoriesTitle": "Cookie Categories",
+  "necessaryDescription": "These storage technologies support essential website functionality and remember your cookie preferences.",
+  "functionalDescription": "These support optional services such as live support and the digital assistant. Optional storage within this category depends on your preferences.",
+  "analyticsDescription": "These help evaluate website visits, page interactions and usage statistics. Analytics measurements depend on your consent.",
+
+  "inventoryTitle": "Cookies and Storage Technologies",
+  "inventoryDescription": "The main storage records identified on our website are described below.",
+
+  "tableName": "Cookie / Record Name",
+  "tableProvider": "Provider",
+  "tableTechnology": "Technology / Type",
+  "tableCategory": "Category",
+  "tablePurpose": "Purpose",
+  "tableDuration": "Retention Period",
+
+  "firstPartyCookie": "First-party cookie",
+  "consentStoragePurpose": "Remembers cookie preferences, consent date and policy version.",
+  "consentStorageDuration": "Valid for 180 days",
+  "assistantStoragePurpose": "Prevents the digital assistant from automatically reopening during the same browser tab session.",
+  "sessionDuration": "Browser tab session",
+  "gaPurpose": "Distinguishes website visitors.",
+  "gaSessionPurpose": "Maintains Google Analytics session state.",
+  "analyticsDuration": "Default: 2 years",
+  "durationNote": "Actual analytics cookie lifetimes may vary depending on browser restrictions and service configuration. Cookie preferences expire after 180 days, but LocalStorage records may not be automatically deleted from your browser.",
+
+  "thirdPartyTitle": "Third-Party Services",
+  "googleDescription": "Google Analytics and Google Tag Manager are used to evaluate website usage statistics. Analytics tags operate subject to the relevant cookie consent.",
+  "googlePrivacy": "Google Privacy Policy",
+  "connexeaseDescription": "Live support is provided through Connexease. Activation of live support depends on your functional cookie preferences.",
+  "connexeasePrivacy": "Connexease Privacy Policy",
+  "externalServicesDescription": "When you follow links to external booking platforms, social media services or other websites, their own privacy and cookie policies may apply.",
+
+  "manageTitle": "Managing Your Cookie Preferences",
+  "manageDescription": "You can accept or reject optional cookies or select your preferred categories. You can change your preferences and withdraw your consent through the cookie settings.",
+  "browserDescription": "You can delete existing cookies and local storage records or restrict cookie usage through your browser settings. Some optional features may become unavailable.",
+
+  "contactTitle": "Contact",
+  "contactDescription": "If you have questions about cookies and similar technologies used on our website, please contact us through our contact page.",
+  "contactLink": "Contact Page"
 }
 
 }

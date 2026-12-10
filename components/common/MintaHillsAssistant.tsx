@@ -1,4 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
+
+import {
+  hasCookieConsent,
+  openCookiePreferences,
+  subscribeToCookieConsent,
+} from "@/lib/cookieConsent";
 
 import {
   Bot,
@@ -6,10 +13,10 @@ import {
   Headphones,
   House,
   Send,
-  Astroid,
   X,
   Phone,
 } from "lucide-react";
+import { TbMessageCircleUser } from "react-icons/tb";
 
 import {
   useCallback,
@@ -49,7 +56,13 @@ const actionClassName = `
   focus-visible:outline-offset-[-2px]
 `;
 
+let assistantOpenedInMemory = false;
+
 function rememberAssistantOpened() {
+  assistantOpenedInMemory = true;
+
+  if (!hasCookieConsent("functional")) return;
+
   try {
     sessionStorage.setItem(
       AUTO_OPEN_STORAGE_KEY,
@@ -61,10 +74,14 @@ function rememberAssistantOpened() {
 }
 
 function hasAssistantOpened() {
+  if (assistantOpenedInMemory) return true;
+  if (!hasCookieConsent("functional")) return false;
+
   try {
-    return Boolean(
-      sessionStorage.getItem(AUTO_OPEN_STORAGE_KEY)
-    );
+    assistantOpenedInMemory =
+      sessionStorage.getItem(AUTO_OPEN_STORAGE_KEY) === "true";
+
+    return assistantOpenedInMemory;
   } catch {
     return false;
   }
@@ -75,6 +92,7 @@ export default function MintaHillsAssistant({
   bookingUrl,
 }: Props) {
   const copy = assistantCopy[locale];
+  const t = useTranslations("CookieConsent");
 
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -91,6 +109,44 @@ export default function MintaHillsAssistant({
   const launcherRef = useRef<HTMLButtonElement>(null);
 
   const autoOpenCancelledRef = useRef(false);
+
+  useEffect(() => {
+  function handleConsentChange() {
+    if (hasCookieConsent("functional")) {
+      // Preserve the auto-open preference after consent.
+      if (assistantOpenedInMemory) {
+        rememberAssistantOpened();
+      }
+
+      return;
+    }
+
+    // Remove optional browser storage.
+    try {
+      window.sessionStorage.removeItem(
+        AUTO_OPEN_STORAGE_KEY
+      );
+    } catch {
+      // Storage may be unavailable.
+    }
+
+    setHasRequestedLiveSupport(false);
+
+    // Return to the assistant if live support was active.
+    if (isLiveSupportActive) {
+      setIsLiveSupportActive(false);
+      setIsOpen(true);
+    }
+  }
+
+  const unsubscribe =
+    subscribeToCookieConsent(handleConsentChange);
+
+  handleConsentChange();
+
+  return unsubscribe;
+}, [isLiveSupportActive]);
+
 
   // Automatically open once per browser tab session.
   useEffect(() => {
@@ -123,29 +179,39 @@ export default function MintaHillsAssistant({
     });
   }, [isOpen, messages]);
 
-  // Close with Escape.
-  useEffect(() => {
-    if (!isOpen) return;
+// Close with Escape.
+useEffect(() => {
+  if (!isOpen) return;
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-
-        window.requestAnimationFrame(() => {
-          launcherRef.current?.focus();
-        });
-      }
+  function handleKeyDown(event: KeyboardEvent) {
+    // Let the cookie preferences dialog handle Escape.
+    if (
+      event.defaultPrevented ||
+      document.querySelector(
+        'dialog[open][aria-labelledby="cookie-preferences-title"]'
+      )
+    ) {
+      return;
     }
 
-    window.addEventListener("keydown", handleKeyDown);
+    if (event.key === "Escape") {
+      setIsOpen(false);
 
-    return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
-    };
-  }, [isOpen]);
+      window.requestAnimationFrame(() => {
+        launcherRef.current?.focus();
+      });
+    }
+  }
+
+  window.addEventListener("keydown", handleKeyDown);
+
+  return () => {
+    window.removeEventListener(
+      "keydown",
+      handleKeyDown
+    );
+  };
+}, [isOpen]);
 
   function openAssistant() {
     autoOpenCancelledRef.current = true;
@@ -203,14 +269,37 @@ export default function MintaHillsAssistant({
     setInput("");
   }
 
-  function openLiveSupport() {
-    autoOpenCancelledRef.current = true;
-    rememberAssistantOpened();
+ function openLiveSupport() {
+  autoOpenCancelledRef.current = true;
+  rememberAssistantOpened();
 
-    setIsOpen(false);
-    setHasRequestedLiveSupport(true);
-    setIsLiveSupportActive(true);
+  if (!hasCookieConsent("functional")) {
+    const message = t("liveSupportConsentRequired");
+
+    setMessages((current) => {
+      const lastMessage = current[current.length - 1];
+
+      if (
+        lastMessage?.role === "assistant" &&
+        lastMessage.content === message
+      ) {
+        return current;
+      }
+
+      return [
+        ...current,
+        { role: "assistant", content: message },
+      ];
+    });
+
+    openCookiePreferences();
+    return;
   }
+
+  setIsOpen(false);
+  setHasRequestedLiveSupport(true);
+  setIsLiveSupportActive(true);
+}
 
   const handleLiveSupportError = useCallback(() => {
     setIsLiveSupportActive(false);
@@ -254,7 +343,7 @@ export default function MintaHillsAssistant({
             hover:bg-white hover:text-[#232323]
           "
         >
-          <Phone
+          <TbMessageCircleUser
             aria-hidden="true"
             className="size-5"
           />
@@ -292,7 +381,7 @@ export default function MintaHillsAssistant({
                   bg-white/10
                 "
               >
-                <Phone
+                <TbMessageCircleUser
                   aria-hidden="true"
                   className="size-5 text-[#d5bd99]"
                 />
@@ -606,7 +695,7 @@ export default function MintaHillsAssistant({
             lg:right-7 lg:size-[60px]
           "
         >
-          <Phone
+          <TbMessageCircleUser
             aria-hidden="true"
             className="size-6"
           />

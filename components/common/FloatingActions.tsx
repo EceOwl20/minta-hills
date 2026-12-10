@@ -5,7 +5,9 @@ import { useTranslations } from "next-intl";
 
 import {
   getCookieConsent,
+  getServerCookieConsentSnapshot,
   subscribeToCookieConsent,
+  type CookieConsentSnapshot,
 } from "@/lib/cookieConsent";
 
 const SCROLL_THRESHOLD = 500;
@@ -28,10 +30,6 @@ function getServerSnapshot() {
   return false;
 }
 
-function getServerConsentSnapshot() {
-  return "pending" as const;
-}
-
 export default function FloatingActions() {
   const t = useTranslations("FloatingActions");
 
@@ -41,11 +39,12 @@ export default function FloatingActions() {
     getServerSnapshot
   );
 
-  const consent = useSyncExternalStore(
-    subscribeToCookieConsent,
-    getCookieConsent,
-    getServerConsentSnapshot
-  );
+  const consent =
+    useSyncExternalStore<CookieConsentSnapshot>(
+      subscribeToCookieConsent,
+      getCookieConsent,
+      getServerCookieConsentSnapshot
+    );
 
   const isCookieBannerVisible = consent === null;
 

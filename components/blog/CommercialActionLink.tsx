@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import type { BlogLocale } from "@/data/blog";
+import { hasCookieConsent } from "@/lib/cookieConsent";
 
 type AnalyticsWindow = Window & {
   dataLayer?: Record<string, unknown>[];
@@ -47,6 +48,10 @@ export default function CommercialActionLink({
           }
         : {})}
       onClick={() => {
+        if (!hasCookieConsent("analytics")) {
+          return;
+        }
+
         const analyticsWindow = window as AnalyticsWindow;
 
         analyticsWindow.dataLayer =

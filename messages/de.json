@@ -27,7 +27,12 @@
   "contact": {
     "title": "Kontakt, Verfügbarkeit und Anfahrt",
     "description": "Kontaktieren Sie Minta Hills zu Verfügbarkeit, Preisen und Buchung oder finden Sie Adresse und Anfahrt nach Arslanbucak bei Kemer."
-  }
+  },
+
+  "cookiePolicy": {
+  "title": "Cookie-Richtlinie",
+  "description": "Erfahren Sie mehr über die auf der Website von Minta Hills verwendeten Cookies, ihre Zwecke, Speicherdauer und die Verwaltung Ihrer Cookie-Einstellungen."
+}
 },
   "HomePage": {
     "title": "Minta Hills",
@@ -229,10 +234,25 @@
 },
 
 "CookieConsent": {
-  "title": "COOKIE-HINWEIS",
-  "description": "Diese Website verwendet notwendige Speichertechnologien für grundlegende Funktionen und Ihre Einstellungen. Sie können über optionale Cookies entscheiden.",
-  "accept": "AKZEPTIEREN",
-  "reject": "ABLEHNEN"
+  "title": "COOKIE-EINSTELLUNGEN",
+  "description": "Wir verwenden Cookies und ähnliche Technologien, um grundlegende Website-Funktionen bereitzustellen, optionale Dienste anzubieten und mit Ihrer Einwilligung Besucherstatistiken auszuwerten.",
+  "accept": "ALLE AKZEPTIEREN",
+  "reject": "ALLE ABLEHNEN",
+  "managePreferences": "EINSTELLUNGEN VERWALTEN",
+  "preferencesTitle": "COOKIE-EINSTELLUNGEN",
+  "preferencesDescription": "Wählen Sie die Cookie-Kategorien aus, die Sie zulassen möchten. Sie können Ihre Einstellungen jederzeit ändern oder Ihre Einwilligung widerrufen.",
+  "necessaryTitle": "Unbedingt erforderliche Cookies",
+  "necessaryDescription": "Diese sind für grundlegende Website-Funktionen und die Speicherung Ihrer Cookie-Einstellungen erforderlich.",
+  "functionalTitle": "Funktionale Cookies",
+  "functionalDescription": "Diese ermöglichen optionale Dienste wie den Live-Chat-Support.",
+  "analyticsTitle": "Analyse-Cookies",
+  "analyticsDescription": "Diese helfen uns, Besucherstatistiken und die Leistung unserer Website zu messen.",
+  "alwaysActive": "Immer aktiv",
+  "savePreferences": "EINSTELLUNGEN SPEICHERN",
+  "close": "Schließen",
+  "cookiePolicy": "Cookie-Richtlinie",
+  "cookieSettings": "Cookie-Einstellungen",
+  "liveSupportConsentRequired": "Um unseren Live-Chat-Support zu nutzen, erlauben Sie bitte funktionale Cookies. Nachdem Sie Ihre Einstellungen gespeichert haben, können Sie erneut auf die Live-Support-Schaltfläche klicken."
 },
 "FloatingActions": {
   "backToTop": "Zurück nach oben",
@@ -1479,5 +1499,56 @@
   "metaTitle": "Promo-Villa – Villaurlaub in Kemer",
   "metaDescription": "Entdecken Sie die Minta Hills Promo-Villa mit teilweise eingeschränkter Aussicht und demselben Wohnkomfort wie unsere anderen Villenkategorien."
 }
+},
+
+"CookiePolicy": {
+  "title": "Cookie-Richtlinie",
+  "intro": "Diese Richtlinie informiert Sie über die auf der Website von Minta Hills verwendeten Cookies und ähnlichen Speichertechnologien, deren Zwecke und die Verwaltung Ihrer Einstellungen.",
+
+  "controllerTitle": "Verantwortlicher",
+  "controllerDescription": "Verantwortlicher im Sinne dieser Richtlinie ist Minta Elektrik Enerji Tarım Sanayi ve Ticaret Limited Şirketi.",
+
+  "aboutTitle": "Was sind Cookies?",
+  "aboutDescription": "Cookies sind kleine Datensätze, die beim Besuch einer Website über Ihren Browser auf Ihrem Gerät gespeichert werden. Unsere Website verwendet außerdem Speichertechnologien wie LocalStorage und SessionStorage.",
+
+  "categoriesTitle": "Cookie-Kategorien",
+  "necessaryDescription": "Diese Speichertechnologien unterstützen grundlegende Website-Funktionen und speichern Ihre Cookie-Einstellungen.",
+  "functionalDescription": "Diese unterstützen optionale Dienste wie den Live-Support und den digitalen Assistenten. Die optionale Speicherung in dieser Kategorie hängt von Ihren Einstellungen ab.",
+  "analyticsDescription": "Diese dienen der Auswertung von Website-Besuchen, Seiteninteraktionen und Nutzungsstatistiken. Analytische Messungen erfolgen abhängig von Ihrer Einwilligung.",
+
+  "inventoryTitle": "Cookies und Speichertechnologien",
+  "inventoryDescription": "Die wichtigsten auf unserer Website festgestellten Speichereinträge werden nachfolgend beschrieben.",
+
+  "tableName": "Cookie- / Eintragsname",
+  "tableProvider": "Anbieter",
+  "tableTechnology": "Technologie / Typ",
+  "tableCategory": "Kategorie",
+  "tablePurpose": "Verwendungszweck",
+  "tableDuration": "Speicherdauer",
+
+  "firstPartyCookie": "Erstanbieter-Cookie",
+  "consentStoragePurpose": "Speichert Cookie-Einstellungen, Einwilligungsdatum und Richtlinienversion.",
+  "consentStorageDuration": "180 Tage gültig",
+  "assistantStoragePurpose": "Verhindert das erneute automatische Öffnen des digitalen Assistenten innerhalb derselben Browser-Tab-Sitzung.",
+  "sessionDuration": "Browser-Tab-Sitzung",
+  "gaPurpose": "Dient zur Unterscheidung von Website-Besuchern.",
+  "gaSessionPurpose": "Speichert den Sitzungsstatus von Google Analytics.",
+  "analyticsDuration": "Standard: 2 Jahre",
+  "durationNote": "Die tatsächliche Speicherdauer von Analyse-Cookies kann je nach Browserbeschränkungen und Dienstkonfiguration variieren. Cookie-Einstellungen verlieren nach 180 Tagen ihre Gültigkeit. LocalStorage-Einträge werden möglicherweise nicht automatisch gelöscht.",
+
+  "thirdPartyTitle": "Dienste von Drittanbietern",
+  "googleDescription": "Google Analytics und Google Tag Manager werden zur Auswertung von Website-Nutzungsstatistiken eingesetzt. Analyse-Tags werden abhängig von der entsprechenden Cookie-Einwilligung aktiviert.",
+  "googlePrivacy": "Google-Datenschutzerklärung",
+  "connexeaseDescription": "Der Live-Support wird über Connexease bereitgestellt. Die Aktivierung des Live-Supports hängt von Ihren Einstellungen für funktionale Cookies ab.",
+  "connexeasePrivacy": "Datenschutzerklärung von Connexease",
+  "externalServicesDescription": "Beim Aufrufen externer Buchungsplattformen, sozialer Medien oder anderer Websites können die jeweiligen Datenschutz- und Cookie-Richtlinien dieser Anbieter gelten.",
+
+  "manageTitle": "Verwaltung Ihrer Cookie-Einstellungen",
+  "manageDescription": "Sie können optionale Cookies akzeptieren, ablehnen oder einzelne Kategorien auswählen. Über die Cookie-Einstellungen können Sie Ihre Auswahl ändern und Ihre Einwilligung widerrufen.",
+  "browserDescription": "Über Ihre Browsereinstellungen können Sie vorhandene Cookies und lokale Speichereinträge löschen oder die Verwendung von Cookies einschränken. Einige optionale Funktionen stehen dann möglicherweise nicht zur Verfügung.",
+
+  "contactTitle": "Kontakt",
+  "contactDescription": "Bei Fragen zu Cookies und ähnlichen Technologien auf unserer Website können Sie uns über unsere Kontaktseite erreichen.",
+  "contactLink": "Kontaktseite"
 }
 }
