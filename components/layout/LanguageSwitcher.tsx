@@ -8,6 +8,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 import { getLocalizedBlogSlug } from "@/lib/blogRouting";
+import { getLocalizedRoomSlug } from "@/lib/roomRouting";
 
 type Props = {
   label: string;
@@ -31,6 +32,7 @@ export default function LanguageSwitcher({ label }: Props) {
 
     const localizedParams = { ...params };
 
+    // Localized blog slug
     if (
       pathname === "/blog/[slug]" &&
       typeof params.slug === "string"
@@ -44,6 +46,30 @@ export default function LanguageSwitcher({ label }: Props) {
       if (localizedSlug) {
         localizedParams.slug = localizedSlug;
       }
+    }
+
+    // Localized villa slug
+    if (
+      pathname === "/villas/[slug]" &&
+      typeof params.slug === "string"
+    ) {
+      const localizedSlug = getLocalizedRoomSlug(
+        params.slug,
+        locale,
+        nextLocale
+      );
+
+      if (!localizedSlug) {
+        startTransition(() => {
+          router.replace("/villas", {
+            locale: nextLocale,
+          });
+        });
+
+        return;
+      }
+
+      localizedParams.slug = localizedSlug;
     }
 
     startTransition(() => {
@@ -67,7 +93,9 @@ export default function LanguageSwitcher({ label }: Props) {
         aria-label={label}
         value={locale}
         disabled={isPending}
-        onChange={(event) => handleLanguageChange(event.target.value)}
+        onChange={(event) =>
+          handleLanguageChange(event.target.value)
+        }
         className="
           h-[34px] w-[58px] appearance-none
           rounded-full border border-white/50

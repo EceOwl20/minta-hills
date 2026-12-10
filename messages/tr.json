@@ -1375,42 +1375,109 @@
 },
 
 "VillaLocationSection": {
-  "eyebrow": "VİLLA KONUM SEÇENEKLERİ",
+  "eyebrow": "VİLLA KONAKLAMA SEÇENEKLERİ",
   "title": "Aynı Konfor,",
   "subtitle": "Farklı Perspektifler.",
-  "description": "Minta Hills'in özenle tasarlanan villaları, aynı yaşam alanını ve konforu farklı konumlarla buluşturuyor. Havuz, bahçe ve köşe konumlarını keşfederek tatilinize uygun atmosferi bulun.",
-  "imageAlt": "Minta Hills villa yerleşiminin, ortak yüzme havuzunun ve bahçelerinin havadan görünümü",
-  "mapLabel": "Minta Hills interaktif villa konumları",
-  "mapHint": "Villa konumlarını keşfetmek için görsel üzerindeki numaralara dokunun.",
-  "viewDetails": "Konumu keşfedin",
+  "description": "Minta Hills’in özenle tasarlanan villaları, aynı yaşam alanını ve konforu farklı konum ve görüş açılarıyla buluşturuyor. Köşe, Standart ve Promo Villa seçeneklerimizi keşfederek tatilinize uygun konaklama deneyimini bulun.",
+  "imageAlt": "Minta Hills Köşe, Standart ve Promo Villa kategorilerinin yerleşimini, ortak yüzme havuzunu ve bahçelerini gösteren hava fotoğrafı",
+  "mapLabel": "Minta Hills interaktif villa yerleşimi",
+  "mapHint": "Villa kategorilerini keşfetmek için görsel üzerindeki numaraları seçin. Mobil cihazlarda görseli yatay kaydırabilirsiniz.",
   "locations": {
     "corner": {
-      "title": "Köşe Villa",
-      "highlight": "Köşe konumu",
-      "description": "Villa yerleşiminin köşe noktasında bulunan konaklama seçeneğimiz, farklı bir bakış açısı sunarken Minta Hills'in tüm ortak yaşam alanlarına ve villa olanaklarına erişim sağlar."
+      "highlight": "Köşe konumu"
     },
-    "pool": {
-      "title": "Havuz Manzaralı Villa",
-      "highlight": "Havuza bakan konum",
-      "description": "Ortak yüzme havuzuna bakan villa seçeneklerimiz, suyun ve açık hava yaşamının tatilinize eşlik ettiği bir konaklama atmosferi sunar."
+    "standard": {
+      "highlight": "Standart yerleşim konumu"
     },
-    "garden": {
-      "title": "Bahçe Manzaralı Villa",
-      "highlight": "Bahçeye bakan konum",
-      "description": "Bahçeye ve yeşil alanlara yönelen villa konumumuz, Minta Hills'in doğal çevresini konaklama deneyiminizin bir parçası haline getirir."
+    "promo": {
+      "highlight": "Kısmen sınırlı görüş açısı"
     }
   },
   "sharedTitle": "Her Konumda Aynı Konfor",
-  "sharedDescription": "Konum tercihiniz ne olursa olsun tüm villalarımız aynı iç mimariye, yaşam alanına, donanıma ve konaklama olanaklarına sahiptir.",
+  "sharedDescription": "Konum tercihiniz ne olursa olsun tüm villa kategorilerimiz aynı iç mimariye, yaşam alanına, donanıma ve konaklama olanaklarına sahiptir.",
   "specs": {
     "livingArea": "Yaşam Alanı",
-    "capacity": "Konaklama Kapasitesi",
-    "capacityValue": "6 Kişi",
-    "bedrooms": "Yatak Odası",
-    "bedroomsValue": "3 Oda"
+    "capacity": "Misafir Kapasitesi",
+    "bedrooms": "Yatak Odası"
   },
-  "availabilityNote": "Villa konum tercihleri rezervasyon tarihindeki müsaitliğe bağlıdır. Konum tercihiniz için ekibimizle iletişime geçebilirsiniz.",
+  "availabilityNote": "Villa kategorileri rezervasyon tarihindeki müsaitliğe bağlıdır. Konaklama tercihiniz hakkında ekibimizle iletişime geçebilirsiniz.",
   "booking": "Fiyat ve Müsaitlik Bilgisi",
-  "contact": "Konum Tercihinizi İletin"
+  "contact": "Konaklama Tercihinizi İletin"
+},
+
+"RoomDetail": {
+  "common": {
+    "eyebrow": "MINTA HILLS VİLLALARI",
+    "home": "Ana Sayfa",
+    "villas": "Villalar",
+    "breadcrumb": "Sayfa navigasyonu",
+    "overview": "Villa Hakkında",
+    "features": "Villa Özellikleri",
+    "gallery": "Villa Galerisi",
+    "interior": "Villa İç Mekânı",
+    "exterior": "Villa Dış Mekânı",
+    "view": "Konum ve Manzara",
+    "otherRooms": "Diğer Konaklama Seçenekleri",
+    "viewRoom": "Villayı İnceleyin",
+    "booking": "Fiyat ve Müsaitlik",
+    "area": "Yaşam Alanı",
+    "capacity": "Misafir",
+    "bedrooms": "Yatak Odası",
+    "bathrooms": "Banyo",
+    "balconies": "Balkon",
+    "sharedComfort": "Tüm villa kategorilerimiz aynı yaşam alanına, iç mimariye, donanıma ve konaklama olanaklarına sahiptir.",
+    "defaultHeroAlt": "Minta Hills villalarının ve ortak yüzme havuzunun havadan görünümü",
+
+    "allFeatures": "Tüm Villa Özelliklerini İnceleyin",
+"amenities": {
+  "kitchen": "Tam Donanımlı Mutfak",
+  "airConditioning": "Klima",
+  "underfloorHeating": "Yerden Isıtma",
+  "wifi": "Wi-Fi",
+  "swimmingPool": "Ortak Yüzme Havuzu",
+  "garden": "Ortak Bahçe Alanları"
+},
+"imageAlt": {
+  "livingRoom": "Minta Hills villa salonu ve oturma alanı",
+  "bedroom": "Minta Hills villa yatak odası",
+  "kitchen": "Minta Hills villa mutfağı ve yemek alanı"
+}
+  },
+  "corner": {
+  "title": "Köşe Villa",
+  "subtitle": "Köşe konumunda farklı bir perspektif.",
+  "description": "Minta Hills villa yerleşiminin uç noktalarında bulunan Köşe Villa, 145 m² yaşam alanı ve 6 kişiye kadar konaklama kapasitesiyle farklı bir villa deneyimi sunar.",
+  "viewTitle": "Köşe Konumu ve Görüş Açısı",
+  "viewDescription": "Bir yanında komşu villa bulunmayan Köşe Villa, yerleşim içerisindeki konumuyla diğer kategorilerden farklı bir yan cephe ve dış mekân görüş açısına sahiptir.",
+  "heroAlt": "Minta Hills Köşe Villa dış cephe görünümü",
+  "exteriorImageAlt": "Minta Hills Köşe Villa dış mekânı ve köşe konumu",
+  "viewImageAlt": "Minta Hills Köşe Villa'nın konumu ve çevre manzarası",
+  "metaTitle": "Köşe Villa – Kemer Villa Konaklama",
+  "metaDescription": "Minta Hills Köşe Villa'nın farklı görüş açısını, köşe konumunu, 145 m² yaşam alanını ve 6 kişilik konaklama olanaklarını keşfedin."
+},
+"standard": {
+  "title": "Standart Villa",
+  "subtitle": "Minta Hills’in merkezinde villa konforu.",
+  "description": "Minta Hills Standart Villa, 145 m² geniş yaşam alanı, 3 yatak odası ve 6 kişiye kadar konaklama kapasitesiyle aileler ve arkadaş grupları için konforlu bir konaklama sunar.",
+  "viewTitle": "Standart Konum ve Çevre Manzarası",
+  "viewDescription": "Villa yerleşiminin standart konumlarında bulunan villalarımız, ortak havuz ve çevredeki açık yaşam alanlarına yönelik farklı görüş açıları sunar. Manzara, villanın yerleşim içerisindeki konumuna göre değişebilir.",
+  "heroAlt": "Minta Hills Standart Villa dış cephe görünümü",
+  "exteriorImageAlt": "Minta Hills Standart Villa dış mekânı ve yerleşim konumu",
+  "viewImageAlt": "Minta Hills Standart Villa'nın çevre manzarası ve görüş açısı",
+  "metaTitle": "Standart Villa – Kemer Villa Konaklama",
+  "metaDescription": "Minta Hills Standart Villa'nın konumunu, çevre manzarasını, 3 yatak odasını ve 145 m² yaşam alanıyla sunduğu konaklama deneyimini inceleyin."
+},
+"promo": {
+  "title": "Promo Villa",
+  "subtitle": "Aynı villa konforu, farklı bir konum.",
+  "description": "Minta Hills Promo Villa, diğer villa kategorileriyle aynı 145 m² yaşam alanını, 3 yatak odasını, donanımı ve 6 kişilik konaklama kapasitesini sunar.",
+  "viewTitle": "Konum ve Kısmen Sınırlı Görüş Açısı",
+  "viewDescription": "Promo Villa'nın yerleşim içerisindeki konumu nedeniyle ön görüş açısı kısmen sınırlıdır. Bu konumsal farklılık villanın iç mekânını, kapasitesini, donanımını veya ortak alan kullanımını değiştirmez.",
+  "heroAlt": "Minta Hills Promo Villa dış cephe görünümü",
+  "exteriorImageAlt": "Minta Hills Promo Villa dış mekânı ve yerleşim konumu",
+  "viewImageAlt": "Minta Hills Promo Villa'nın kısmen sınırlı ön görüş açısı",
+  "metaTitle": "Promo Villa – Kemer Villa Konaklama",
+  "metaDescription": "Minta Hills Promo Villa'nın kısmen sınırlı görüş açısına sahip konumunu ve diğer kategorilerle aynı villa konforunu sunan konaklama özelliklerini keşfedin."
+}
 }
 }

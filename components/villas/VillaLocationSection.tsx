@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { hasLocale } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 
 import {
   FiMaximize,
@@ -8,6 +10,9 @@ import {
 } from "react-icons/fi";
 
 import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+
+import { sharedRoomFeatures } from "@/data/rooms";
 
 import {
   villaLocations,
@@ -24,17 +29,35 @@ type Props = {
 export default async function VillaLocationSection({
   bookingUrl,
 }: Props) {
-  const t = await getTranslations(
-    "VillaLocationSection"
-  );
+  const locale = await getLocale();
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  const [t, tRoom] = await Promise.all([
+    getTranslations({
+      locale,
+      namespace: "VillaLocationSection",
+    }),
+    getTranslations({
+      locale,
+      namespace: "RoomDetail",
+    }),
+  ]);
 
   const locations: VillaLocationContent[] =
     villaLocations.map((location) => ({
       ...location,
-      title: t(`locations.${location.key}.title`),
-      description: t(
-        `locations.${location.key}.description`
+
+      slug: location.slugs[locale],
+
+      title: tRoom(`${location.key}.title`),
+
+      description: tRoom(
+        `${location.key}.viewDescription`
       ),
+
       highlight: t(
         `locations.${location.key}.highlight`
       ),
@@ -43,20 +66,22 @@ export default async function VillaLocationSection({
   const specs = [
     {
       key: "livingArea",
-      value: "145 m²",
+      value: `${sharedRoomFeatures.area} m²`,
       icon: FiMaximize,
     },
     {
       key: "capacity",
-      value: t("specs.capacityValue"),
+      value: sharedRoomFeatures.capacity,
       icon: FiUsers,
     },
     {
       key: "bedrooms",
-      value: t("specs.bedroomsValue"),
+      value: sharedRoomFeatures.bedrooms,
       icon: FiHome,
     },
   ] as const;
+
+  const viewDetails = tRoom("common.viewRoom");
 
   const ctaClassName = `
     group inline-flex min-h-[48px]
@@ -73,7 +98,7 @@ export default async function VillaLocationSection({
       aria-labelledby="villa-locations-heading"
       className="
         scroll-mt-28 bg-[#f6f4ef]
-        px-4 sm:px-6 py-12
+        px-6 py-16
         md:py-24
         lg:px-[7%] lg:py-28
       "
@@ -125,16 +150,16 @@ export default async function VillaLocationSection({
           </p>
         </div>
 
-        {/* Interactive location map */}
+        {/* Interactive villa map */}
         <VillaLocationMap
           locations={locations}
           imageAlt={t("imageAlt")}
           mapLabel={t("mapLabel")}
           mapHint={t("mapHint")}
-          viewDetails={t("viewDetails")}
+          viewDetails={viewDetails}
         />
 
-        {/* Static location cards */}
+        {/* Villa category cards */}
         <div
           className="
             mt-8 grid grid-cols-1 gap-4
@@ -146,6 +171,7 @@ export default async function VillaLocationSection({
             <VillaLocationCard
               key={location.key}
               location={location}
+              viewDetails={viewDetails}
             />
           ))}
         </div>
@@ -180,7 +206,7 @@ export default async function VillaLocationSection({
             {t("sharedDescription")}
           </p>
 
-          <div
+          <dl
             className="
               mx-auto mt-8 grid max-w-3xl
               grid-cols-3 divide-x
@@ -203,7 +229,18 @@ export default async function VillaLocationSection({
                   "
                 />
 
-                <span
+                <dt
+                  className="
+                    order-last text-center
+                    text-[10px] font-light
+                    leading-relaxed
+                    text-text-label md:text-xs
+                  "
+                >
+                  {t(`specs.${spec.key}`)}
+                </dt>
+
+                <dd
                   className="
                     text-2xl font-normal
                     text-brand-dark md:text-4xl
@@ -213,20 +250,10 @@ export default async function VillaLocationSection({
                   }}
                 >
                   {spec.value}
-                </span>
-
-                <span
-                  className="
-                    text-center text-[10px]
-                    font-light leading-relaxed
-                    text-text-label md:text-xs
-                  "
-                >
-                  {t(`specs.${spec.key}`)}
-                </span>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
 
         {/* Reservation CTA */}

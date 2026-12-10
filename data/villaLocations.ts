@@ -1,34 +1,48 @@
-export const villaLocations = [
-  {
-    id: "kose-villa",
-    key: "corner",
-    number: "01",
-  },
-  {
-    id: "havuz-manzarali-villa",
-    key: "pool",
-    number: "02",
-  },
-  {
-    id: "bahce-manzarali-villa",
-    key: "garden",
-    number: "03",
-  },
-] as const;
+import {
+  rooms,
+  type RoomId,
+  type RoomSlugs,
+} from "@/data/rooms";
 
-export type VillaLocation =
-  (typeof villaLocations)[number];
+const locationNumbers: Record<RoomId, string> = {
+  corner: "01",
+  standard: "02",
+  promo: "03",
+};
 
-export type VillaLocationKey =
-  VillaLocation["key"];
+const locationAnchorIds: Record<RoomId, string> = {
+  corner: "kose-villa",
+  standard: "standard-villa",
+  promo: "promo-villa",
+};
 
+export type VillaLocationKey = RoomId;
+
+export type VillaLocation = {
+  id: string;
+  key: VillaLocationKey;
+  slugs: RoomSlugs;
+  number: string;
+  count: number;
+};
+
+export const villaLocations: VillaLocation[] =
+  rooms.map((room) => ({
+    id: locationAnchorIds[room.id],
+    key: room.id,
+    slugs: room.slugs,
+    number: locationNumbers[room.id],
+    count: room.count,
+  }));
+
+// Villa location map
 export const villaLocationMap = {
-  image: "/images/exteriors/new/genel2.jpg",
-  width: 1652,
-  height: 927,
+  image: "/images/exteriors/new/genel9.png",
+  width: 882,
+  height: 537,
 } as const;
 
-type VillaLocationHotspot = {
+export type VillaLocationHotspot = {
   id: string;
   location: VillaLocationKey;
   x: number;
@@ -36,33 +50,66 @@ type VillaLocationHotspot = {
 };
 
 export const villaLocationHotspots: VillaLocationHotspot[] = [
+  // First building - left
   {
     id: "corner-1",
     location: "corner",
-    x: 15,
-    y: 45,
+    x: 15.9,
+    y: 24,
   },
   {
-    id: "pool-1",
-    location: "pool",
-    x: 40,
-    y: 40,
+    id: "standard-1",
+    location: "standard",
+    x: 27.2,
+    y: 24,
+  },
+
+  // Second building - middle
+  {
+    id: "standard-2",
+    location: "standard",
+    x: 43.7,
+    y: 24,
   },
   {
-    id: "pool-2",
-    location: "pool",
-    x: 76,
-    y: 39,
+    id: "standard-3",
+    location: "standard",
+    x: 55.5,
+    y: 24,
+  },
+
+  // Third building - right
+  {
+    id: "standard-4",
+    location: "standard",
+    x: 71,
+    y: 24,
   },
   {
-    id: "garden-1",
-    location: "garden",
-    x: 58,
-    y: 34,
+    id: "promo-1",
+    location: "promo",
+    x: 83.3,
+    y: 24,
+  },
+
+  // Fourth building - vertical
+  {
+    id: "standard-5",
+    location: "standard",
+    x: 82,
+    y: 55,
+  },
+  {
+    id: "corner-2",
+    location: "corner",
+    x: 82,
+    y: 75,
   },
 ];
 
+// Localized villa location content
 export type VillaLocationContent = VillaLocation & {
+  slug: string;
   title: string;
   description: string;
   highlight: string;

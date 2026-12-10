@@ -1375,43 +1375,110 @@
 },
 
 "VillaLocationSection": {
-  "eyebrow": "VILLA LOCATION OPTIONS",
+  "eyebrow": "VILLA ACCOMMODATION OPTIONS",
   "title": "The Same Comfort,",
   "subtitle": "Different Perspectives.",
-  "description": "The thoughtfully designed villas of Minta Hills combine the same living spaces and comfort with different settings. Explore our corner, pool-view and garden-view locations to discover the atmosphere that suits your holiday.",
-  "imageAlt": "Aerial view of Minta Hills villas, the shared swimming pool and gardens",
-  "mapLabel": "Interactive Minta Hills villa locations",
-  "mapHint": "Select the numbered points on the image to explore our villa locations.",
-  "viewDetails": "Explore the location",
+  "description": "The thoughtfully designed villas of Minta Hills combine the same living space and comfort with different locations and views. Explore our Corner, Standard and Promo villas to find the accommodation that suits your holiday.",
+  "imageAlt": "Aerial view showing the locations of Minta Hills Corner, Standard and Promo villas, the shared swimming pool and gardens",
+  "mapLabel": "Interactive Minta Hills villa layout",
+  "mapHint": "Select the numbered points on the image to explore our villa categories. On mobile devices, you can scroll the image horizontally.",
   "locations": {
     "corner": {
-      "title": "Corner Villa",
-      "highlight": "Corner location",
-      "description": "Situated at the corner of the villa complex, this accommodation option offers a different perspective while providing access to all shared areas and villa amenities at Minta Hills."
+      "highlight": "Corner location"
     },
-    "pool": {
-      "title": "Pool View Villa",
-      "highlight": "Pool-facing location",
-      "description": "Overlooking the shared swimming pool, these villa locations offer a holiday atmosphere accompanied by the water and outdoor living."
+    "standard": {
+      "highlight": "Standard location"
     },
-    "garden": {
-      "title": "Garden View Villa",
-      "highlight": "Garden-facing location",
-      "description": "Facing the gardens and green spaces, this villa location brings the natural surroundings of Minta Hills into your accommodation experience."
+    "promo": {
+      "highlight": "Partially restricted view"
     }
   },
   "sharedTitle": "The Same Comfort in Every Location",
-  "sharedDescription": "Regardless of your preferred location, all our villas offer the same interior design, living space, equipment and accommodation facilities.",
+ "sharedDescription": "Regardless of your preferred location, all our villa categories offer the same interior design, living space, equipment and accommodation facilities.",
   "specs": {
     "livingArea": "Living Area",
     "capacity": "Guest Capacity",
-    "capacityValue": "6 Guests",
-    "bedrooms": "Bedrooms",
-    "bedroomsValue": "3 Rooms"
+    "bedrooms": "Bedrooms"
   },
-  "availabilityNote": "Villa location preferences are subject to availability for your travel dates. Please contact our team regarding your preferred location.",
+  "availabilityNote": "Villa categories are subject to availability for your travel dates. Please contact our team regarding your accommodation preferences.",
   "booking": "Rates and Availability",
-  "contact": "Share Your Location Preference"
+  "contact": "Share Your Accommodation Preference"
+},
+
+"RoomDetail": {
+  "common": {
+    "eyebrow": "MINTA HILLS VILLAS",
+    "home": "Home",
+    "villas": "Villas",
+    "breadcrumb": "Breadcrumb navigation",
+    "overview": "About the Villa",
+    "features": "Villa Features",
+    "gallery": "Villa Gallery",
+    "interior": "Villa Interior",
+    "exterior": "Villa Exterior",
+    "view": "Location and View",
+    "otherRooms": "Other Accommodation Options",
+    "viewRoom": "Explore Villa",
+    "booking": "Rates and Availability",
+    "area": "Living Area",
+    "capacity": "Guests",
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "balconies": "Balconies",
+    "sharedComfort": "All our villa categories offer the same living space, interior design, equipment and accommodation facilities.",
+    "defaultHeroAlt": "Aerial view of Minta Hills villas and the shared swimming pool",
+
+    "allFeatures": "Explore All Villa Features",
+"amenities": {
+  "kitchen": "Fully Equipped Kitchen",
+  "airConditioning": "Air Conditioning",
+  "underfloorHeating": "Underfloor Heating",
+  "wifi": "Wi-Fi",
+  "swimmingPool": "Shared Swimming Pool",
+  "garden": "Shared Garden Areas"
+},
+"imageAlt": {
+  "livingRoom": "Minta Hills villa living room and seating area",
+  "bedroom": "Minta Hills villa bedroom",
+  "kitchen": "Minta Hills villa kitchen and dining area"
+}
+  },
+  "corner": {
+  "title": "Corner Villa",
+  "subtitle": "A different perspective from a corner location.",
+  "description": "Located at the outer ends of the Minta Hills villa complex, Corner Villa offers 145 m² of living space and accommodation for up to six guests.",
+  "viewTitle": "Corner Location and View",
+  "viewDescription": "With no neighbouring villa on one side, Corner Villa offers a distinctive side-facing perspective and outdoor view within the complex.",
+  "heroAlt": "Exterior of Minta Hills Corner Villa",
+  "exteriorImageAlt": "Exterior and corner location of Minta Hills Corner Villa",
+  "viewImageAlt": "Surrounding views from the Minta Hills Corner Villa location",
+  "metaTitle": "Corner Villa – Villa Accommodation in Kemer",
+  "metaDescription": "Discover Minta Hills Corner Villa, its distinctive corner location, outdoor views, 145 m² of living space and accommodation for up to six guests."
+},
+"standard": {
+  "title": "Standard Villa",
+  "subtitle": "Villa comfort at the heart of Minta Hills.",
+  "description": "Minta Hills Standard Villa offers 145 m² of living space, three bedrooms and accommodation for up to six guests, ideal for families and groups of friends.",
+  "viewTitle": "Standard Location and Surrounding Views",
+  "viewDescription": "Situated in standard locations throughout the complex, these villas offer perspectives of the shared pool and surrounding outdoor areas. Views may vary depending on the individual villa's location.",
+  "heroAlt": "Exterior of Minta Hills Standard Villa",
+  "exteriorImageAlt": "Exterior and location of Minta Hills Standard Villa",
+  "viewImageAlt": "Surrounding views from the Minta Hills Standard Villa location",
+  "metaTitle": "Standard Villa – Villa Accommodation in Kemer",
+  "metaDescription": "Explore Minta Hills Standard Villa, its location, surrounding views, three bedrooms and spacious 145 m² accommodation."
+},
+"promo": {
+  "title": "Promo Villa",
+  "subtitle": "The same villa comfort, a different location.",
+  "description": "Minta Hills Promo Villa offers the same 145 m² of living space, three bedrooms, equipment and accommodation capacity for six guests as our other villa categories.",
+  "viewTitle": "Location and Partially Restricted View",
+  "viewDescription": "Due to its position within the complex, Promo Villa has a partially restricted front view. This does not affect its interior, capacity, equipment or access to shared facilities.",
+  "heroAlt": "Exterior of Minta Hills Promo Villa",
+  "exteriorImageAlt": "Exterior and location of Minta Hills Promo Villa",
+  "viewImageAlt": "Partially restricted front view of Minta Hills Promo Villa",
+  "metaTitle": "Promo Villa – Villa Accommodation in Kemer",
+  "metaDescription": "Discover Minta Hills Promo Villa, featuring a partially restricted front view and the same spacious accommodation and facilities as our other villa categories."
+}
 }
 
 }

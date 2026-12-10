@@ -46,6 +46,13 @@ export const routing = defineRouting({
       de: "/kontakt",
       ru: "/kontakty",
     },
+
+    "/villas/[slug]": {
+      tr: "/villalar/[slug]",
+      en: "/villas/[slug]",
+      de: "/villen/[slug]",
+      ru: "/villy/[slug]",
+    },
   },
 
   alternateLinks: false,
@@ -55,5 +62,5 @@ export type Locale = (typeof routing.locales)[number];
 export type AppPathname = keyof typeof routing.pathnames;
 export type StaticAppPathname = Exclude<
   AppPathname,
-  "/blog/[slug]"
+  "/blog/[slug]" | "/villas/[slug]"
 >;

@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 
+import { Link } from "@/i18n/navigation";
+
 import {
   villaLocationMap,
   villaLocationHotspots,
@@ -19,6 +21,12 @@ type Props = {
   viewDetails: string;
 };
 
+const locationColors: Record<VillaLocationKey, string> = {
+  corner: "bg-[#39834c]",
+  standard: "bg-[#345cba]",
+  promo: "bg-[#b63c3c]",
+};
+
 export default function VillaLocationMap({
   locations,
   imageAlt,
@@ -30,113 +38,118 @@ export default function VillaLocationMap({
     useState<VillaLocationKey>("corner");
 
   const selectedLocation = locations.find(
-    (location) => location.key === activeLocation
+    (location) => location.key === activeLocation,
   );
 
   return (
-    <div className="w-full">
+    <div className="mx-auto w-full max-w-[1000px]">
       {/* Interactive drone image */}
       <div
-        role="group"
+        role="region"
         aria-label={mapLabel}
+        tabIndex={0}
         className="
-          relative isolate overflow-hidden
-          bg-brand-charcoal
+          overflow-x-auto
+          overscroll-x-contain
+          focus-visible:outline-2
+          focus-visible:outline-[#998568]
         "
       >
-        <Image
-          src={villaLocationMap.image}
-          alt={imageAlt}
-          width={villaLocationMap.width}
-          height={villaLocationMap.height}
-          sizes="(max-width: 768px) 100vw, 86vw"
-          className="block h-auto w-full"
-        />
-
-        {/* Subtle image overlay */}
         <div
-          aria-hidden="true"
           className="
-            pointer-events-none absolute inset-0
-            bg-black/[0.06]
-          "
-        />
+  relative isolate min-w-[560px]
+  overflow-hidden bg-brand-charcoal
+  md:min-w-0
+"
+        >
+          <Image
+            src={villaLocationMap.image}
+            alt={imageAlt}
+            width={villaLocationMap.width}
+            height={villaLocationMap.height}
+            sizes="(max-width: 640px) 560px, (max-width: 1200px) 86vw, 1000px"
+            className="block h-auto w-full"
+          />
 
-        {/* Villa hotspots */}
-        {villaLocationHotspots.map((hotspot) => {
-          const location = locations.find(
-            (item) => item.key === hotspot.location
-          );
+          {/* Subtle image overlay */}
+          <div
+            aria-hidden="true"
+            className="
+              pointer-events-none absolute
+              inset-0 bg-black/[0.06]
+            "
+          />
 
-          if (!location) return null;
+          {/* Villa hotspots */}
+          {villaLocationHotspots.map((hotspot) => {
+            const location = locations.find(
+              (item) => item.key === hotspot.location,
+            );
 
-          const isActive =
-            activeLocation === hotspot.location;
+            if (!location) return null;
 
-          return (
-            <button
-              key={hotspot.id}
-              type="button"
-              aria-label={location.title}
-              aria-pressed={isActive}
-              title={location.title}
-              onClick={() =>
-                setActiveLocation(hotspot.location)
-              }
-              style={{
-                left: `${hotspot.x}%`,
-                top: `${hotspot.y}%`,
-              }}
-              className={`
-                absolute z-10
-                flex size-11
-                -translate-x-1/2
-                -translate-y-1/2
-                items-center justify-center
-                rounded-full border-2
-                text-[11px] font-medium
-                shadow-[0_4px_20px_rgba(0,0,0,0.25)]
-                transition-all duration-300
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-white
-                motion-reduce:transition-none
-                md:size-13 md:text-[13px]
-                ${
-                  isActive
-                    ? `
-                      border-white bg-brand-dark
-                      text-white ring-8 ring-white/25
-                    `
-                    : `
-                      border-white/90 bg-white/95
-                      text-brand-dark hover:scale-110
-                      hover:bg-brand-dark hover:text-white
-                      motion-reduce:hover:scale-100
-                    `
-                }
-              `}
-            >
-              {location.number}
-            </button>
-          );
-        })}
+            const isActive = activeLocation === hotspot.location;
+
+            return (
+              <button
+                key={hotspot.id}
+                type="button"
+                aria-label={location.title}
+                aria-pressed={isActive}
+                title={location.title}
+                onClick={() => setActiveLocation(hotspot.location)}
+                style={{
+                  left: `${hotspot.x}%`,
+                  top: `${hotspot.y}%`,
+                }}
+                className={`
+                  absolute flex size-8
+                  -translate-x-1/2
+                  -translate-y-1/2
+                  items-center justify-center
+                  rounded-full border-2 border-white
+                  text-[10px] font-medium text-white
+                  shadow-[0_4px_20px_rgba(0,0,0,0.3)]
+                  transition-all duration-300
+                  hover:z-30 hover:scale-110
+                  focus-visible:z-30
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-4
+                  focus-visible:outline-white
+                  motion-reduce:transition-none
+                  md:size-9 md:text-[11px]
+
+                  ${locationColors[hotspot.location]}
+
+                  ${
+                    isActive
+                      ? "z-20 ring-[3px] ring-white/40"
+                      : "z-10 opacity-90 hover:opacity-100"
+                  }
+                `}
+              >
+                {location.number}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Map information */}
+      {/* Map hint */}
       <p
         className="
           mt-3 text-center text-[11px]
           font-light leading-relaxed
-          text-text-label
-          md:text-xs
+          text-text-label md:text-xs
         "
       >
         {mapHint}
       </p>
 
-      {/* Villa location selector */}
+      {/* Villa category selector */}
       <div
+        role="group"
+        aria-label={mapLabel}
         className="
           mt-6 grid grid-cols-3
           divide-x divide-brand-dark/10
@@ -145,27 +158,25 @@ export default function VillaLocationMap({
         "
       >
         {locations.map((location) => {
-          const isActive =
-            activeLocation === location.key;
+          const isActive = activeLocation === location.key;
 
           return (
             <button
               key={location.key}
               type="button"
               aria-pressed={isActive}
-              onClick={() =>
-                setActiveLocation(location.key)
-              }
+              onClick={() => setActiveLocation(location.key)}
               className={`
-                flex min-h-[85px] min-w-0
+                flex min-h-[100px] min-w-0
                 flex-col items-center
-                justify-center gap-2
-                px-2 py-3 md:py-4 text-center
+                justify-center gap-3
+                px-2 py-4 text-center
                 transition-colors duration-300
                 focus-visible:outline-2
                 focus-visible:outline-offset-[-2px]
                 focus-visible:outline-[#a38c69]
-                md:min-h-[105px] md:px-5
+                md:min-h-[115px] md:px-5
+
                 ${
                   isActive
                     ? "bg-brand-dark text-white"
@@ -176,11 +187,14 @@ export default function VillaLocationMap({
                 }
               `}
             >
+              {/* Category color */}
               <span
-                className="
-                  text-[10px] font-light
-                  tracking-[0.15em] opacity-60
-                "
+                className={`
+                  flex size-7 items-center
+                  justify-center rounded-full
+                  text-[10px] font-medium text-white
+                  ${locationColors[location.key]}
+                `}
               >
                 {location.number}
               </span>
@@ -199,20 +213,20 @@ export default function VillaLocationMap({
         })}
       </div>
 
-      {/* Selected location description */}
+      {/* Selected villa category */}
       {selectedLocation && (
         <div
-          aria-live="polite"
           className="
             flex flex-col gap-5
             border-x border-b
             border-brand-dark/10
             bg-white px-6 py-7
             md:flex-row md:items-center
-            md:justify-between md:px-10 md:py-9
+            md:justify-between
+            md:px-10 md:py-9
           "
         >
-          <div className="min-w-0 max-w-3xl">
+          <div aria-live="polite" className="min-w-0 max-w-3xl">
             <p
               className="
                 text-[10px] font-medium
@@ -245,15 +259,23 @@ export default function VillaLocationMap({
             </p>
           </div>
 
-          <a
-            href={`#${selectedLocation.id}`}
+          {/* Villa detail page */}
+          <Link
+            href={{
+              pathname: "/villas/[slug]",
+              params: {
+                slug: selectedLocation.slug,
+              },
+            }}
+            aria-label={`${viewDetails}: ${selectedLocation.title}`}
             className="
               group inline-flex shrink-0
               items-center gap-3 self-start
               border-b border-brand-dark/30
               pb-2 text-xs font-medium
               text-brand-dark
-              transition-colors hover:text-[#998568]
+              transition-colors
+              hover:text-[#998568]
               md:self-center
             "
           >
@@ -268,7 +290,7 @@ export default function VillaLocationMap({
                 motion-reduce:transform-none
               "
             />
-          </a>
+          </Link>
         </div>
       )}
     </div>

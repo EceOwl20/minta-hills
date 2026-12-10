@@ -1375,42 +1375,109 @@
 },
 
 "VillaLocationSection": {
-  "eyebrow": "VILLA-LAGEOPTIONEN",
+  "eyebrow": "UNTERKUNFTSOPTIONEN",
   "title": "Gleicher Komfort,",
   "subtitle": "Unterschiedliche Perspektiven.",
-  "description": "Die sorgfältig gestalteten Villen von Minta Hills verbinden denselben Wohnkomfort mit unterschiedlichen Lagen. Entdecken Sie unsere Eckvillen sowie Villen mit Pool- oder Gartenblick und finden Sie das passende Ambiente für Ihren Urlaub.",
-  "imageAlt": "Luftaufnahme der Minta Hills Villen, des Gemeinschaftspools und der Gartenanlagen",
-  "mapLabel": "Interaktive Übersicht der Villenlagen von Minta Hills",
-  "mapHint": "Wählen Sie die nummerierten Punkte im Bild aus, um die verschiedenen Villenlagen zu entdecken.",
-  "viewDetails": "Lage entdecken",
+  "description": "Die sorgfältig gestalteten Villen von Minta Hills verbinden denselben Wohnkomfort mit unterschiedlichen Lagen und Ausblicken. Entdecken Sie unsere Eckvillen, Standardvillen und Promo-Villen und finden Sie die passende Unterkunft für Ihren Urlaub.",
+  "imageAlt": "Luftaufnahme der Eck-, Standard- und Promo-Villen von Minta Hills mit Gemeinschaftspool und Gartenanlagen",
+  "mapLabel": "Interaktive Übersicht der Villenanlage von Minta Hills",
+  "mapHint": "Wählen Sie die nummerierten Punkte im Bild aus, um unsere Villenkategorien zu entdecken. Auf mobilen Geräten können Sie das Bild horizontal verschieben.",
   "locations": {
     "corner": {
-      "title": "Eckvilla",
-      "highlight": "Ecklage",
-      "description": "Diese Villa befindet sich an einer Ecke der Anlage und bietet eine andere Perspektive sowie Zugang zu allen Gemeinschaftsbereichen und Annehmlichkeiten von Minta Hills."
+      "highlight": "Ecklage"
     },
-    "pool": {
-      "title": "Villa mit Poolblick",
-      "highlight": "Lage mit Poolblick",
-      "description": "Mit Blick auf den Gemeinschaftspool bieten diese Villen ein Urlaubsambiente, das vom Wasser und dem Leben im Freien geprägt ist."
+    "standard": {
+      "highlight": "Standardlage"
     },
-    "garden": {
-      "title": "Villa mit Gartenblick",
-      "highlight": "Lage mit Gartenblick",
-      "description": "Mit Blick auf die Gärten und Grünflächen lässt diese Villenlage die natürliche Umgebung von Minta Hills zu einem Teil Ihres Aufenthalts werden."
+    "promo": {
+      "highlight": "Teilweise eingeschränkte Aussicht"
     }
   },
   "sharedTitle": "Gleicher Komfort in jeder Lage",
-  "sharedDescription": "Unabhängig von Ihrer bevorzugten Lage bieten alle unsere Villen dieselbe Innenausstattung, Wohnfläche und dieselben Unterkunftseinrichtungen.",
+  "sharedDescription": "Unabhängig von Ihrer bevorzugten Lage bieten alle unsere Villenkategorien dieselbe Wohnfläche, Innengestaltung und Ausstattung.",
   "specs": {
     "livingArea": "Wohnfläche",
     "capacity": "Gästekapazität",
-    "capacityValue": "6 Gäste",
-    "bedrooms": "Schlafzimmer",
-    "bedroomsValue": "3 Zimmer"
+    "bedrooms": "Schlafzimmer"
   },
-  "availabilityNote": "Die gewünschte Villenlage hängt von der Verfügbarkeit zu Ihren Reisedaten ab. Bitte kontaktieren Sie unser Team bezüglich Ihrer bevorzugten Lage.",
+  "availabilityNote": "Die Villenkategorien sind abhängig von der Verfügbarkeit zu Ihren Reisedaten. Bitte kontaktieren Sie unser Team bezüglich Ihrer Unterkunftswünsche.",
   "booking": "Preise und Verfügbarkeit",
-  "contact": "Lagewunsch mitteilen"
+  "contact": "Unterkunftswunsch mitteilen"
+},
+
+"RoomDetail": {
+  "common": {
+    "eyebrow": "MINTA HILLS VILLEN",
+    "home": "Startseite",
+    "villas": "Villen",
+    "breadcrumb": "Brotkrümelnavigation",
+    "overview": "Über die Villa",
+    "features": "Villaausstattung",
+    "gallery": "Villengalerie",
+    "interior": "Innenbereich der Villa",
+    "exterior": "Außenbereich der Villa",
+    "view": "Lage und Aussicht",
+    "otherRooms": "Weitere Unterkunftsoptionen",
+    "viewRoom": "Villa entdecken",
+    "booking": "Preise und Verfügbarkeit",
+    "area": "Wohnfläche",
+    "capacity": "Gäste",
+    "bedrooms": "Schlafzimmer",
+    "bathrooms": "Badezimmer",
+    "balconies": "Balkone",
+    "sharedComfort": "Alle Villenkategorien bieten dieselbe Wohnfläche, Innengestaltung, Ausstattung und dieselben Unterkunftseinrichtungen.",
+    "defaultHeroAlt": "Luftaufnahme der Minta Hills Villen und des Gemeinschaftspools",
+
+    "allFeatures": "Alle Villenausstattungen entdecken",
+"amenities": {
+  "kitchen": "Voll ausgestattete Küche",
+  "airConditioning": "Klimaanlage",
+  "underfloorHeating": "Fußbodenheizung",
+  "wifi": "WLAN",
+  "swimmingPool": "Gemeinschaftspool",
+  "garden": "Gemeinschaftliche Gartenbereiche"
+},
+"imageAlt": {
+  "livingRoom": "Wohnzimmer und Sitzbereich einer Minta Hills Villa",
+  "bedroom": "Schlafzimmer einer Minta Hills Villa",
+  "kitchen": "Küche und Essbereich einer Minta Hills Villa"
+}
+  },
+  "corner": {
+  "title": "Eckvilla",
+  "subtitle": "Eine andere Perspektive in Ecklage.",
+  "description": "Die Eckvilla befindet sich am äußeren Rand der Minta Hills Villenanlage und bietet 145 m² Wohnfläche für bis zu sechs Gäste.",
+  "viewTitle": "Ecklage und Aussicht",
+  "viewDescription": "Da sich auf einer Seite keine benachbarte Villa befindet, bietet die Eckvilla eine besondere seitliche Perspektive und einen anderen Ausblick innerhalb der Anlage.",
+  "heroAlt": "Außenansicht der Minta Hills Eckvilla",
+  "exteriorImageAlt": "Außenansicht und Ecklage der Minta Hills Eckvilla",
+  "viewImageAlt": "Ausblick auf die Umgebung der Minta Hills Eckvilla",
+  "metaTitle": "Eckvilla – Villaurlaub in Kemer",
+  "metaDescription": "Entdecken Sie die Eckvilla von Minta Hills mit ihrer besonderen Ecklage, 145 m² Wohnfläche und Platz für bis zu sechs Gäste."
+},
+"standard": {
+  "title": "Standardvilla",
+  "subtitle": "Villakomfort im Herzen von Minta Hills.",
+  "description": "Die Standardvilla bietet 145 m² Wohnfläche, drei Schlafzimmer und Platz für bis zu sechs Gäste. Sie eignet sich für Familien und Freundesgruppen.",
+  "viewTitle": "Standardlage und Umgebung",
+  "viewDescription": "Die Villen in Standardlage bieten unterschiedliche Ausblicke auf den Gemeinschaftspool und die umliegenden Außenbereiche. Die Aussicht kann je nach Lage der einzelnen Villa variieren.",
+  "heroAlt": "Außenansicht der Minta Hills Standardvilla",
+  "exteriorImageAlt": "Außenansicht und Lage der Minta Hills Standardvilla",
+  "viewImageAlt": "Ausblick auf die Umgebung der Minta Hills Standardvilla",
+  "metaTitle": "Standardvilla – Villaurlaub in Kemer",
+  "metaDescription": "Entdecken Sie die Minta Hills Standardvilla mit ihrer Lage, drei Schlafzimmern und großzügigen 145 m² Wohnfläche."
+},
+"promo": {
+  "title": "Promo-Villa",
+  "subtitle": "Gleicher Villakomfort, eine andere Lage.",
+  "description": "Die Promo-Villa bietet dieselbe Wohnfläche von 145 m², drei Schlafzimmer, dieselbe Ausstattung und Platz für bis zu sechs Gäste wie unsere anderen Villenkategorien.",
+  "viewTitle": "Lage und teilweise eingeschränkte Aussicht",
+  "viewDescription": "Aufgrund ihrer Position innerhalb der Anlage verfügt die Promo-Villa über eine teilweise eingeschränkte Sicht nach vorne. Innenausstattung, Kapazität und Zugang zu den Gemeinschaftsbereichen bleiben unverändert.",
+  "heroAlt": "Außenansicht der Minta Hills Promo-Villa",
+  "exteriorImageAlt": "Außenansicht und Lage der Minta Hills Promo-Villa",
+  "viewImageAlt": "Teilweise eingeschränkte Aussicht der Minta Hills Promo-Villa",
+  "metaTitle": "Promo-Villa – Villaurlaub in Kemer",
+  "metaDescription": "Entdecken Sie die Minta Hills Promo-Villa mit teilweise eingeschränkter Aussicht und demselben Wohnkomfort wie unsere anderen Villenkategorien."
+}
 }
 }

@@ -4,6 +4,8 @@ import { routing } from "@/i18n/routing";
 
 import { getLocalizedAbsoluteUrl } from "@/lib/blogSeo";
 import { getBlogSitemapEntries } from "@/lib/blogSitemap";
+import { rooms } from "@/data/rooms";
+import { getRoomAbsoluteUrl } from "@/lib/roomRouting";
 
 const staticPaths = [
   "/",
@@ -47,8 +49,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }));
     });
 
+  const roomEntries: MetadataRoute.Sitemap =
+    rooms.flatMap((room) => {
+      const languages: Record<string, string> =
+        Object.fromEntries(
+          routing.locales.map((locale) => [
+            locale,
+            getRoomAbsoluteUrl(room.id, locale),
+          ])
+        );
+
+      languages["x-default"] = getRoomAbsoluteUrl(
+        room.id,
+        routing.defaultLocale
+      );
+
+      return routing.locales.map((locale) => ({
+        url: getRoomAbsoluteUrl(room.id, locale),
+        alternates: {
+          languages,
+        },
+      }));
+    });
+
   return [
     ...staticEntries,
+    ...roomEntries,
     ...getBlogSitemapEntries(),
   ];
 }
