@@ -8,6 +8,7 @@ import {
   Send,
   Astroid,
   X,
+  Phone,
 } from "lucide-react";
 
 import {
@@ -253,7 +254,7 @@ export default function MintaHillsAssistant({
             hover:bg-white hover:text-[#232323]
           "
         >
-          <Astroid
+          <Phone
             aria-hidden="true"
             className="size-5"
           />
@@ -291,7 +292,7 @@ export default function MintaHillsAssistant({
                   bg-white/10
                 "
               >
-                <Astroid
+                <Phone
                   aria-hidden="true"
                   className="size-5 text-[#d5bd99]"
                 />
@@ -605,7 +606,7 @@ export default function MintaHillsAssistant({
             lg:right-7 lg:size-[60px]
           "
         >
-          <Astroid
+          <Phone
             aria-hidden="true"
             className="size-6"
           />

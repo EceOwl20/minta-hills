@@ -54,12 +54,13 @@ export default async function GalleryPage({
       <GalleryHero
         photoCount={galleryPhotoCount}
       />
+        <BookingChannels />
 
       <GalleryContent captions={captions}>
         <GalleryIntro />
       </GalleryContent>
 
-      <BookingChannels />
+    
 
       <ReviewCTA />
     </main>
