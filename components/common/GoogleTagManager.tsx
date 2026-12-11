@@ -34,6 +34,8 @@ type GoogleWindow = {
   __mintaGtmReloading?: boolean;
 };
 
+type MintaConsentValue = "true" | "false";
+
 // All optional Google permissions are denied by default.
 const DEFAULT_CONSENT: GoogleConsentSettings = {
   analytics_storage: "denied",
@@ -47,6 +49,16 @@ const DEFAULT_CONSENT: GoogleConsentSettings = {
 
 function getGoogleWindow(): GoogleWindow {
   return window as unknown as GoogleWindow;
+}
+
+function pushMintaConsentUpdate(
+  dataLayer: unknown[],
+  consentGranted: MintaConsentValue
+): void {
+  dataLayer.push({
+    event: "minta_consent_update",
+    minta_consent_granted: consentGranted,
+  });
 }
 
 // Remove known Google Analytics first-party cookies.
@@ -139,6 +151,15 @@ function initializeGoogleTagManager(
     event: "gtm.js",
   });
 
+  // Keep the application consent state in sync with the
+  // custom events and variables configured in this GTM container.
+  pushMintaConsentUpdate(dataLayer, "true");
+
+  dataLayer.push({
+    event: "minta_analytics_ready",
+    minta_consent_granted: "true",
+  });
+
   const script = document.createElement("script");
 
   script.id = GTM_SCRIPT_ID;
@@ -148,6 +169,15 @@ function initializeGoogleTagManager(
     `?id=${encodeURIComponent(containerId)}`;
 
   googleWindow.__mintaGtmStarted = true;
+
+  script.addEventListener(
+    "error",
+    () => {
+      googleWindow.__mintaGtmStarted = false;
+      script.remove();
+    },
+    { once: true }
+  );
 
   document.head.appendChild(script);
 }
@@ -179,6 +209,13 @@ function revokeAnalyticsConsent(): void {
         ...DEFAULT_CONSENT,
       }
     );
+
+    if (googleWindow.dataLayer) {
+      pushMintaConsentUpdate(
+        googleWindow.dataLayer,
+        "false"
+      );
+    }
   } finally {
     clearAnalyticsCookies();
 
