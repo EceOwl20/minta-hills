@@ -39,6 +39,8 @@ const actionButtonClass = `
   focus-visible:outline-brand-dark
 
   motion-reduce:transition-none
+
+  lg:px-5
 `;
 
 export default function CookieConsent() {
@@ -83,86 +85,113 @@ export default function CookieConsent() {
     <>
       {/* Initial cookie notice */}
       {consent === null && (
-        <aside
-          aria-labelledby="cookie-consent-title"
-          aria-describedby="cookie-consent-description"
-          className="
-            fixed bottom-3 left-3 z-[120]
-            w-[calc(100%_-_24px)] max-w-[320px]
-
-            border-t-2 border-brand-dark
-            bg-white px-4 pb-[15px] pt-[14px]
-            text-brand-dark
-
-            shadow-[0_10px_30px_rgba(0,0,0,0.14)]
-
-            md:bottom-[18px] md:left-[18px]
-          "
-        >
-          {/* Cookie notice heading */}
-          <h2
-            id="cookie-consent-title"
-            className="
-              mb-[6px] text-[11px] font-semibold
-              leading-relaxed tracking-[0.16em]
-            "
-          >
-            {t("title")}
-          </h2>
-
-          {/* Description */}
-          <p
-            id="cookie-consent-description"
-            className="
-              mb-[6px] text-[12px]
-              font-normal leading-[1.65]
-              text-text-body
-            "
-          >
-            {t("description")}
-          </p>
-
-          <Link
-  href="/cookie-policy"
+       <aside
+  aria-labelledby="cookie-consent-title"
+  aria-describedby="cookie-consent-description"
   className="
-    inline-block text-[11px]
-    text-current underline underline-offset-4
-    transition-opacity hover:opacity-70
+    fixed inset-x-0 bottom-0 z-[120]
+    w-full
+
+    border-t-2 border-brand-dark
+    bg-white/40 backdrop-blur-sm
+    text-brand-dark
+
+    shadow-[0_-6px_30px_rgba(0,0,0,0.12)]
   "
 >
-  {t("cookiePolicy")}
-</Link>
+       <div
+  className="
+    mx-auto flex w-full max-w-[1900px]
+    flex-col gap-3
 
-          {/* Consent actions */}
-          <div className="grid grid-cols-2 gap-1.5 mt-3.5">
-            <button
-              type="button"
-              onClick={() => acceptAllCookies()}
-              className={actionButtonClass}
-            >
-              {t("accept")}
-            </button>
+    px-4 pt-3
+    pb-[calc(12px+env(safe-area-inset-bottom))]
 
-            <button
-              type="button"
-              onClick={() => rejectAllCookies()}
-              className={actionButtonClass}
-            >
-              {t("reject")}
-            </button>
+    sm:px-6
 
-            {/* Manage cookie preferences */}
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => setPreferencesOpen(true)}
-              className={`
-                ${actionButtonClass}
-                col-span-2
-              `}
-            >
-              {t("managePreferences")}
-            </button>
+    lg:flex-row lg:items-center
+    lg:justify-between lg:gap-8
+    lg:px-[7%]
+  "
+>
+            {/* Cookie notice content */}
+           <div className="min-w-0 flex-1 text-center lg:text-left">
+              {/* Cookie notice heading */}
+              <h2
+                id="cookie-consent-title"
+                className="
+                  mb-1 text-[12px] font-semibold
+                  leading-relaxed tracking-[0.16em]
+                "
+              >
+                {t("title")}
+              </h2>
+
+              {/* Description */}
+              <p
+                id="cookie-consent-description"
+                className="
+                  mb-1 text-[12px] lg:text-[14px]
+                  font-normal leading-[1.4]
+                  text-text-body
+                "
+              >
+                {t("description")} {" "} <Link
+                href="/cookie-policy"
+                className="
+                  inline-block text-[12px] lg:text-[14px]
+                  text-current underline underline-offset-3
+                  transition-opacity hover:opacity-70
+                "
+              >
+                {t("cookiePolicy")}
+              </Link>
+              </p>
+
+              
+            </div>
+
+            {/* Consent actions */}
+           <div
+  className="
+    grid w-full grid-cols-2 gap-2
+
+    sm:grid-cols-3
+
+    lg:flex lg:w-auto lg:shrink-0
+    lg:items-center lg:gap-2
+    lg:max-w-[45%]
+  "
+>
+              <button
+                type="button"
+                onClick={() => acceptAllCookies()}
+                className={actionButtonClass}
+              >
+                {t("accept")}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => rejectAllCookies()}
+                className={actionButtonClass}
+              >
+                {t("reject")}
+              </button>
+
+              {/* Manage cookie preferences */}
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setPreferencesOpen(true)}
+                className={`
+                  ${actionButtonClass}
+                  col-span-2 sm:col-span-1
+                `}
+              >
+                {t("managePreferences")}
+              </button>
+            </div>
           </div>
         </aside>
       )}
