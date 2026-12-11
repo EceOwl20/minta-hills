@@ -88,11 +88,23 @@ export const rooms: RoomDefinition[] = [
         src: "/images/exteriors/new/corner.png",
         altKey: "corner.exteriorImageAlt",
       },
+       {
+        src: "/images/exteriors/new/villa2.jpg",
+        altKey: "corner.viewImageAlt",
+      },
+        {
+        src: "/images/exteriors/new/villa4.jpg",
+        altKey: "corner.viewImageAlt",
+      },
     ],
 
     viewImages: [
       {
         src: "/images/exteriors/new/corner.png",
+        altKey: "corner.viewImageAlt",
+      },
+       {
+        src: "/images/exteriors/new/villa2.jpg",
         altKey: "corner.viewImageAlt",
       },
     ],
@@ -113,6 +125,14 @@ export const rooms: RoomDefinition[] = [
     exteriorImages: [
       {
         src: "/images/exteriors/new/garden2.jpg",
+        altKey: "standard.exteriorImageAlt",
+      },
+        {
+        src: "/images/exteriors/new/garden1.jpg",
+        altKey: "standard.exteriorImageAlt",
+      },
+       {
+        src: "/images/exteriors/new/garden3.jpg",
         altKey: "standard.exteriorImageAlt",
       },
     ],
@@ -142,12 +162,24 @@ export const rooms: RoomDefinition[] = [
         src: "/images/exteriors/new/promo4.png",
         altKey: "promo.exteriorImageAlt",
       },
+       {
+        src: "/images/exteriors/new/genel10.png",
+        altKey: "promo.exteriorImageAlt",
+      },
+       {
+        src: "/images/exteriors/new/genel12.png",
+        altKey: "promo.exteriorImageAlt",
+      },
     ],
 
     viewImages: [
       {
         src: "/images/exteriors/new/promo4.png",
         altKey: "promo.viewImageAlt",
+      },
+        {
+        src: "/images/exteriors/new/genel10.png",
+        altKey: "promo.exteriorImageAlt",
       },
     ],
 

@@ -375,13 +375,13 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
             className="
               group inline-flex min-h-[48px] w-full
               items-center justify-between gap-5
-              border border-[#a98656]
+              border border-[#1a1a19]
               bg-transparent px-4 py-3
               text-[10px] font-semibold tracking-[0.15em]
-              text-[#8a693d]
+              text-[#1a1a19]
               transition-colors duration-200
-              hover:bg-[#a98656] hover:text-white
-              focus-visible:outline-[#8a693d]
+                hover:bg-[#1a1a19] hover:text-white
+              focus-visible:outline-[#1a1a19]
               motion-reduce:transition-none max-w-[220px]
             "
           >

@@ -13,7 +13,7 @@ import type {
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
 
 const actionClassName =
-  "mt-6 inline-flex min-h-12 items-center justify-center border border-[#a98656] px-7 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#8a693d] transition-colors hover:bg-[#a98656] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a693d] motion-reduce:transition-none sm:text-[11px]";
+  "mt-6 inline-flex min-h-12 items-center justify-center border border-[#1a1a19] px-7 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1a1a19] transition-colors hover:bg-[#1a1a19] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a1a19] motion-reduce:transition-none sm:text-[11px]";
 
 const commercialArticleIntros = {
   heatedPoolVilla: {

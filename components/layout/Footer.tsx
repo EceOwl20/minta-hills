@@ -104,7 +104,7 @@ export default async function Footer() {
                 border-t border-white/15 pt-4
                 text-[8px] font-normal
                 leading-relaxed tracking-[0.08em]
-                text-[#7c7c7c]
+                text-[#8a8a8a]
               "
             >
               <p>{t("ministry")}</p>

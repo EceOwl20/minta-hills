@@ -649,7 +649,7 @@ useEffect(() => {
                   resize-none bg-transparent
                   px-2 py-2 text-sm leading-5
                   text-[#333333] outline-none
-                  placeholder:text-[#999999]
+                  placeholder:text-[#666666]
                 "
               />
 
@@ -676,7 +676,7 @@ useEffect(() => {
             <p
               className="
                 mt-2 px-1 text-[9px]
-                leading-4 text-[#858585]
+                leading-4 text-[#666666]
               "
             >
               {copy.privacy}
