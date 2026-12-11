@@ -101,25 +101,35 @@ export default async function ExperiencesSection() {
             `}
           >
             {/* Card image */}
-            <Image
-              src={item.image}
-              alt={t(`cards.${item.id}.alt`)}
-              fill
-              sizes={
-                index === 0
-                  ? "(min-width: 1280px) 37vw, 100vw"
-                  : "(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
-              }
-              className="
-                object-cover object-center
-                transition-transform duration-700
-                ease-out group-hover:scale-105
+           {/* Card image */}
+<Image
+  src={item.image}
+  alt={t(`cards.${item.id}.alt`)}
+  fill
+  sizes={
+    index === 0
+      ? `
+        (min-width: 1280px) calc(36.86vw - 15.43px),
+        (min-width: 1024px) 86vw,
+        calc(100vw - 48px)
+      `
+      : `
+        (min-width: 1280px) calc(24.57vw - 10.29px),
+        (min-width: 1024px) calc(43vw - 9px),
+        (min-width: 768px) calc(50vw - 33px),
+        calc(100vw - 48px)
+      `
+  }
+  loading="lazy"
+  className="
+    object-cover object-center
+    transition-transform duration-700
+    ease-out group-hover:scale-105
 
-                motion-reduce:transform-none
-                motion-reduce:transition-none
-              "
-            />
-
+    motion-reduce:transform-none
+    motion-reduce:transition-none
+  "
+/>
             {/* Gradient overlay */}
             <div
               aria-hidden="true"

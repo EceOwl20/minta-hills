@@ -119,24 +119,25 @@ export default async function GallerySection() {
             `}
           >
             <Image
-              src={item.src}
-              alt={t(`images.${item.id}`)}
-              fill
-              sizes="
-                (min-width: 1024px) 24vw,
-                (min-width: 768px) 47vw,
-                45vw
-              "
-              className="
-                object-cover object-center
-                saturate-[0.88]
-                transition-transform duration-700
-                ease-out group-hover:scale-105
+  src={item.src}
+  alt={t(`images.${item.id}`)}
+  fill
+  sizes="
+    (min-width: 1024px) calc(23.74vw - 6.5px),
+    (min-width: 768px) calc(50vw - 30.5px),
+    calc(50vw - 28px)
+  "
+  loading="lazy"
+  className="
+    object-cover object-center
+    saturate-[0.88]
+    transition-transform duration-700
+    ease-out group-hover:scale-105
 
-                motion-reduce:transform-none
-                motion-reduce:transition-none
-              "
-            />
+    motion-reduce:transform-none
+    motion-reduce:transition-none
+  "
+/>
           </div>
         ))}
       </div>

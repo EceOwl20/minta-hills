@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  // Image optimization
+  images: {
+    minimumCacheTTL: 86400,
+  },
+
   async redirects() {
     return [
       {

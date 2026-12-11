@@ -5,8 +5,11 @@ import Image from "next/image";
 
 import { siteConfig } from "@/data/site";
 
-const FADE_DURATION = 900;
-const MAX_WAIT_DURATION = 5000;
+const MOBILE_FADE_DURATION = 300;
+const DESKTOP_FADE_DURATION = 900;
+
+const MOBILE_MAX_WAIT_DURATION = 1200;
+const DESKTOP_MAX_WAIT_DURATION = 5000;
 
 export default function PagePreloader() {
   const [isLeaving, setIsLeaving] = useState(false);
@@ -17,6 +20,18 @@ export default function PagePreloader() {
 
     let fallbackTimeout: number | undefined;
     let removalTimeout: number | undefined;
+
+    const isMobile = window.matchMedia(
+      "(max-width: 767px)"
+    ).matches;
+
+    const fadeDuration = isMobile
+      ? MOBILE_FADE_DURATION
+      : DESKTOP_FADE_DURATION;
+
+    const maxWaitDuration = isMobile
+      ? MOBILE_MAX_WAIT_DURATION
+      : DESKTOP_MAX_WAIT_DURATION;
 
     function dismissPreloader() {
       if (dismissed) return;
@@ -35,31 +50,57 @@ export default function PagePreloader() {
         () => {
           setIsVisible(false);
         },
-        reducedMotion ? 0 : FADE_DURATION
+        reducedMotion ? 0 : fadeDuration
       );
     }
 
-    if (document.readyState === "complete") {
-      fallbackTimeout = window.setTimeout(
-        dismissPreloader,
-        0
-      );
-    } else {
-      window.addEventListener(
-        "load",
-        dismissPreloader,
-        { once: true }
-      );
+    if (isMobile) {
+      // On mobile, do not wait for all page resources.
+      if (document.readyState !== "loading") {
+        fallbackTimeout = window.setTimeout(
+          dismissPreloader,
+          0
+        );
+      } else {
+        document.addEventListener(
+          "DOMContentLoaded",
+          dismissPreloader,
+          { once: true }
+        );
 
-      // Prevent the preloader from blocking the page indefinitely.
-      fallbackTimeout = window.setTimeout(
-        dismissPreloader,
-        MAX_WAIT_DURATION
-      );
+        fallbackTimeout = window.setTimeout(
+          dismissPreloader,
+          maxWaitDuration
+        );
+      }
+    } else {
+      // Preserve the existing desktop loading behavior.
+      if (document.readyState === "complete") {
+        fallbackTimeout = window.setTimeout(
+          dismissPreloader,
+          0
+        );
+      } else {
+        window.addEventListener(
+          "load",
+          dismissPreloader,
+          { once: true }
+        );
+
+        fallbackTimeout = window.setTimeout(
+          dismissPreloader,
+          maxWaitDuration
+        );
+      }
     }
 
     return () => {
       dismissed = true;
+
+      document.removeEventListener(
+        "DOMContentLoaded",
+        dismissPreloader
+      );
 
       window.removeEventListener(
         "load",
@@ -83,7 +124,8 @@ export default function PagePreloader() {
         flex items-center justify-center
         bg-black
 
-        transition-opacity duration-[900ms]
+        transition-opacity duration-300
+        md:duration-[900ms]
         ease-in-out
 
         motion-reduce:transition-none
@@ -105,7 +147,8 @@ export default function PagePreloader() {
         className={`
           size-[150px] object-contain
 
-          transition-transform duration-[900ms]
+          transition-transform duration-300
+          md:duration-[900ms]
           ease-in-out
 
           md:size-[200px]

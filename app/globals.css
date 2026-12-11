@@ -238,3 +238,10 @@ body:has(
     animation: none;
   }
 }
+
+/* Mobile preloader safety timeout */
+@media (max-width: 767px) {
+  .animate-preloader-safety {
+    animation-delay: 2500ms;
+  }
+}

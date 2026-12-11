@@ -105,18 +105,19 @@ export default async function HighlightsSection() {
               alt={t(`cards.${item.id}.alt`)}
               fill
               sizes="
-                (min-width: 1800px) 400px,
-                (min-width: 1280px) 22vw,
-                (min-width: 768px) 43vw,
-                82vw
-              "
+    (min-width: 1900px) 400px,
+    (min-width: 1280px) calc(21.5vw - 10.5px),
+    (min-width: 768px) calc(43vw - 7px),
+    82vw
+  "
+              loading="lazy"
               className="
-                object-cover object-center
-                transition-transform duration-700 ease-out
-                group-hover:scale-105
-                motion-reduce:transform-none
-                motion-reduce:transition-none
-              "
+    object-cover object-center
+    transition-transform duration-700 ease-out
+    group-hover:scale-105
+    motion-reduce:transform-none
+    motion-reduce:transition-none
+  "
             />
 
             {/* Image overlay */}

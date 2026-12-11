@@ -33,16 +33,16 @@ export default async function  MainBanner() {
       />
 
       {/* Hero content */}
-      <div
-        className="
-          absolute bottom-[15%] left-6 z-20
-          w-[calc(100%-48px)]
-          animate-hero-enter
-          motion-reduce:animate-none
-          md:bottom-[11%] md:left-[7.5%]
-          md:w-3/4 md:max-w-[820px]
-        "
-      >
+<div
+  className="
+    absolute bottom-[15%] left-6 z-20
+    w-[calc(100%-48px)]
+    md:animate-hero-enter
+    motion-reduce:animate-none
+    md:bottom-[11%] md:left-[7.5%]
+    md:w-3/4 md:max-w-[820px]
+  "
+>
         {/* Location */}
         <p
           className="

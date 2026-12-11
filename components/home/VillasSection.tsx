@@ -62,6 +62,7 @@ export default async function VillasSection() {
           alt={t("imageAlt")}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
+          loading="lazy"
           className="object-cover object-center"
         />
 

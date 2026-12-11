@@ -24,6 +24,7 @@ export default async function EscapeSection() {
         alt={t("imageAlt")}
         fill
         sizes="100vw"
+         loading="lazy"
         className="object-cover object-center"
       />
 

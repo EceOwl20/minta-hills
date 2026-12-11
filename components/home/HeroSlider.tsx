@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 
 type Slide = {
@@ -19,6 +24,7 @@ type Props = {
 };
 
 const AUTOPLAY_DELAY = 6000;
+const PRELOAD_DELAY = 4000;
 
 export default function HeroSlider({
   slides,
@@ -29,8 +35,29 @@ export default function HeroSlider({
   const [isPaused, setIsPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
 
+  const [requestedIndex, setRequestedIndex] =
+    useState<number | null>(null);
+
+  const [loadedIndexes, setLoadedIndexes] =
+    useState<Set<number>>(() => new Set());
+  const loadedIndexesRef = useRef<Set<number>>(new Set());
+
+  const [pendingIndex, setPendingIndex] =
+    useState<number | null>(null);
+
   const totalSlides = slides.length;
 
+  const activateSlide = useCallback(
+    (index: number) => {
+      setPreviousIndex(activeIndex);
+      setActiveIndex(index);
+      setPendingIndex(null);
+      setRequestedIndex(null);
+    },
+    [activeIndex]
+  );
+
+  // Respect reduced motion preferences.
   useEffect(() => {
     const mediaQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -49,18 +76,53 @@ export default function HeroSlider({
     };
   }, []);
 
+  // Prepare only the next slide before autoplay.
   useEffect(() => {
     if (
       totalSlides <= 1 ||
       isPaused ||
-      reducedMotion
+      reducedMotion ||
+      pendingIndex !== null
+    ) {
+      return;
+    }
+
+    const nextIndex = (activeIndex + 1) % totalSlides;
+
+    const timeout = window.setTimeout(() => {
+      setRequestedIndex(nextIndex);
+    }, PRELOAD_DELAY);
+
+    return () => window.clearTimeout(timeout);
+  }, [
+    activeIndex,
+    totalSlides,
+    isPaused,
+    reducedMotion,
+    pendingIndex,
+  ]);
+
+  // Request the next slide after the autoplay interval.
+  useEffect(() => {
+    if (
+      totalSlides <= 1 ||
+      isPaused ||
+      reducedMotion ||
+      pendingIndex !== null
     ) {
       return;
     }
 
     const timeout = window.setTimeout(() => {
-      setPreviousIndex(activeIndex);
-      setActiveIndex((activeIndex + 1) % totalSlides);
+      const nextIndex = (activeIndex + 1) % totalSlides;
+
+      setRequestedIndex(nextIndex);
+
+      if (loadedIndexesRef.current.has(nextIndex)) {
+        activateSlide(nextIndex);
+      } else {
+        setPendingIndex(nextIndex);
+      }
     }, AUTOPLAY_DELAY);
 
     return () => window.clearTimeout(timeout);
@@ -69,13 +131,54 @@ export default function HeroSlider({
     totalSlides,
     isPaused,
     reducedMotion,
+    pendingIndex,
+    activateSlide,
   ]);
 
-  function handleNext() {
-    if (totalSlides <= 1) return;
+  function handleImageLoad(index: number) {
+    loadedIndexesRef.current.add(index);
 
-    setPreviousIndex(activeIndex);
-    setActiveIndex((activeIndex + 1) % totalSlides);
+    setLoadedIndexes((current) => {
+      if (current.has(index)) return current;
+
+      const next = new Set(current);
+      next.add(index);
+
+      return next;
+    });
+
+    if (pendingIndex === index) {
+      activateSlide(index);
+    }
+  }
+
+  function handleImageError(index: number) {
+    setRequestedIndex((current) =>
+      current === index ? null : current
+    );
+
+    setPendingIndex((current) =>
+      current === index ? null : current
+    );
+  }
+
+  function handleNext() {
+    if (
+      totalSlides <= 1 ||
+      pendingIndex !== null
+    ) {
+      return;
+    }
+
+    const nextIndex = (activeIndex + 1) % totalSlides;
+
+    setRequestedIndex(nextIndex);
+
+    if (loadedIndexesRef.current.has(nextIndex)) {
+      activateSlide(nextIndex);
+    } else {
+      setPendingIndex(nextIndex);
+    }
   }
 
   function formatNumber(value: number) {
@@ -91,6 +194,15 @@ export default function HeroSlider({
         {slides.map((slide, index) => {
           const isActive = index === activeIndex;
           const isPrevious = index === previousIndex;
+
+          const shouldRender =
+            isActive ||
+            isPrevious ||
+            index === requestedIndex ||
+            loadedIndexes.has(index);
+
+          // Avoid loading every slide on the initial render.
+          if (!shouldRender) return null;
 
           return (
             <div
@@ -115,10 +227,14 @@ export default function HeroSlider({
                 fill
                 sizes="100vw"
                 preload={index === 0}
-                loading={index === 0 ? undefined : "lazy"}
+                loading={
+                  index === 0 ? undefined : "eager"
+                }
                 fetchPriority={
                   index === 0 ? undefined : "low"
                 }
+                onLoad={() => handleImageLoad(index)}
+                onError={() => handleImageError(index)}
                 className="object-cover object-center"
               />
             </div>
@@ -191,7 +307,10 @@ export default function HeroSlider({
             {!reducedMotion && (
               <button
                 type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
+                onClick={() => {
+                  setIsPaused((prev) => !prev);
+                  setPendingIndex(null);
+                }}
                 aria-label={
                   isPaused
                     ? labels.playSlider
