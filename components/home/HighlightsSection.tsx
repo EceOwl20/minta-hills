@@ -13,7 +13,7 @@ export default async function HighlightsSection() {
       aria-labelledby="highlights-heading"
       className="
         overflow-hidden bg-brand-paper
-        py-[88px] text-brand-dark
+        py-[48px] md:py-[65px] text-brand-dark
         lg:py-[120px]
       "
     >
@@ -56,7 +56,7 @@ export default async function HighlightsSection() {
           className="
             mx-auto max-w-[570px]
             text-[15px] font-light
-            leading-[1.8] text-text-body
+            leading-[1.5] md:leading-[1.8] text-text-body
           "
         >
           {t("description")}

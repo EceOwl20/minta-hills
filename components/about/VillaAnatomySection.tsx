@@ -22,19 +22,18 @@ export default async function VillaAnatomySection() {
       className="
         bg-[#191919] text-white
         px-5 py-[clamp(64px,7vw,104px)]
-
         md:px-[6%]
-        min-[1101px]:px-[7.5%]
+        min-[1101px]:px-[7.5%] text-center md:text-start items-center md:items-start
       "
     >
       {/* Section heading */}
       <div
         className="
           mb-[clamp(34px,5vw,78px)]
-          grid grid-cols-1 items-end gap-[34px]
+          grid grid-cols-1 md:items-end gap-[34px]
 
           min-[1101px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]
-          min-[1101px]:gap-[clamp(30px,5vw,80px)]
+          min-[1101px]:gap-[clamp(30px,5vw,80px)] 
         "
       >
         <RevealOnScroll>
@@ -44,12 +43,12 @@ export default async function VillaAnatomySection() {
               flex items-center gap-[14px]
               text-[11px] font-semibold
               leading-relaxed tracking-[0.16em]
-              text-on-dark-label
+              text-on-dark-label justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
-              className="h-px w-[34px] shrink-0 bg-current"
+              className="h-px w-[34px] shrink-0 bg-current hidden md:flex "
             />
 
             {t("eyebrow")}
@@ -226,10 +225,9 @@ export default async function VillaAnatomySection() {
           <div
             className="
               mt-[34px] flex flex-col
-              items-start gap-5
+              text-center md:text-start items-center md:items-start gap-5
               border border-[#45453f]
-              p-[22px]
-
+              p-[22px] 
               md:flex-row md:flex-wrap
               md:items-center md:gap-[26px]
               md:px-7 md:py-[26px]

@@ -27,8 +27,7 @@ export default async function FiguresSection({
         grid grid-cols-2
         border-y border-black/25
         bg-brand-paper text-brand-dark
-
-        lg:grid-cols-4
+        lg:grid-cols-4 
       "
     >
      {figures.map((item, index) => (

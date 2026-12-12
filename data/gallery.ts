@@ -167,10 +167,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
     "pool02", "pool", "gallery",
     "DCSD8156.JPG", 1536, 2040, "poolAtNight"
   ),
-  createPhoto(
-    "pool03", "pool", "gallery",
-    "RCNX1457.JPG", 1536, 2040, "poolAtNight"
-  ),
+  
 
 
   // Pool & Outdoor Areas
@@ -403,7 +400,7 @@ export const galleryPhotos: readonly GalleryPhoto[] = [
   // New pool images
   createPhoto(
     "new-exteriors-pool", "pool", "exteriors/new",
-    "pool.jpg", 6240, 4160, "outdoorPool"
+    "pool1.jpg", 6240, 4160, "outdoorPool"
   ),
   createPhoto(
     "new-exteriors-pool2", "pool", "exteriors/new",

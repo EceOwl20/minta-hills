@@ -149,9 +149,8 @@ export default async function VirtualTourSection({
         <div
           className={`
             flex flex-col gap-5
-            border-b py-6
-
-            md:flex-row md:items-center
+            border-b py-6 items-center
+            md:flex-row justify-center
             md:justify-between
 
             ${
@@ -161,7 +160,7 @@ export default async function VirtualTourSection({
             }
           `}
         >
-          <div>
+          <div className="flex flex-col items-center justify-center md:items-start">
             <h3
               className="
                 font-serif font-normal
@@ -195,10 +194,9 @@ export default async function VirtualTourSection({
             className="
               group inline-flex min-h-11
               shrink-0 items-center gap-3
-              self-start
 
               rounded-full border border-current
-              px-6 py-3
+              px-5 py-2 md:py-3
 
               text-[10px] font-medium
               uppercase tracking-wider
@@ -216,8 +214,8 @@ export default async function VirtualTourSection({
             {t("openExternal")}
 
             <svg
-              width={15}
-              height={15}
+              width={12}
+              height={12}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

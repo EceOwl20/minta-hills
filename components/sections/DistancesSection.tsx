@@ -22,10 +22,8 @@ export default async function DistancesSection({
       aria-labelledby="distances-heading"
       className="
         bg-brand-paper text-brand-dark
-
         px-5 py-[clamp(64px,7vw,104px)]
-
-        min-[761px]:px-[7.5%]
+        min-[761px]:px-[7.5%] items-center md:items-start text-center md:text-start
       "
     >
       {/* Section heading */}
@@ -36,18 +34,17 @@ export default async function DistancesSection({
         <p
           className="
             flex items-center gap-[14px]
-
             text-[11px] font-semibold
             uppercase leading-relaxed
             tracking-[0.16em]
-            text-text-label
+            text-text-label justify-center md:justify-start
           "
         >
           <span
             aria-hidden="true"
             className="
               h-px w-[34px] shrink-0
-              bg-current
+              bg-current hidden md:flex
             "
           />
 
@@ -84,7 +81,7 @@ export default async function DistancesSection({
       </RevealOnScroll>
 
       {/* Distance list */}
-      <ul className="border-t border-black/25">
+      <ul className="border-t border-black/25 ">
         {distances.map((item, index) => (
           <li
             key={item.id}
@@ -98,9 +95,7 @@ export default async function DistancesSection({
               className="
                 flex min-h-[72px]
                 items-center gap-3
-
                 px-0.5 py-5
-
                 min-[761px]:min-h-[82px]
                 min-[761px]:gap-[18px]
                 min-[761px]:py-6
@@ -110,18 +105,14 @@ export default async function DistancesSection({
               <span
                 className="
                   min-w-0
-
                   font-serif font-normal
                   text-[clamp(18px,1.5vw,24px)]
                   leading-[1.4]
                   text-brand-dark
-
                   transition-transform
                   duration-500
                   ease-[cubic-bezier(0.22,1,0.36,1)]
-
                   group-hover:translate-x-[5px]
-
                   motion-reduce:transition-none
                   motion-reduce:group-hover:translate-x-0
                 "

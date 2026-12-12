@@ -160,7 +160,7 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
           grid-cols-1 px-5 py-5
           sm:grid-cols-2 sm:px-6
           lg:grid-cols-[1.2fr_1.2fr_0.78fr_0.78fr_1.25fr]
-          lg:px-[3%] lg:py-0
+          lg:px-[3%] lg:py-0 items-center justify-center
         "
       >
         <h2 className="sr-only">{t("label")}</h2>
@@ -365,9 +365,9 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
 
         <div
           className="
-            flex min-h-[88px] flex-col justify-center py-4
+            flex min-h-[88px] flex-col items-center justify-center py-4
             sm:col-span-2 lg:col-span-1
-            lg:min-h-[96px] lg:pl-8
+            lg:min-h-[96px] lg:pl-8 
           "
         >
           <button
@@ -382,7 +382,7 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
               transition-colors duration-200
                 hover:bg-[#1a1a19] hover:text-white
               focus-visible:outline-[#1a1a19]
-              motion-reduce:transition-none max-w-[220px]
+              motion-reduce:transition-none max-w-[220px] 
             "
           >
          <span>

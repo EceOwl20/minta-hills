@@ -22,17 +22,14 @@ export default async function ContactSection() {
       aria-labelledby="hospitality-contact-heading"
       className="
         bg-brand-paper text-brand-dark
-
         px-5 py-[clamp(64px,7vw,104px)]
-
-        min-[761px]:px-[7.5%]
+        min-[761px]:px-[7.5%]  items-center text-center md:items-start md:text-start
       "
     >
       <div
         className="
           grid grid-cols-1 items-center
           gap-8
-
           lg:grid-cols-2
           lg:gap-[clamp(32px,4.2vw,80px)]
         "
@@ -43,16 +40,15 @@ export default async function ContactSection() {
           <p
             className="
               flex items-center gap-[14px]
-
               text-[11px] font-semibold
               uppercase leading-relaxed
               tracking-[0.16em]
-              text-text-label
+              text-text-label justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
-              className="h-px w-[34px] shrink-0 bg-current"
+              className="h-px w-[34px] shrink-0 bg-current hidden md:flex"
             />
 
             {t("eyebrow")}

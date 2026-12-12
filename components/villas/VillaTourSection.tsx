@@ -37,11 +37,9 @@ const values = {
       aria-labelledby="villa-tour-heading"
       className="
         bg-brand-paper text-brand-dark
-
         px-5 py-[clamp(64px,7vw,104px)]
-
         min-[761px]:px-[6%]
-        min-[1101px]:px-[7.5%]
+        min-[1101px]:px-[7.5%] items-center text-center md:text-start md:items-start
       "
     >
       {/* Section heading */}
@@ -58,14 +56,14 @@ const values = {
             text-[11px] font-semibold
             uppercase leading-relaxed
             tracking-[0.16em]
-            text-text-label 
+            text-text-label justify-center md:justify-start
           "
         >
           <span
             aria-hidden="true"
             className="
               h-px w-[34px] shrink-0
-              bg-current
+              bg-current hidden md:flex
             "
           />
 
@@ -211,7 +209,7 @@ const values = {
                   <ul
                     className="
                       mt-[22px] flex flex-wrap
-                      items-center gap-2"
+                      items-center gap-2 justify-center md:justify-start"
                   >
                     {chipKeys.map((chip) => (
                       <li

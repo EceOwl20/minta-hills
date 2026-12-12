@@ -47,7 +47,7 @@ export default function VillaLocationCard({
           p-7 md:p-9
           focus-visible:outline-2
           focus-visible:outline-offset-[-2px]
-          focus-visible:outline-[#998568]
+          focus-visible:outline-[#998568] items-center md:items-start
         "
       >
         {/* Decorative location number */}

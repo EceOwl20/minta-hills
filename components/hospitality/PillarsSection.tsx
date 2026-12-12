@@ -52,8 +52,7 @@ export default async function PillarsSection() {
           >
             <article
               className="
-                flex h-full flex-col items-start
-
+                flex h-full flex-col items-center md:items-start text-center md:text-start
                 px-[clamp(22px,2.2vw,36px)]
                 py-[clamp(32px,3.4vw,52px)]
               "

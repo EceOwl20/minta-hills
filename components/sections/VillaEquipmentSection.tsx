@@ -23,9 +23,7 @@ export default async function VillaEquipmentSection({
       aria-labelledby="villa-equipment-heading"
       className="
         bg-brand-mist text-brand-dark
-
-        px-5 py-[clamp(64px,7vw,104px)]
-
+        px-5 py-[clamp(64px,7vw,104px)] items-center md:items-start text-center md:text-start
         min-[761px]:px-[7.5%]
       "
     >
@@ -49,14 +47,14 @@ export default async function VillaEquipmentSection({
               text-[11px] font-semibold
               uppercase leading-relaxed
               tracking-[0.16em]
-              text-text-label text-[#4a4a44]
+              text-text-label text-[#4a4a44] justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
               className="
                 h-px w-[34px] shrink-0
-                bg-current
+                bg-current hidden md:flex
               "
             />
 
@@ -123,7 +121,7 @@ export default async function VillaEquipmentSection({
               className="
                 flex min-h-[64px]
                 items-center gap-[18px]
-                px-0.5 py-[18px]
+                px-0.5 py-[18px] text-center justify-center md:text-start md:justify-start
               "
             >
               {/* Equipment number */}

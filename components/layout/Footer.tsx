@@ -59,7 +59,7 @@ export default async function Footer() {
         >
 
           {/* Brand */}
-          <div className="flex min-w-0 flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-5 text-center items-center md:text-start md:items-start">
             <div className="flex items-center gap-5">
 
               <Link href="/" className="shrink-0">
@@ -152,7 +152,7 @@ export default async function Footer() {
           {/* Explore navigation */}
           <nav
             aria-label={t("footerMenu")}
-            className="flex flex-col items-start"
+            className="flex flex-col items-center md:items-start text-center md:text-start"
           >
             <h2
               className="
@@ -184,7 +184,7 @@ export default async function Footer() {
           </nav>
 
           {/* Contact */}
-          <div className="flex min-w-0 flex-col items-start">
+          <div className="flex min-w-0 flex-col items-center md:items-start">
             <h2
               className="
                 mb-5 text-[10px] font-normal
@@ -197,7 +197,7 @@ export default async function Footer() {
             <address
               className="
                 text-[13px] font-light not-italic
-                leading-[1.8] text-white/75
+                leading-[1.8] text-white/75 text-center md:text-start
               "
             >
               {siteConfig.address.street}
@@ -257,7 +257,7 @@ export default async function Footer() {
           </div>
 
           {/* Social media */}
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-center md:items-start">
             <h2
               className="
                 mb-5 text-[9px] font-medium
@@ -353,7 +353,7 @@ export default async function Footer() {
 {blogNavigationItem && (
   <nav
     aria-label={tNav(blogNavigationItem.key)}
-    className="mt-7 w-full min-w-0"
+    className="mt-7 w-full min-w-0 items-center md:items-start text-center md:text-start"
   >
     <ul>
       <li>
@@ -363,7 +363,7 @@ export default async function Footer() {
             text-[12px] font-medium
             leading-relaxed text-white/85
             transition-colors duration-200
-            hover:text-white
+            hover:text-white 
           "
         >
           {tNav(blogNavigationItem.key)}
@@ -373,7 +373,7 @@ export default async function Footer() {
           <ul
             className="
               mt-3 flex flex-col gap-2.5
-              border-l border-white/20 pl-3
+              md:border-l md:border-white/20 pl-3
             "
           >
             {blogLinks.map((blog) => (
@@ -411,12 +411,12 @@ export default async function Footer() {
      {/* Bottom footer */}
 <div
   className="
-    flex flex-col items-start justify-between
+    flex flex-col justify-between
     gap-4 border-t border-white/15 py-6
     text-[7px] font-normal
     leading-relaxed tracking-[0.1em]
     text-white/60
-    md:flex-row md:items-center
+    md:flex-row items-center
   "
 >
   <p className="font-light text-[]">

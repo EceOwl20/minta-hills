@@ -25,7 +25,7 @@ export default async function VillaGuidesSection({ posts }: Props) {
       aria-labelledby="villa-guides-heading"
       className="bg-brand-mist px-5 py-20 md:px-[7%] md:py-24 xl:py-[120px]"
     >
-      <div className="mx-auto max-w-[1500px]">
+      <div className="mx-auto max-w-[1500px] items-center text-center justify-center md:items-start md:text-start md:justify-start">
         <div className="max-w-[820px]">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-label">
             {t("eyebrow")}

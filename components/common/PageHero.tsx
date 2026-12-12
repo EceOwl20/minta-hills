@@ -59,7 +59,7 @@ export default function PageHero({
       className={`
         relative isolate flex items-end
         overflow-hidden bg-brand-charcoal
-        text-white
+        text-white 
 
         ${heightClasses[height]}
       `}
@@ -94,7 +94,7 @@ export default function PageHero({
   motion-reduce:animate-none
   md:pb-[clamp(65px,9vw,180px)]
   lg:px-[7.5%]
-  [text-shadow:0_1px_14px_rgba(0,0,0,0.40)]"
+  [text-shadow:0_1px_14px_rgba(0,0,0,0.40)] text-center md:text-start items-center  md:items-start"
       >
         {/* Breadcrumb navigation */}
         {breadcrumbs && breadcrumbs.length > 0 && (
@@ -104,7 +104,7 @@ export default function PageHero({
                 flex flex-wrap items-center gap-x-2.5 gap-y-2
                 text-[11px] font-semibold uppercase
                 leading-relaxed tracking-[0.14em]
-                text-white/70
+                text-white/70  justify-center md:justify-start
               "
             >
               {breadcrumbs.map((item, index) => {
@@ -199,14 +199,11 @@ export default function PageHero({
   mt-[30px] flex max-w-[720px]
   flex-wrap items-center
   gap-x-[22px] gap-y-4
-
   border-t border-white/30 pt-[26px]
-
   text-[11px] font-semibold uppercase
   leading-relaxed tracking-[0.1em]
   text-white/85
-
-  md:mt-[44px] md:gap-x-[34px]
+  md:mt-[44px] md:gap-x-[34px] text-center justify-center md:text-start md:justify-start
 "
           >
             {meta.map((item, index) => (

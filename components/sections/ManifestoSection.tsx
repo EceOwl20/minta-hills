@@ -26,16 +26,14 @@ export default async function ManifestoSection({
         bg-brand-paper px-6
         py-[clamp(64px,7vw,104px)]
         text-brand-dark
-
-        lg:px-[7.5%]
+        lg:px-[7.5%] 
       "
     >
       <div
         className="
-          grid grid-cols-1 items-start gap-10
-
+          grid grid-cols-1 items-center gap-5 md:gap-10
           lg:grid-cols-[minmax(0,0.34fr)_minmax(0,0.66fr)]
-          lg:gap-[clamp(40px,6vw,100px)]
+          lg:gap-[clamp(40px,6vw,100px)] text-center md:text-start 
         "
       >
         {/* Section heading */}
@@ -44,16 +42,15 @@ export default async function ManifestoSection({
           <p
             className="
               flex items-center gap-[14px]
-
               text-[11px] font-semibold
               uppercase leading-relaxed
               tracking-[0.16em]
-              text-text-label text-[#4a4a44]
+              text-text-label text-[#4a4a44] justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
-              className="h-px w-[34px] shrink-0 bg-current"
+              className="h-px w-[34px] shrink-0 bg-current hidden md:flex"
             />
 
             {t("eyebrow")}

@@ -182,7 +182,7 @@ export default function MobileMenu({
                 border-b border-white/15
                 py-[14px]
 
-                text-[clamp(23px,7.5vw,36px)]
+                text-[clamp(20px,6vw,30px)]
                 font-light uppercase leading-[1.15]
                 tracking-[-0.035em]
 

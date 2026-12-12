@@ -17,7 +17,7 @@ export default async function SeasonsSection({
     <section
       id="seasons"
       aria-labelledby="seasons-heading"
-      className="bg-brand-paper text-brand-dark"
+      className="bg-brand-paper text-brand-dark text-center md:text-start items-center md:items-start"
     >
       {/* Section heading */}
       <RevealOnScroll
@@ -26,7 +26,7 @@ export default async function SeasonsSection({
           pt-[clamp(80px,9vw,130px)]
           pb-[clamp(36px,4vw,60px)]
 
-          min-[761px]:px-[7.5%]
+          min-[761px]:px-[7.5%] 
         "
       >
         <div className="max-w-[650px]">
@@ -36,13 +36,13 @@ export default async function SeasonsSection({
               flex items-center gap-[14px]
               text-[11px] font-semibold
               uppercase leading-relaxed
-              tracking-[0.16em]
-              text-text-label text-[#4a4a44]
+              tracking-[0.16em] !self-center
+              text-text-label text-[#4a4a44] justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
-              className="h-px w-[34px] shrink-0 bg-current"
+              className="h-px w-[34px] shrink-0 bg-current hidden md:flex"
             />
 
             {t(`headings.${variant}.eyebrow`)}

@@ -13,7 +13,7 @@ export default async function ExperiencesSection() {
       aria-labelledby="experiences-heading"
       className="
         overflow-hidden bg-[#1a1a19]
-        px-6 py-[88px] text-white
+        px-6 py-[58px] md:py-[78px] text-white
         lg:px-[7%] lg:py-[120px]
       "
     >
@@ -23,7 +23,7 @@ export default async function ExperiencesSection() {
           mb-[42px] flex flex-col gap-6
           lg:mb-[55px] lg:flex-row
           lg:items-end lg:justify-between
-          lg:gap-12
+          lg:gap-12 items-center text-center md:items-start md:text-start
         "
       >
         <div className="min-w-0">
@@ -145,7 +145,7 @@ export default async function ExperiencesSection() {
               className="
                 absolute inset-x-6 bottom-7 z-20
                 lg:inset-x-7 lg:bottom-7
-                [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]
+                [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] text-center md:text-start
               "
             >
               <span

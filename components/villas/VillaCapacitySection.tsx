@@ -58,18 +58,15 @@ export default async function VillaCapacitySection() {
       aria-labelledby="villa-capacity-heading"
       className="
         bg-[#191919] text-white
-
         px-5 py-[clamp(64px,7vw,104px)]
-
         min-[761px]:px-[6%]
-        min-[1101px]:px-[7.5%]
+        min-[1101px]:px-[7.5%] items-center text-center md:text-start md:items-start
       "
     >
       <div
         className="
           grid grid-cols-1
           items-center gap-7
-
           min-[1101px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]
           min-[1101px]:gap-[clamp(34px,5vw,80px)]
         "
@@ -84,14 +81,14 @@ export default async function VillaCapacitySection() {
               text-[11px] font-semibold
               uppercase leading-relaxed
               tracking-[0.16em]
-              text-[#b4b4ad]
+              text-[#b4b4ad] justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
               className="
                 h-px w-[34px]
-                shrink-0 bg-current
+                shrink-0 bg-current hidden md:flex 
               "
             />
 
@@ -136,7 +133,6 @@ export default async function VillaCapacitySection() {
         <div
           className="
             grid min-w-0 grid-cols-1 gap-4
-
             min-[761px]:grid-cols-2
           "
         >
@@ -149,19 +145,14 @@ export default async function VillaCapacitySection() {
               <div
                 className="
                   flex h-full flex-col gap-4
-
                   border border-[#45453f]
                   bg-transparent
-
                   px-7 py-[30px]
-
                   transition-colors
                   duration-300 ease-in-out
-
                   hover:border-[#555555]
                   hover:bg-white/[0.03]
-
-                  motion-reduce:transition-none
+                  motion-reduce:transition-none items-center md:items-start
                 "
               >
                 {/* Bed icon */}
@@ -202,7 +193,7 @@ export default async function VillaCapacitySection() {
             <div
               className="
                 flex flex-col
-                items-start justify-between
+                items-center md:items-start justify-between
                 gap-3
 
                 bg-brand-paper
@@ -212,7 +203,7 @@ export default async function VillaCapacitySection() {
                 min-[761px]:flex-row
                 min-[761px]:flex-wrap
                 min-[761px]:items-center
-                min-[761px]:gap-5
+                min-[761px]:gap-5 
               "
             >
               {/* Total guest count */}

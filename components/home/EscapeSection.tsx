@@ -14,7 +14,7 @@ export default async function EscapeSection() {
         relative isolate flex min-h-[660px]
         items-center overflow-hidden
         bg-brand-charcoal text-white
-        lg:min-h-[760px]
+        lg:min-h-[760px] text-center justify-center md:text-start md:justify-start
       "
     >
       {/* Background image */}
@@ -34,9 +34,9 @@ export default async function EscapeSection() {
         className="
           pointer-events-none absolute inset-0 z-10
 
-          bg-[linear-gradient(90deg,rgba(0,0,0,0.30),rgba(0,0,0,0.14))]
+          bg-[linear-gradient(90deg,rgba(0,0,0,0.40),rgba(0,0,0,0.24))]
 
-          lg:bg-[linear-gradient(90deg,rgba(0,0,0,0.30)_0%,rgba(0,0,0,0.14)_55%,rgba(0,0,0,0.03)_100%)]
+          lg:bg-[linear-gradient(90deg,rgba(0,0,0,0.40)_0%,rgba(0,0,0,0.24)_55%,rgba(0,0,0,0.13)_100%)]
         "
       />
 

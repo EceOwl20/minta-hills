@@ -17,9 +17,8 @@ export default async function BookingSection() {
         grid grid-cols-1 items-center
         gap-[45px] bg-[#dedbd4]
         px-6 py-[72px] text-brand-dark
-
         lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]
-        lg:gap-0 lg:px-[7%] lg:py-[95px]
+        lg:gap-0 lg:px-[7%] lg:py-[95px] text-center md:text-start
       "
     >
       {/* Section content */}
@@ -56,11 +55,11 @@ export default async function BookingSection() {
       {/* Reservation and contact */}
       <div
         className="
-          flex min-w-0 flex-col items-start
+          flex min-w-0 flex-col md:items-start
           border-t border-black/20 pt-[35px]
 
           lg:border-t-0 lg:border-l
-          lg:pl-[12%] lg:pt-0
+          lg:pl-[12%] lg:pt-0 text-center md:text-start items-center
         "
       >
         {/* Contact label */}

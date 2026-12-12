@@ -19,8 +19,7 @@ export default async function FacilitiesSection({
       aria-labelledby="facilities-heading"
       className="
         bg-brand-mist text-brand-dark
-        px-5 py-[clamp(64px,7vw,104px)]
-
+        px-5 py-[clamp(64px,7vw,104px)] text-center md:text-start items-center md:items-start
         min-[761px]:px-[7.5%]
       "
     >
@@ -39,12 +38,12 @@ export default async function FacilitiesSection({
             text-[11px] font-semibold
             uppercase leading-relaxed
             tracking-[0.16em]
-            text-text-label
+            text-text-label justify-center md:justify-start
           "
         >
           <span
             aria-hidden="true"
-            className="h-px w-[34px] shrink-0 bg-current text-[#3f3e3e]"
+            className="h-px w-[34px] shrink-0 bg-current text-[#3f3e3e] hidden md:flex"
           />
 
           {t("eyebrow")}
@@ -127,8 +126,7 @@ export default async function FacilitiesSection({
                 {/* Card content */}
                 <div
                   className="
-                    flex flex-1 flex-col items-start
-
+                    flex flex-1 flex-col items-center md:items-start
                     px-[clamp(24px,2.6vw,40px)]
                     pt-8 pb-[38px]
                   "

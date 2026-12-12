@@ -63,7 +63,7 @@ export default async function RoomHero({
             w-full max-w-[1900px]
             px-6 pb-12
             md:pb-16
-            lg:px-[7%] lg:pb-20
+            lg:px-[7%] lg:pb-20 text-center md:text-start
           "
         >
           <p

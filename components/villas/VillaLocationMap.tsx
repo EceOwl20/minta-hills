@@ -52,7 +52,7 @@ export default function VillaLocationMap({
           overflow-x-auto
           overscroll-x-contain
           focus-visible:outline-2
-          focus-visible:outline-[#998568]
+          focus-visible:outline-[#998568] 
         "
       >
         <div
@@ -154,7 +154,7 @@ export default function VillaLocationMap({
           mt-6 grid grid-cols-3
           divide-x divide-brand-dark/10
           border border-brand-dark/10
-          md:mt-8
+          md:mt-8 
         "
       >
         {locations.map((location) => {
@@ -221,9 +221,9 @@ export default function VillaLocationMap({
             border-x border-b
             border-brand-dark/10
             bg-white px-6 py-7
-            md:flex-row md:items-center
+            md:flex-row items-center
             md:justify-between
-            md:px-10 md:py-9
+            md:px-10 md:py-9 text-center justify-center
           "
         >
           <div aria-live="polite" className="min-w-0 max-w-3xl">
@@ -270,13 +270,14 @@ export default function VillaLocationMap({
             aria-label={`${viewDetails}: ${selectedLocation.title}`}
             className="
               group inline-flex shrink-0
-              items-center gap-3 self-start
+              items-center gap-3
               border-b border-brand-dark/30
               pb-2 text-xs font-medium
               text-brand-dark
               transition-colors
               hover:text-[#998568]
-              md:self-center
+              md:
+              self-center
             "
           >
             {viewDetails}

@@ -110,7 +110,7 @@ export default async function VillasSection() {
           px-6 pb-[72px] pt-[84px]
           md:px-12
           lg:px-[10%] lg:py-[90px]
-          2xl:pl-[13%]
+          2xl:pl-[13%] items-center text-center md:items-start md:text-start
         "
       >
         {/* Section label */}
@@ -206,7 +206,7 @@ export default async function VillasSection() {
           href={villaConfig.href}
           className="
             group inline-flex min-h-[46px]
-            max-w-full self-start
+            max-w-full md:self-start
             items-center justify-between
             gap-8 rounded-full
             border border-brand-dark

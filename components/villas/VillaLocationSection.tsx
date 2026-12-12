@@ -108,7 +108,7 @@ export default async function VillaLocationSection({
         <div
           className="
             mx-auto mb-10 max-w-3xl
-            text-center md:mb-14
+            text-center md:mb-14 
           "
         >
           <p
@@ -164,7 +164,7 @@ export default async function VillaLocationSection({
           className="
             mt-8 grid grid-cols-1 gap-4
             md:grid-cols-3 md:gap-5
-            lg:mt-12 lg:gap-7
+            lg:mt-12 lg:gap-7 text-center items-center justify-center md:text-start md:items-start md:justify-start
           "
         >
           {locations.map((location) => (

@@ -151,14 +151,14 @@ export default async function OtherRooms({
                 <div
                   className="
                     flex flex-1 flex-col
-                    p-6 md:p-8
+                    p-3 md:p-6 lg:p-8 items-center justify-center md:items-start
                   "
                 >
                   <h3
                     className="
-                      text-[36px] font-normal
+                      text-[32px] font-normal
                       leading-tight text-[#131313]
-                      md:text-[44px]
+                      md:text-[36px] lg:text-[40px]
                     "
                     style={{
                       fontFamily:
@@ -180,7 +180,7 @@ export default async function OtherRooms({
                   {/* Shared specifications */}
                   <div
                     className="
-                      mt-6 flex flex-wrap
+                      mt-4 md:mt-6 flex flex-wrap
                       items-center gap-x-6 gap-y-3
                       text-xs font-light
                       text-[#626262]

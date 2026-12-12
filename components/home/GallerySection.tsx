@@ -14,7 +14,7 @@ export default async function GallerySection() {
       className="
         grid grid-cols-1 items-center
         gap-[45px] overflow-hidden
-        bg-brand-paper px-6 py-[88px]
+        bg-brand-paper px-6 py-[58px] md:py-[78px]
         text-brand-dark
 
         lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]
@@ -22,7 +22,7 @@ export default async function GallerySection() {
       "
     >
       {/* Section content */}
-      <div className="flex min-w-0 flex-col justify-center">
+      <div className="flex min-w-0 flex-col justify-center text-center md:text-start">
         {/* Section label */}
         <p
           className="
@@ -58,7 +58,7 @@ export default async function GallerySection() {
           href="/gallery"
           className="
             group inline-flex min-h-[46px]
-            max-w-full self-start
+            max-w-full self-center md:self-start
             items-center justify-between
             gap-8 rounded-full
             border border-brand-dark
