@@ -142,6 +142,10 @@ export const rooms: RoomDefinition[] = [
         src: "/images/exteriors/new/garden2.jpg",
         altKey: "standard.viewImageAlt",
       },
+       {
+        src: "/images/exteriors/new/garden1.jpg",
+        altKey: "standard.exteriorImageAlt",
+      },
     ],
 
     interiorImages: [],

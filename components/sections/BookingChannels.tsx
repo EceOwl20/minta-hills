@@ -330,7 +330,7 @@ const channels = bookingChannels.filter(
           >
             <p
               className={`
-                text-[12px] font-light
+                text-[13px] font-normal
 
                 ${
                   isDark
@@ -349,19 +349,13 @@ const channels = bookingChannels.filter(
               className="
                 group inline-flex min-h-11
                 items-center gap-2
-
-                text-[10px] font-medium
+                text-[11px] font-medium
                 uppercase tracking-[0.12em]
-
-                underline underline-offset-[6px]
-
                 transition-opacity duration-200
                 hover:opacity-60
-
                 focus-visible:outline-2
                 focus-visible:outline-offset-4
-
-                motion-reduce:transition-none
+                motion-reduce:transition-none px-4 py-3 bg-brand-charcoal text-white rounded-4xl hover:bg-white hover:text-black
               "
             >
               {t("directBooking")}

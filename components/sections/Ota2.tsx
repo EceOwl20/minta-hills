@@ -24,7 +24,7 @@ const logoScales: Record<string, string> = {
   tatilox: "scale-125",
 };
 
-export default async function Ota2({
+export default async function                              Ota2({
   landingGroup,
 }: {
   landingGroup: 1 | 22 | 23 | 24 | 25 | 26;
@@ -77,18 +77,18 @@ export default async function Ota2({
   landingGroup={landingGroup}
   locale={locale}
   ctaPosition="ota_direct_booking"
-  className="group text-black justify-center px-1 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+  className="group text-black justify-center px-3 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none  rounded-4xl"
 >
               <Image
                 src={mintalogo}
                 alt=""
-                width={65}
-                height={65}
+                width={50}
+                height={50}
               />
               {t("directBooking")}
               <span
                 aria-hidden="true"
-                className="text-black transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                className="text-black transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 ml-1"
               >
                 ↗
               </span>
@@ -138,7 +138,7 @@ export default async function Ota2({
               return (
                 <li
                   key={channel.id}
-                  className="min-w-0 overflow-hidden border-b border-r border-black/10 bg-white"
+                  className="min-w-0 overflow-hidden border-b border-r border-black/10 bg-white "
                 >
                   {href ? (
                     <a

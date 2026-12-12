@@ -28,6 +28,7 @@ import RoomGallery from "@/components/rooms/RoomGallery";
 import RoomFeatures from "@/components/rooms/RoomFeatures";
 import OtherRooms from "@/components/rooms/OtherRooms";
 import ReservationWidget from "@/components/home/ReservationWidget";
+import VirtualTourSection from "@/components/sections/VirtualTourSection";
 
 type Props = {
   params: Promise<{
@@ -223,6 +224,8 @@ export default async function RoomPage({
       <RoomGallery room={room} />
 
       <RoomFeatures />
+
+      <VirtualTourSection />
 
       <OtherRooms currentRoom={room.id} />
     </main>
