@@ -1308,7 +1308,11 @@
     "message": "Bitte geben Sie Ihre Nachricht ein.",
     "general": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
     "rateLimit": "Sie haben zu viele Anfragen gesendet. Bitte versuchen Sie es später erneut."
-  }
+  },
+
+  "mailtoSubmit": "Per E-Mail senden",
+"mailtoNote": "Die E-Mail-Anwendung Ihres Geräts wird geöffnet. Bitte schließen Sie den Versand in Ihrer E-Mail-Anwendung ab.",
+"mailtoOpened": "Bitte schließen Sie den Versand in Ihrer E-Mail-Anwendung ab. Falls diese nicht geöffnet wurde, können Sie uns direkt an info@mintahills.com schreiben."
 },
 
 "map": {

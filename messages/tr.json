@@ -1308,7 +1308,11 @@
     "message": "Lütfen mesajınızı girin.",
     "general": "Mesajınız gönderilemedi. Lütfen tekrar deneyin.",
     "rateLimit": "Çok fazla gönderim yaptınız. Lütfen daha sonra tekrar deneyin."
-  }
+  },
+
+  "mailtoSubmit": "E-posta ile gönder",
+"mailtoNote": "Mesajınızı göndermek için cihazınızın e-posta uygulaması açılacaktır. Gönderimi e-posta uygulamanız üzerinden tamamlayabilirsiniz.",
+"mailtoOpened": "Lütfen gönderimi e-posta uygulamanız üzerinden tamamlayın. Uygulama açılmadıysa info@mintahills.com adresine doğrudan yazabilirsiniz."
 },
 
 "map": {

@@ -82,15 +82,20 @@ async function readLimitedJson(
 
 export async function POST(request: Request) {
   // 01 — Contact form availability
-  if (process.env.CONTACT_FORM_ENABLED !== "true") {
-    return jsonResponse(
-      {
-        ok: false,
-        code: "unavailable",
-      },
-      503
-    );
-  }
+ const mode = process.env.CONTACT_FORM_MODE ?? "smtp";
+
+if (
+  process.env.CONTACT_FORM_ENABLED !== "true" ||
+  mode !== "smtp"
+) {
+  return jsonResponse(
+    {
+      ok: false,
+      code: "unavailable",
+    },
+    503
+  );
+}
 
   // 02 — Origin verification
   const allowedOrigin =

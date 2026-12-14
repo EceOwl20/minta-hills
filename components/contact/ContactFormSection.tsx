@@ -23,6 +23,15 @@ const detailValueClassName = `
 export default async function ContactFormSection() {
   const t = await getTranslations("ContactPage.form");
 
+   const mode = process.env.CONTACT_FORM_MODE ?? "smtp";
+
+  const isMailto = mode === "mailto";
+
+  const isContactFormEnabled =
+    process.env.CONTACT_FORM_ENABLED === "true" &&
+    (mode === "smtp" || isMailto);
+
+
   return (
     <section
       aria-labelledby="contactFormTitle"
@@ -175,10 +184,9 @@ export default async function ContactFormSection() {
         </div>
 
         {/* Right — Contact form */}
-        <ContactForm
-  enabled={
-    process.env.CONTACT_FORM_ENABLED === "true"
-  }
+<ContactForm
+  enabled={isContactFormEnabled}
+  mode={isMailto ? "mailto" : "smtp"}
 />
       </div>
     </section>

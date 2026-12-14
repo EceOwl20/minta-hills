@@ -12,6 +12,7 @@ import {
 
 type Props = {
   enabled: boolean;
+  mode?: "smtp" | "mailto";
 };
 
 type ContactField =
@@ -28,6 +29,7 @@ type FieldErrors = Partial<
 type FormStatus =
   | "idle"
   | "success"
+  | "mailto"
   | "validation"
   | "general"
   | "rateLimit"
@@ -76,8 +78,11 @@ const inputClassName = `
 
 export default function ContactForm({
   enabled,
+  mode = "smtp",
 }: Props) {
   const t = useTranslations("ContactPage.form");
+
+  const isMailto = mode === "mailto";
 
   const [isSubmitting, setIsSubmitting] =
     useState(false);
@@ -132,111 +137,170 @@ export default function ContactForm({
     setStatus("idle");
   }
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
+async function handleSubmit(
+  event: FormEvent<HTMLFormElement>
+) {
+  event.preventDefault();
 
-    if (!enabled || submittingRef.current) {
-      return;
-    }
+  if (!enabled || submittingRef.current) {
+    return;
+  }
 
-    const form = event.currentTarget;
+  const form = event.currentTarget;
+  const formData = new FormData(form);
 
-    const formData = new FormData(form);
+  const payload = {
+    name: String(formData.get("name") ?? ""),
+    email: String(formData.get("email") ?? ""),
+    phone: String(formData.get("phone") ?? ""),
+    subject: String(formData.get("subject") ?? ""),
+    message: String(formData.get("message") ?? ""),
+    website: String(formData.get("website") ?? ""),
+  };
 
-    const payload = {
-      name: String(
-        formData.get("name") ?? ""
-      ),
-
-      email: String(
-        formData.get("email") ?? ""
-      ),
-
-      phone: String(
-        formData.get("phone") ?? ""
-      ),
-
-      subject: String(
-        formData.get("subject") ?? ""
-      ),
-
-      message: String(
-        formData.get("message") ?? ""
-      ),
-
-      website: String(
-        formData.get("website") ?? ""
-      ),
-    };
-
-    submittingRef.current = true;
-
-    setIsSubmitting(true);
+  // 01 — Mailto delivery
+  if (isMailto) {
     setStatus("idle");
     setErrors({});
 
+    // Honeypot verification
+    if (payload.website !== "") {
+      setStatus("general");
+      return;
+    }
+
+    const subjectKey = contactSubjects.find(
+      (subject) => subject === payload.subject
+    );
+
+    const fieldErrors: FieldErrors = {};
+
+    if (!payload.name.trim()) {
+      fieldErrors.name = true;
+    }
+
+    if (!payload.email.trim()) {
+      fieldErrors.email = true;
+    }
+
+    if (!payload.message.trim()) {
+      fieldErrors.message = true;
+    }
+
+    if (!subjectKey) {
+      fieldErrors.subject = true;
+    }
+
+    if (
+      Object.keys(fieldErrors).length > 0 ||
+      !subjectKey
+    ) {
+      setErrors(fieldErrors);
+      setStatus("validation");
+      return;
+    }
+
     try {
-      const response = await fetch(
-        "/api/contact",
-        {
-          method: "POST",
+      const recipient = "info@mintahills.com";
 
-          headers: {
-            "Content-Type": "application/json",
-          },
-
-          body: JSON.stringify(payload),
-
-          credentials: "same-origin",
-          cache: "no-store",
-        }
+      const translatedSubject = t(
+        `subjects.${subjectKey}`
       );
 
-      const result =
-        (await response.json()) as ContactApiResponse;
+      const subject = `Minta Hills - ${translatedSubject}`;
 
-      if (
-        response.ok &&
-        result.ok === true
-      ) {
-        setStatus("success");
-        form.reset();
+      const body = [
+        `${t("fields.name")}: ${payload.name.trim()}`,
+        `${t("fields.email")}: ${payload.email.trim()}`,
+        `${t("fields.phone")}: ${payload.phone.trim() || "-"}`,
+        `${t("fields.subject")}: ${translatedSubject}`,
+        "",
+        `${t("fields.message")}:`,
+        payload.message.trim(),
+      ]
+        .join("\r\n")
+        .replace(/\r\n|\r|\n/g, "\r\n");
 
-        return;
-      }
+      const mailtoUrl =
+        `mailto:${recipient}` +
+        `?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
 
-      if (
-        response.status === 422 &&
-        result.code === "validation"
-      ) {
-        setErrors(result.errors ?? {});
-        setStatus("validation");
+      window.location.href = mailtoUrl;
 
-        return;
-      }
-
-      if (response.status === 429) {
-        setStatus("rateLimit");
-
-        return;
-      }
-
-      if (response.status === 503) {
-        setStatus("unavailable");
-
-        return;
-      }
-
-      setStatus("general");
+      setStatus("mailto");
     } catch {
       setStatus("general");
-    } finally {
-      submittingRef.current = false;
-      setIsSubmitting(false);
     }
+
+    return;
   }
+
+  // 02 — SMTP delivery
+  submittingRef.current = true;
+
+  setIsSubmitting(true);
+  setStatus("idle");
+  setErrors({});
+
+  try {
+    const response = await fetch(
+      "/api/contact",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(payload),
+
+        credentials: "same-origin",
+        cache: "no-store",
+      }
+    );
+
+    const result =
+      (await response.json()) as ContactApiResponse;
+
+    if (
+      response.ok &&
+      result.ok === true
+    ) {
+      setStatus("success");
+      form.reset();
+
+      return;
+    }
+
+    if (
+      response.status === 422 &&
+      result.code === "validation"
+    ) {
+      setErrors(result.errors ?? {});
+      setStatus("validation");
+
+      return;
+    }
+
+    if (response.status === 429) {
+      setStatus("rateLimit");
+      return;
+    }
+
+    if (response.status === 503) {
+      setStatus("unavailable");
+      return;
+    }
+
+    setStatus("general");
+  } catch {
+    setStatus("general");
+  } finally {
+    submittingRef.current = false;
+    setIsSubmitting(false);
+  }
+}
 
   return (
     <form
@@ -483,9 +547,11 @@ export default function ContactForm({
             motion-reduce:transition-none
           "
         >
-          {isSubmitting
-            ? t("sending")
-            : t("submit")}
+         {isSubmitting
+  ? t("sending")
+  : isMailto
+    ? t("mailtoSubmit")
+    : t("submit")}
 
           {isSubmitting ? (
             <span
@@ -521,21 +587,23 @@ export default function ContactForm({
         </button>
       </div>
 
-      {/* Form note */}
-      <p
-        id="contactFormNote"
-        className="
-          font-sans text-[12px]
-          leading-[1.7]
-          text-text-body
+{/* Form note */}
+<p
+  id="contactFormNote"
+  className="
+    font-sans text-[12px]
+    leading-[1.7]
+    text-text-body
 
-          sm:col-span-2
-        "
-      >
-        {enabled
-          ? t("note")
-          : t("unavailable")}
-      </p>
+    sm:col-span-2
+  "
+>
+  {!enabled
+    ? t("unavailable")
+    : isMailto
+      ? t("mailtoNote")
+      : t("note")}
+</p>
 
       {/* Form status */}
       <div
@@ -549,6 +617,12 @@ export default function ContactForm({
             {t("success")}
           </p>
         )}
+
+        {status === "mailto" && (
+  <p className="font-sans text-sm text-text-body">
+    {t("mailtoOpened")}
+  </p>
+)}
 
         {(status === "general" ||
           status === "validation") && (

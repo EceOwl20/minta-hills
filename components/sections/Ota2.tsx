@@ -47,7 +47,7 @@ export default async function                              Ota2({
     >
       <div className="mx-auto grid max-w-[1800px] lg:grid-cols-[0.78fr_1.22fr]">
         <div className="flex items-center bg-brand-charcoal px-5 py-16 text-brand-dark md:px-[10%] md:py-20 lg:px-[12%] xl:py-24">
-          <div className="max-w-[560px]">
+          <div className="max-w-[560px] items-center md:items-start text-center md:text-start justify-center md:justify-start">
             <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-text-label text-white">
               {t("eyebrow")}
             </p>
