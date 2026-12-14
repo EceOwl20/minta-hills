@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { buildReservationUrl } from "@/lib/reservation";
 import { hasCookieConsent } from "@/lib/cookieConsent";
-import { pushGoogleTagManagerEvent } from "@/lib/googleTagManager";
+import { pushGoogleTagManagerEvent, trackBookingClick } from "@/lib/googleTagManager";
 
 const MIN_ADULTS = 1;
 const MAX_GUESTS = 6;
@@ -87,31 +87,29 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
 
     setError("");
 
-if (
-  landingGroup &&
-  hasCookieConsent("analytics")
-) {
-  const eventName = contactHref
-    ? landingGroup === 1
-      ? "pool_heating_enquiry_click"
-      : landingGroup === 2
-        ? "pool_villa_enquiry_click"
-        : landingGroup === 22
-          ? "countryside_villa_enquiry_click"
-          : landingGroup === 23
-            ? "capacity_enquiry_click"
-            : "availability_contact_click"
-    : "booking_click";
+    if (!contactHref) {
+      trackBookingClick(locale, "reservation_widget", landingGroup);
+    } else if (landingGroup && hasCookieConsent("analytics")) {
+      const eventName =
+        landingGroup === 1
+          ? "pool_heating_enquiry_click"
+          : landingGroup === 2
+            ? "pool_villa_enquiry_click"
+            : landingGroup === 22
+              ? "countryside_villa_enquiry_click"
+              : landingGroup === 23
+                ? "capacity_enquiry_click"
+                : "availability_contact_click";
 
-  pushGoogleTagManagerEvent({
-    event: eventName,
-    landing_group: landingGroup,
-    language: locale,
-    ad_group_id: String(landingGroup).padStart(2, "0"),
-    page_language: locale,
-    cta_position: "reservation_widget",
-  });
-}
+      pushGoogleTagManagerEvent({
+        event: eventName,
+        landing_group: landingGroup,
+        language: locale,
+        ad_group_id: String(landingGroup).padStart(2, "0"),
+        page_language: locale,
+        cta_position: "reservation_widget",
+      });
+    }
 
     if (contactHref) {
       const contactUrl = new URL(contactHref, window.location.origin);

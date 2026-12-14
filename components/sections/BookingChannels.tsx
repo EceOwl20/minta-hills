@@ -1,3 +1,4 @@
+import BookingLink from "@/components/common/BookingLink";
 import Image from "next/image";
 
 import { hasLocale } from "next-intl";
@@ -196,7 +197,8 @@ const channels = bookingChannels.filter(
               </p>
             </div>
 
-            <a
+            <BookingLink
+              position="booking_channels_primary"
               href={reservationHref}
               target="_blank"
               rel="noopener noreferrer"
@@ -238,7 +240,7 @@ const channels = bookingChannels.filter(
               >
                 <path d="M6 18 18 6M7 6h11v11" />
               </svg>
-            </a>
+            </BookingLink>
           </div>
         )} */}
 
@@ -437,7 +439,8 @@ const channels = bookingChannels.filter(
               {t("directBookingNote")}
             </p>
 
-            <a
+            <BookingLink
+              position="booking_channels_secondary"
               href={reservationHref}
               target="_blank"
               rel="noopener noreferrer"
@@ -468,7 +471,7 @@ const channels = bookingChannels.filter(
               >
                 <path d="M6 18 18 6M7 6h11v11" />
               </svg>
-            </a>
+            </BookingLink>
           </div>
         )}
       </div>

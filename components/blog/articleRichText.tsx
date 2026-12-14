@@ -1,3 +1,4 @@
+import BookingLink from "@/components/common/BookingLink";
 import "server-only";
 
 import type { ReactNode } from "react";
@@ -103,12 +104,13 @@ export function createArticleRichText(
       pageLink("/gallery", chunks),
 
     reservation: (chunks: ReactNode) => (
-      <a
+      <BookingLink
+        position="article_inline"
         href={getReservationUrl(locale)}
         className={linkClassName}
       >
         {chunks}
-      </a>
+      </BookingLink>
     ),
 
     strong: (chunks: ReactNode) => (

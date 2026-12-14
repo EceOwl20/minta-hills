@@ -1,4 +1,5 @@
 "use client";
+import BookingLink from "@/components/common/BookingLink";
 import { useTranslations } from "next-intl";
 
 import {
@@ -566,7 +567,8 @@ useEffect(() => {
             "
           >
             {/* Rates and availability */}
-            <a
+            <BookingLink
+              position="assistant"
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -578,7 +580,7 @@ useEffect(() => {
               />
 
               {copy.booking}
-            </a>
+            </BookingLink>
 
             {/* Explore villas */}
             <Link

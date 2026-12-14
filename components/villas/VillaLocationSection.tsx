@@ -1,3 +1,4 @@
+import BookingLink from "@/components/common/BookingLink";
 import { hasLocale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -273,7 +274,8 @@ export default async function VillaLocationSection({
           </p>
 
           {bookingUrl ? (
-            <a
+            <BookingLink
+              position="villa_location"
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -285,7 +287,7 @@ export default async function VillaLocationSection({
                 aria-hidden="true"
                 className="size-4"
               />
-            </a>
+            </BookingLink>
           ) : (
             <Link
               href="/contact"

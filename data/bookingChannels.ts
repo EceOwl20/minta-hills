@@ -83,7 +83,7 @@ export const bookingChannels: readonly BookingChannel[] = [
   id: "emergingTravel",
   name: "Emerging Travel",
   logo: "/images/partners/emerging-travel.svg",
-  href: "",
+  href: "https://ostrovok.ru/hotel/turkey/kemer/mid13124603/minta_hills_villas_kemer_villa/",
   enabled: true,
 },
 
@@ -120,7 +120,7 @@ export const bookingChannels: readonly BookingChannel[] = [
   id: "tatilox",
   name: "Tatilox",
   logo: "/images/partners/tatilox.svg",
-  href: "",
+  href: "https://www.tatilox.com/tesis-detayi/kod-0754-antalya-kemer-ortak-havuzlu-luks-villa/",
   enabled: true,
 },
 ];

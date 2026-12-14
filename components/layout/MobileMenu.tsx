@@ -1,5 +1,6 @@
 "use client";
 
+import BookingLink from "@/components/common/BookingLink";
 import { useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 
@@ -220,14 +221,15 @@ export default function MobileMenu({
             {siteConfig.phone.display}
           </a>
 
-           <a
+           <BookingLink
+    position="mobile_menu"
     href={reservationHref}
     target="_blank"
     rel="noopener noreferrer"
     onClick={onClose}
   >
     {labels.reservation}
-  </a>
+  </BookingLink>
         </div>
       </div>
     </dialog>

@@ -1,5 +1,6 @@
 "use client";
 
+import BookingLink from "@/components/common/BookingLink";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -230,7 +231,8 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
     </div>
 
     {/* Reservation */}
-    <a
+    <BookingLink
+      position="header"
       href={reservationHref}
       target="_blank"
       rel="noopener noreferrer"
@@ -282,7 +284,7 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
       <span className="hidden min-[360px]:inline">
         {labels.reservation}
       </span>
-    </a>
+    </BookingLink>
   </div>
 
   {/* Mobile menu toggle */}
