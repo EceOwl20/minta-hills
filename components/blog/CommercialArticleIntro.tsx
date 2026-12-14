@@ -4,6 +4,7 @@ import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaR
 import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
+import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 
 import type {
   BlogLocale,
@@ -16,6 +17,12 @@ const actionClassName =
   "mt-6 inline-flex min-h-12 items-center justify-center border border-[#1a1a19] px-7 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1a1a19] transition-colors hover:bg-[#1a1a19] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a1a19] motion-reduce:transition-none sm:text-[11px]";
 
 const commercialArticleIntros = {
+  poolVilla: {
+    content: commercialPoolVilla,
+    eventName: "pool_villa_enquiry_click",
+    landingGroup: 2,
+  },
+
   heatedPoolVilla: {
     content: commercialHeatedPoolVilla,
     eventName: "pool_heating_enquiry_click",
@@ -69,8 +76,9 @@ const commercialArticleIntros = {
       | "availability_contact_click"
       | "capacity_enquiry_click"
       | "countryside_villa_enquiry_click"
-      | "pool_heating_enquiry_click";
-    landingGroup: 1 | 22 | 23 | 24 | 25 | 26;
+      | "pool_heating_enquiry_click"
+      | "pool_villa_enquiry_click";
+    landingGroup: 1 | 2 | 22 | 23 | 24 | 25 | 26;
   }
 >;
 

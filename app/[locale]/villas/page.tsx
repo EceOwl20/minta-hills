@@ -18,12 +18,13 @@ import ClosingSection from "@/components/sections/ClosingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
 import VillaGuidesSection from "@/components/villas/VillaGuidesSection";
-import type { BlogLocale } from "@/data/blog";
+import type { BlogLocale, BlogPostId } from "@/data/blog";
 import { getBlogPostSummaries } from "@/lib/blog";
 import VillaLocationSection from "@/components/villas/VillaLocationSection";
 import { createPageMetadata } from "@/lib/metadata";
 
-const villaGuidePostIds = new Set<string>([
+const villaGuidePostIds = new Set<BlogPostId>([
+ "poolVilla",
   "heatedPoolVilla",
   "modernCountrysideVilla",
   "mintaHillsVillas",

@@ -115,7 +115,11 @@
   "platforms": "Buchungs- und Bewertungsplattformen",
   "footerMenu": "Fußzeilenmenü",
   "instagram": "Besuchen Sie unsere Instagram-Seite",
-  "whatsapp": "Kontaktieren Sie uns über WhatsApp"
+  "whatsapp": "Kontaktieren Sie uns über WhatsApp",
+  "showMoreBlogs": "Mehr anzeigen ({count})",
+"showLessBlogs": "Weniger anzeigen",
+"additionalBlogs": "Weitere Blogbeiträge",
+"allBlogs": "Alle Blogbeiträge ansehen"
 },
 
 "HighlightsSection": {
@@ -926,6 +930,11 @@
 },
 
 "BlogPosts": {
+  "poolVilla": {
+  "title": "Villa in Kemer mit Pool | Ein eigenes Haus im Orangengarten",
+  "excerpt": "Eigenes Haus mit drei Schlafzimmern und Gemeinschaftspool in Kemer. Entdecken Sie die Villen für bis zu sechs Gäste und fragen Sie Ihre Urlaubswoche an.",
+  "imageAlt": "Gemeinschaftspool und umliegende Villen bei Minta Hills"
+},
   "modernCountrysideVilla": {
     "title": "Villa in Kemer mieten – modern wohnen mitten im Orangengarten",
     "excerpt": "Moderne Villen im Orangengarten von Kemer entdecken. Sehen Sie Wohnräume, Balkone und die Lage am Beygebirge und fragen Sie Ihre Reisedaten an.",

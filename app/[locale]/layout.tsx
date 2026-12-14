@@ -80,10 +80,10 @@ export default async function LocaleLayout({
           <CookieConsent />
           <GoogleTagManager />
          <MintaHillsAssistant
-  key={locale}
-  locale={locale}
-  bookingUrl="https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
-/>
+            key={locale}
+            locale={locale}
+            bookingUrl="https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+          />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "poolVilla"
   | "heatedPoolVilla"
   | "modernCountrysideVilla"
   | "villaCapacity"
@@ -18,6 +19,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "poolVilla"
   | "heatedPoolVilla"
   | "modernCountrysideVilla"
   | "villaCapacity"
@@ -36,6 +38,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+    id: "poolVilla",
+    slugs: {
+      tr: "kemer-havuzlu-villa",
+      en: "kemer-villas-with-pool",
+      de: "villa-mit-pool-in-kemer",
+      ru: "villa-s-basseynom-v-kemere",
+    },
+    image: "/images/exteriors/pool-2.jpg",
+    publishedAt: "2026-12-14",
+    status: "published",
+  },
   {
     id: "heatedPoolVilla",
     slugs: {

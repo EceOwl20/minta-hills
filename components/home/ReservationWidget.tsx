@@ -87,29 +87,31 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
 
     setError("");
 
-    if (
-      landingGroup &&
-      hasCookieConsent("analytics")
-    ) {
-      const eventName = contactHref
-        ? landingGroup === 1
-          ? "pool_heating_enquiry_click"
-          : landingGroup === 22
-            ? "countryside_villa_enquiry_click"
-            : landingGroup === 23
-              ? "capacity_enquiry_click"
-              : "availability_contact_click"
-        : "booking_click";
+if (
+  landingGroup &&
+  hasCookieConsent("analytics")
+) {
+  const eventName = contactHref
+    ? landingGroup === 1
+      ? "pool_heating_enquiry_click"
+      : landingGroup === 2
+        ? "pool_villa_enquiry_click"
+        : landingGroup === 22
+          ? "countryside_villa_enquiry_click"
+          : landingGroup === 23
+            ? "capacity_enquiry_click"
+            : "availability_contact_click"
+    : "booking_click";
 
-      pushGoogleTagManagerEvent({
-        event: eventName,
-        landing_group: landingGroup,
-        language: locale,
-        ad_group_id: String(landingGroup).padStart(2, "0"),
-        page_language: locale,
-        cta_position: "reservation_widget",
-      });
-    }
+  pushGoogleTagManagerEvent({
+    event: eventName,
+    landing_group: landingGroup,
+    language: locale,
+    ad_group_id: String(landingGroup).padStart(2, "0"),
+    page_language: locale,
+    cta_position: "reservation_widget",
+  });
+}
 
     if (contactHref) {
       const contactUrl = new URL(contactHref, window.location.origin);

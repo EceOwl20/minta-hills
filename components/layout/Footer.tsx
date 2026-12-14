@@ -42,6 +42,17 @@ export default async function Footer() {
       slug: post.slugs[locale],
     }));
 
+    const visibleBlogCount = 3;
+
+const visibleBlogLinks = blogLinks.slice(
+  0,
+  visibleBlogCount
+);
+
+const remainingBlogLinks = blogLinks.slice(
+  visibleBlogCount
+);
+
   const year = new Date().getFullYear();
 
   return (
@@ -349,11 +360,11 @@ export default async function Footer() {
               </a>
 
             </div>
-            {/* Blog navigation */}
+{/* Blog navigation */}
 {blogNavigationItem && (
   <nav
     aria-label={tNav(blogNavigationItem.key)}
-    className="mt-7 w-full min-w-0 items-center md:items-start text-center md:text-start"
+    className="mt-7 w-full min-w-0 text-center md:text-start"
   >
     <ul>
       <li>
@@ -363,7 +374,7 @@ export default async function Footer() {
             text-[12px] font-medium
             leading-relaxed text-white/85
             transition-colors duration-200
-            hover:text-white 
+            hover:text-white
           "
         >
           {tNav(blogNavigationItem.key)}
@@ -373,10 +384,11 @@ export default async function Footer() {
           <ul
             className="
               mt-3 flex flex-col gap-2.5
-              md:border-l md:border-white/20 pl-3
+              md:border-l md:border-white/20 md:pl-3
             "
           >
-            {blogLinks.map((blog) => (
+            {/* First three blogs */}
+            {visibleBlogLinks.map((blog) => (
               <li key={blog.id} className="min-w-0">
                 <Link
                   href={{
@@ -397,6 +409,128 @@ export default async function Footer() {
                 </Link>
               </li>
             ))}
+
+            {/* Expandable blog links */}
+            {remainingBlogLinks.length > 0 && (
+              <li className="min-w-0">
+                <details className="group">
+                  <summary
+                    className="
+                      flex min-h-9 cursor-pointer
+                      list-none items-center
+                      justify-center gap-2
+                      text-[11px] font-medium
+                      text-white/75
+                      transition-colors duration-200
+                      hover:text-white
+                      focus-visible:outline-1
+                      focus-visible:outline-offset-4
+                      focus-visible:outline-white
+                      md:justify-start
+                      [&::-webkit-details-marker]:hidden
+                    "
+                  >
+                    <span className="group-open:hidden">
+                      {t("showMoreBlogs", {
+                        count: remainingBlogLinks.length,
+                      })}
+                    </span>
+
+                    <span className="hidden group-open:inline">
+                      {t("showLessBlogs")}
+                    </span>
+
+                    <svg
+                      width={13}
+                      height={13}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="
+                        shrink-0 transition-transform
+                        duration-300 group-open:rotate-180
+                        motion-reduce:transition-none
+                      "
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+
+                  <div
+                    role="region"
+                    aria-label={t("additionalBlogs")}
+                    tabIndex={0}
+                    className="
+                      mt-2 max-h-[160px]
+                      overflow-y-auto overscroll-contain
+                      pr-2
+                      [scrollbar-width:thin]
+                      [scrollbar-color:#555_transparent]
+                      focus-visible:outline-1
+                      focus-visible:outline-white/50
+                    "
+                  >
+                    <ul className="flex flex-col gap-2.5">
+                      {remainingBlogLinks.map((blog) => (
+                        <li
+                          key={blog.id}
+                          className="min-w-0"
+                        >
+                          <Link
+                            href={{
+                              pathname: "/blog/[slug]",
+                              params: {
+                                slug: blog.slug,
+                              },
+                            }}
+                            className="
+                              block break-words
+                              text-[11.5px] font-light
+                              leading-relaxed text-white/65
+                              transition-colors duration-200
+                              hover:text-white
+                            "
+                          >
+                            {blog.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              </li>
+            )}
+
+            {/* All blog posts */}
+            <li className="mt-1 border-t border-white/10 pt-3">
+              <Link
+                href="/blog"
+                className="
+                  group inline-flex items-center gap-2
+                  text-[11px] font-medium text-white/85
+                  transition-colors duration-200
+                  hover:text-white
+                "
+              >
+                {t("allBlogs")}
+
+                <span
+                  aria-hidden="true"
+                  className="
+                    transition-transform duration-200
+                    group-hover:translate-x-0.5
+                    group-hover:-translate-y-0.5
+                    motion-reduce:transform-none
+                  "
+                >
+                  ↗
+                </span>
+              </Link>
+            </li>
           </ul>
         )}
       </li>

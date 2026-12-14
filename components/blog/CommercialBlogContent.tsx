@@ -16,8 +16,17 @@ import type { BlogLocale, BlogPostId } from "@/data/blog";
 import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 import CommercialArticleNavigation from "@/components/blog/CommercialArticleNavigation";
+import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 
 const commercialArticles = {
+  poolVilla: {
+    content: commercialPoolVilla,
+    landingGroup: 2,
+    eventName: "pool_villa_enquiry_click",
+    faqId: "pool-villa-blog-faq-heading",
+    useContact: true,
+  },
+
   heatedPoolVilla: {
     content: commercialHeatedPoolVilla,
     landingGroup: 1,
@@ -25,6 +34,7 @@ const commercialArticles = {
     faqId: "heated-pool-blog-faq-heading",
     useContact: true,
   },
+
   modernCountrysideVilla: {
     content: commercialModernCountrysideVilla,
     landingGroup: 22,
@@ -32,6 +42,7 @@ const commercialArticles = {
     faqId: "modern-countryside-villa-blog-faq-heading",
     useContact: true,
   },
+
   villaCapacity: {
     content: commercialVillaCapacity,
     landingGroup: 23,

@@ -116,7 +116,11 @@
   "platforms": "Booking and review platforms",
   "footerMenu": "Footer menu",
   "instagram": "Visit our Instagram page",
-  "whatsapp": "Contact us on WhatsApp"
+  "whatsapp": "Contact us on WhatsApp",
+  "showMoreBlogs": "Show more ({count})",
+"showLessBlogs": "Show less",
+"additionalBlogs": "More blog articles",
+"allBlogs": "View all blogs"
 },
 
 "HighlightsSection": {
@@ -926,6 +930,11 @@
 },
 
 "BlogPosts": {
+  "poolVilla": {
+  "title": "Kemer Villa Holidays | A House of Your Own with a Shared Pool",
+  "excerpt": "Rent a three-bedroom villa in Kemer with a shared outdoor pool, garden setting and room for six. Explore the layout and enquire about availability for your dates.",
+  "imageAlt": "Shared swimming pool and surrounding villas at Minta Hills"
+},
   "modernCountrysideVilla": {
     "title": "Kemer Villa Guide | Modern Countryside Homes in an Orange Grove",
     "excerpt": "Explore modern villas in an orange grove near Kemer. See the open-plan interiors, garden setting and Bey Mountain outlook, then enquire about your dates.",

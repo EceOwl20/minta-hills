@@ -115,7 +115,11 @@
   "platforms": "Rezervasyon ve değerlendirme platformları",
   "footerMenu": "Alt menü",
   "instagram": "Instagram sayfamızı ziyaret edin",
-  "whatsapp": "WhatsApp üzerinden iletişime geçin"
+  "whatsapp": "WhatsApp üzerinden iletişime geçin",
+  "showMoreBlogs": "Daha fazla göster ({count})",
+"showLessBlogs": "Daha az göster",
+"additionalBlogs": "Diğer blog yazıları",
+"allBlogs": "Tüm blogları gör"
 },
 
 "HighlightsSection": {
@@ -925,6 +929,11 @@
 },
 
 "BlogPosts": {
+  "poolVilla": {
+  "title": "Kemer Villa Rehberi | Ortak Havuzlu Kiralık Villalar",
+  "excerpt": "Kemer Arslanbucak’ta ortak açık havuzlu, üç yatak odalı villaları keşfedin. Aile, hafta sonu ve haftalık konaklama için tarihlerinize uygun evi ve fiyatı sorun.",
+  "imageAlt": "Minta Hills’te ortak yüzme havuzu ve çevresindeki villalar"
+},
   "modernCountrysideVilla": {
     "title": "Kemer Villa Rehberi | Portakal Bahçesinde Modern Kır Villaları",
     "excerpt": "Kemer Arslanbucak’ta portakal bahçesindeki modern villaları keşfedin. Ev planını, balkonları ve Beydağları manzarasını inceleyip tarihleriniz için bilgi alın.",

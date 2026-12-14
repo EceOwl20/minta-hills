@@ -15,10 +15,15 @@ export default async function VillaGuidesSection({ posts }: Props) {
     getTranslations("BlogPage"),
   ]);
 
-  const gridColumns =
-  posts.length === 4
-    ? "xl:grid-cols-4"
-    : "xl:grid-cols-3";
+const useFourColumns =
+  posts.length === 4 || posts.length >= 7;
+
+const gridColumns = useFourColumns
+  ? "xl:grid-cols-8"
+  : "xl:grid-cols-6";
+
+const desktopColumns = useFourColumns ? 4 : 3;
+const remainingPosts = posts.length % desktopColumns;
 
   return (
     <section
@@ -43,10 +48,30 @@ export default async function VillaGuidesSection({ posts }: Props) {
           </p>
         </div>
 
-       <div className={`mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:mt-16 ${gridColumns}`}
+       <div
+  className={`mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:mt-16 ${gridColumns}`}
 >
-          {posts.map((post) => (
-            <article key={post.id} className="min-w-0 bg-white">
+  {posts.map((post, index) => (
+    <article
+      key={post.id}
+      className={`min-w-0 bg-white xl:col-span-2 ${
+        index === posts.length - remainingPosts
+          ? useFourColumns
+            ? remainingPosts === 1
+              ? "xl:col-start-4"
+              : remainingPosts === 2
+                ? "xl:col-start-3"
+                : remainingPosts === 3
+                  ? "xl:col-start-2"
+                  : ""
+            : remainingPosts === 1
+              ? "xl:col-start-3"
+              : remainingPosts === 2
+                ? "xl:col-start-2"
+                : ""
+          : ""
+      }`}
+    >
               <Link
                 href={{
                   pathname: "/blog/[slug]",
@@ -59,16 +84,16 @@ export default async function VillaGuidesSection({ posts }: Props) {
                     src={post.image}
                     alt={post.imageAlt}
                     fill
-                   sizes={`(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 43vw, ${
-  posts.length === 4 ? "21vw" : "28vw"
+                  sizes={`(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 43vw, ${
+  useFourColumns ? "21vw" : "28vw"
 }`}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
 
-               <div
+<div
   className={`flex flex-col justify-center p-7 md:p-8 ${
-    posts.length === 4 ? "xl:p-6" : "xl:p-10"
+    useFourColumns ? "xl:p-6" : "xl:p-10"
   }`}
 >
                   <h3 className="font-sans text-[clamp(20px,2vw,24px)] font-normal leading-[1.15] tracking-[0.02em] text-brand-dark">
