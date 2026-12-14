@@ -147,6 +147,101 @@ const channels = bookingChannels.filter(
           )}
         </div>
 
+        {/* Direct booking notice for guests accessing the site from Türkiye */}
+        {/* {showDirectBooking && (
+          <div
+            className={`
+              mx-auto mt-8 grid max-w-[1080px]
+              gap-6 border px-6 py-7
+              md:mt-10 md:grid-cols-[minmax(0,1fr)_auto]
+              md:items-center md:px-9 md:py-8
+
+              ${
+                isDark
+                  ? "border-white/20 bg-white/8"
+                  : "border-black/10 bg-[#f2f0eb]"
+              }
+            `}
+          >
+            <div className="min-w-0">
+              <p
+                className={`
+                  text-[10px] font-semibold uppercase
+                  tracking-[0.2em]
+
+                  ${isDark ? "text-white/60" : "text-text-label"}
+                `}
+              >
+                {t("directBookingEyebrow")}
+              </p>
+
+              <h3
+                className="
+                  mt-3 font-serif text-[clamp(27px,3vw,38px)]
+                  font-normal leading-[1.08] tracking-[-0.02em]
+                "
+              >
+                {t("directBookingTitle")}
+              </h3>
+
+              <p
+                className={`
+                  mt-3 max-w-[700px] text-[13px]
+                  font-light leading-[1.8] md:text-[14px]
+
+                  ${isDark ? "text-white/65" : "text-text-body"}
+                `}
+              >
+                {t("directBookingDescription")}
+              </p>
+            </div>
+
+            <a
+              href={reservationHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`
+                group inline-flex min-h-12 w-full
+                items-center justify-between gap-5
+                rounded-full px-6 py-3
+                text-[10px] font-semibold uppercase
+                tracking-[0.12em]
+                transition-colors duration-200
+                focus-visible:outline-2 focus-visible:outline-offset-4
+                motion-reduce:transition-none
+                md:w-auto md:min-w-[250px]
+
+                ${
+                  isDark
+                    ? "bg-white text-brand-dark hover:bg-white/80"
+                    : "bg-brand-charcoal text-white hover:bg-black/75"
+                }
+              `}
+            >
+              {t("directBookingCta")}
+
+              <svg
+                width={16}
+                height={16}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="
+                  shrink-0 transition-transform duration-200
+                  group-hover:translate-x-0.5 group-hover:-translate-y-0.5
+                  motion-reduce:transform-none motion-reduce:transition-none
+                "
+              >
+                <path d="M6 18 18 6M7 6h11v11" />
+              </svg>
+            </a>
+          </div>
+        )} */}
+
      {/* Booking and travel platforms */}
 <BookingChannelsSlider
   isDark={isDark}
@@ -316,7 +411,7 @@ const channels = bookingChannels.filter(
   })}
 </BookingChannelsSlider>
 
-        {/* Direct booking */}
+ {/* Direct booking */}
         {showDirectBooking && (
           <div
             className="
