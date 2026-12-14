@@ -101,8 +101,9 @@ export default async function ReviewCTA() {
         >
           {channels.map((channel) => {
             const href =
-              channel.localizedUrls?.[locale] ??
-              channel.href;
+              channel.localizedReviewUrls?.[locale] ??
+              channel.reviewHref ??
+              "";
 
             const logo = (
               <div

@@ -100,8 +100,9 @@ export default async function ReviewCTA2() {
         >
           {channels.map((channel, index) => {
             const href =
-              channel.localizedUrls?.[locale] ??
-              channel.href;
+              channel.localizedReviewUrls?.[locale] ??
+              channel.reviewHref ??
+              "";
             const content = (
               <>
                 <span

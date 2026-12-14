@@ -8,6 +8,8 @@ export type BookingChannel = {
   logo: string;
   href: string;
   localizedUrls?: Partial<Record<Locale, string>>;
+  reviewHref?: string;
+  localizedReviewUrls?: Partial<Record<Locale, string>>;
   enabled: boolean;
 };
 
@@ -17,7 +19,8 @@ export const bookingChannels: readonly BookingChannel[] = [
   id: "airbnb",
   name: "Airbnb",
   logo: "/images/partners/airbnb.svg",
-  href: "https://www.airbnb.com.tr/rooms/1169607738161973766?adults=1&s=67&unique_share_id=dddaf6f9-664d-4c7e-b036-e33fc01c3940",
+  href: "https://www.airbnb.com.tr/rooms/1169607738161973766",
+  reviewHref: "https://www.airbnb.com.tr/rooms/1169607738161973766",
   enabled: true,
 },
 
@@ -28,7 +31,17 @@ export const bookingChannels: readonly BookingChannel[] = [
     href: "https://www.booking.com/hotel/tr/minta-hills.html",
 
     localizedUrls: {
+      tr: "https://www.booking.com/hotel/tr/minta-hills.tr.html",
       en: "https://www.booking.com/hotel/tr/minta-hills.en-gb.html",
+      de: "https://www.booking.com/hotel/tr/minta-hills.de.html",
+      ru: "https://www.booking.com/hotel/tr/minta-hills.ru.html",
+    },
+    reviewHref: "https://www.booking.com/hotel/tr/minta-hills.html",
+    localizedReviewUrls: {
+      tr: "https://www.booking.com/hotel/tr/minta-hills.tr.html",
+      en: "https://www.booking.com/hotel/tr/minta-hills.en-gb.html",
+      de: "https://www.booking.com/hotel/tr/minta-hills.de.html",
+      ru: "https://www.booking.com/hotel/tr/minta-hills.ru.html",
     },
     enabled: true,
   },
@@ -37,7 +50,8 @@ export const bookingChannels: readonly BookingChannel[] = [
     id: "expedia",
     name: "Expedia",
     logo: "/images/partners/expedia.svg",
-    href: "https://expe.onelink.me/hnLd/d7oayiio",
+    href: "https://www.expedia.com/Kemer-Hotels-Minta-Hills-Villas-Kemer.h106692426.Hotel-Information",
+    reviewHref: "https://www.expedia.com/Kemer-Hotels-Minta-Hills-Villas-Kemer.h106692426.Hotel-Information",
     enabled: true,
   },
 
@@ -69,7 +83,7 @@ export const bookingChannels: readonly BookingChannel[] = [
   id: "emergingTravel",
   name: "Emerging Travel",
   logo: "/images/partners/emerging-travel.svg",
-  href: "https://www.emergingtravel.com/",
+  href: "",
   enabled: true,
 },
 
@@ -77,35 +91,36 @@ export const bookingChannels: readonly BookingChannel[] = [
   id: "jollytur",
   name: "Jolly",
   logo: "/images/partners/jollytur.svg",
-  href: "https://www.jollytur.com",
+  href: "",
   enabled: true,
 },
 {
   id: "namilaTour",
   name: "Namila Tour",
   logo: "/images/partners/namila-tour.svg",
-  href: "https://www.namila.com/",
+  href: "",
   enabled: true,
 },
 {
   id: "ratebeds",
   name: "Ratebeds",
   logo: "/images/partners/ratebeds.svg",
-  href: "https://ratebeds.com/",
+  href: "",
   enabled: true,
 },
 {
   id: "tatilbudur",
   name: "TatilBudur",
   logo: "/images/partners/tatilbudur.svg",
-  href: "https://www.tatilbudur.com/minta-hills-villas-kemer?tb_source=1004&gad_source=1&gad_campaignid=12464094414&gbraid=0AAAAADsCO0JKGCJHh_PQ1iLUIXNHLUVdW&gclid=CjwKCAiAoL_YBhAnEiwADSU8EsadNXWD4IxNoNzrzCricP9Lp0heJsL6m7902C08GPh9J4nRsI95wBoCpVIQAvD_BwE",
+  href: "https://www.tatilbudur.com/minta-hills-villas-kemer",
+  reviewHref: "https://www.tatilbudur.com/minta-hills-villas-kemer",
   enabled: true,
 },
 {
   id: "tatilox",
   name: "Tatilox",
   logo: "/images/partners/tatilox.svg",
-  href: "https://www.tatilox.com/",
+  href: "",
   enabled: true,
 },
 ];

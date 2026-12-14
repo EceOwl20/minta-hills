@@ -29,10 +29,9 @@ export default async function ContactFormSection() {
       className="
         bg-brand-mist
         text-brand-dark
-
         py-16
         md:py-20
-        xl:py-[104px]
+        xl:py-[104px] items-center md:items-start text-center md:text-start justify-center md:justify-start
       "
     >
       <div
@@ -40,16 +39,12 @@ export default async function ContactFormSection() {
           mx-auto grid
           w-[calc(100%_-_40px)]
           max-w-[1640px]
-
           grid-cols-1
-          items-start
+          items-center md:items-start
           gap-12
-
           md:w-[85%]
-
           lg:grid-cols-[0.85fr_1.15fr]
           lg:gap-14
-
           xl:gap-[84px]
         "
       >
@@ -59,18 +54,17 @@ export default async function ContactFormSection() {
           <p
             className="
               flex items-center gap-3.5
-
               font-sans text-[11px]
               font-semibold uppercase
               tracking-[0.14em]
-              text-text-label
+              text-text-label justify-center md:justify-start
             "
           >
             <span
               aria-hidden="true"
               className="
                 h-px w-8 shrink-0
-                bg-current
+                bg-current hidden md:flex
               "
             />
 

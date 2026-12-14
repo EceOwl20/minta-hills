@@ -211,7 +211,7 @@ export default function HeroSlider({
               className={`
                 absolute inset-0
                 transition-opacity duration-[900ms]
-                ease-in-out motion-reduce:transition-none
+                ease-in-out motion-reduce:transition-none 
                 ${
                   isActive
                     ? "z-20 opacity-100"

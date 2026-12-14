@@ -53,10 +53,8 @@ export default async function ContactChannels() {
       className="
         grid grid-cols-1
         gap-px
-
         border-b border-black/25
         bg-black/25
-
         sm:grid-cols-2
         lg:grid-cols-4
       "
@@ -70,12 +68,10 @@ export default async function ContactChannels() {
             className="
               flex min-w-0 flex-col
               bg-brand-paper
-
               px-6 py-9
-
               md:px-8 md:py-12
               xl:min-h-[234px]
-              xl:px-9 xl:py-[52px]
+              xl:px-9 xl:py-[52px] items-center text-center justify-center md:items-start md:text-start md:justify-start
             "
           >
             {/* Channel number and label */}
@@ -84,7 +80,7 @@ export default async function ContactChannels() {
                 font-sans
                 text-[11px] font-semibold
                 uppercase tracking-[0.14em]
-                text-text-label
+                text-text-label 
               "
             >
               {channel.number} — {t(`${channel.id}.label`)}
@@ -100,8 +96,7 @@ export default async function ContactChannels() {
                   : undefined
               }
               className="
-                mt-7 self-start
-
+                mt-7 md:self-start
                 font-serif font-medium
                 text-[clamp(22px,1.45vw,28px)]
                 leading-[1.15]

@@ -20,7 +20,7 @@ export default async function  MainBanner() {
       className="
         relative isolate h-svh min-h-[650px]
         overflow-hidden bg-brand-charcoal text-white
-        md:min-h-[720px]
+        md:min-h-[720px] 
       "
     >
       <HeroSlider
@@ -40,7 +40,7 @@ export default async function  MainBanner() {
     md:animate-hero-enter
     motion-reduce:animate-none
     md:bottom-[11%] md:left-[7.5%]
-    md:w-3/4 md:max-w-[820px]
+    md:w-3/4 md:max-w-[820px] items-center md:items-start justify-center md:justify-start text-center md:text-start
   "
 >
         {/* Location */}
@@ -76,9 +76,9 @@ export default async function  MainBanner() {
         {/* Actions and description */}
         <div
           className="
-            mt-[30px] flex flex-col items-start gap-5
+            mt-[30px] flex flex-col gap-5
             md:mt-[42px] md:flex-row
-            md:items-center md:gap-[72px]
+           items-center md:items-start justify-center md:justify-start text-center md:text-start md:gap-[72px] 
           "
         >
           <Link
