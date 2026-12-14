@@ -66,8 +66,10 @@ function ensureGoogleConsentApi(): {
 
   const gtag =
     googleWindow.gtag ??
-    ((...args) => {
-      dataLayer.push(args);
+    (function gtag() {
+      // Google tag commands use the arguments object, not an array.
+      // eslint-disable-next-line prefer-rest-params
+      dataLayer.push(arguments);
     });
 
   googleWindow.gtag = gtag;
@@ -101,9 +103,6 @@ function getConsentSettings(
 }
 
 function pushAnalyticsReady(dataLayer: unknown[]): void {
-  // The published container currently uses this event to start GA4.
-  // It is intentionally separate from Consent Mode updates so the
-  // legacy single-value consent tag cannot grant advertising consent.
   dataLayer.push({
     event: "minta_analytics_ready",
     minta_consent_granted: "true",
@@ -114,10 +113,10 @@ function pushConsentState(
   dataLayer: unknown[],
   settings: GoogleConsentSettings
 ): void {
-  // Diagnostic event only. Google consent is controlled by the native
-  // consent command, not by a second custom GTM consent tag.
+  // The published GTM trigger updates analytics_storage only.
+  // Advertising permissions remain separate native consent settings.
   dataLayer.push({
-    event: "minta_google_consent_state",
+    event: "minta_consent_update",
     minta_consent_granted:
       settings.analytics_storage === "granted"
         ? "true"
@@ -198,13 +197,13 @@ function initializeGoogleTagManager(
 
   // Apply the visitor's persisted choice before the first GTM event.
   gtag("consent", "update", settings);
-  pushConsentState(dataLayer, settings);
 
   dataLayer.push({
     "gtm.start": Date.now(),
     event: "gtm.js",
   });
 
+  pushConsentState(dataLayer, settings);
   if (consent.analytics) {
     pushAnalyticsReady(dataLayer);
   }
