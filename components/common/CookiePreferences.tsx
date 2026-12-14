@@ -58,6 +58,10 @@ export default function CookiePreferences({
     consent?.analytics ?? false
   );
 
+  const [advertising, setAdvertising] = useState(
+    consent?.advertising ?? false
+  );
+
   // Open the native dialog.
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -94,6 +98,7 @@ export default function CookiePreferences({
     setCookieConsent({
       functional,
       analytics,
+      advertising,
     });
 
     closeDialog();
@@ -268,6 +273,43 @@ export default function CookiePreferences({
               checked={analytics}
               onChange={(event) =>
                 setAnalytics(event.target.checked)
+              }
+              className="
+                mt-0.5 size-5 shrink-0
+                cursor-pointer
+                accent-brand-dark
+                focus-visible:outline
+                focus-visible:outline-2
+                focus-visible:outline-offset-2
+                focus-visible:outline-brand-dark
+              "
+            />
+          </label>
+        </div>
+
+        {/* Advertising cookies */}
+        <div className="py-4">
+          <label
+            className="
+              flex cursor-pointer items-start
+              justify-between gap-4
+            "
+          >
+            <span className="min-w-0">
+              <span className="mb-1.5 block text-[12px] font-semibold">
+                {t("advertisingTitle")}
+              </span>
+
+              <span className="block text-[12px] leading-[1.7] text-text-body">
+                {t("advertisingDescription")}
+              </span>
+            </span>
+
+            <input
+              type="checkbox"
+              checked={advertising}
+              onChange={(event) =>
+                setAdvertising(event.target.checked)
               }
               className="
                 mt-0.5 size-5 shrink-0

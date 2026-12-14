@@ -235,7 +235,7 @@
 
 "CookieConsent": {
   "title": "ÇEREZ TERCİHLERİ",
-  "description": "Web sitemizde temel işlevleri sağlamak, isteğe bağlı hizmetler sunmak ve izniniz doğrultusunda ziyaret istatistiklerini analiz etmek için çerezler ve benzer teknolojiler kullanıyoruz.",
+  "description": "Web sitemizde temel işlevleri sağlamak, isteğe bağlı hizmetler sunmak, ziyaret istatistiklerini analiz etmek ve reklam ölçümü yapmak için izninize bağlı çerezler ve benzer teknolojiler kullanıyoruz.",
   "accept": "TÜMÜNÜ KABUL ET",
   "reject": "TÜMÜNÜ REDDET",
   "managePreferences": "TERCİHLERİ YÖNET",
@@ -247,6 +247,8 @@
   "functionalDescription": "Canlı destek gibi isteğe bağlı ek hizmetlerin sunulmasını sağlar.",
   "analyticsTitle": "Analitik Çerezler",
   "analyticsDescription": "Ziyaret istatistiklerini ve web sitesi performansını ölçmemize yardımcı olur.",
+  "advertisingTitle": "Reklam ve Pazarlama Çerezleri",
+  "advertisingDescription": "Reklam kampanyalarının performansını ölçmek ve izin verdiğinizde kişiselleştirilmiş reklamları desteklemek için kullanılır.",
   "alwaysActive": "Her zaman aktif",
   "savePreferences": "TERCİHLERİMİ KAYDET",
   "close": "Kapat",
@@ -1519,6 +1521,7 @@
   "necessaryDescription": "Web sitesinin gerekli işlevlerini desteklemek ve çerez tercihlerinizi hatırlamak için kullanılan depolama teknolojileridir.",
   "functionalDescription": "Canlı destek ve dijital asistan gibi isteğe bağlı hizmetleri destekler. Bu kategori kapsamındaki isteğe bağlı depolama işlemleri tercihinize bağlıdır.",
   "analyticsDescription": "Web sitesindeki ziyaretleri, sayfa etkileşimlerini ve kullanım istatistiklerini değerlendirmek için kullanılır. Analitik ölçümler onayınıza bağlıdır.",
+  "advertisingDescription": "Reklam kampanyalarının etkinliğini ölçmek, reklamlarla ilişkili kullanıcı verilerinin kullanımını yönetmek ve izin verdiğinizde kişiselleştirilmiş reklamları desteklemek için kullanılır. Reklam ve pazarlama işlemleri ayrı onayınıza bağlıdır.",
 
   "inventoryTitle": "Kullanılan Çerezler ve Depolama Teknolojileri",
   "inventoryDescription": "Web sitemizde kullanılan ve tespit edilen başlıca depolama kayıtları aşağıda açıklanmaktadır.",
@@ -1541,7 +1544,7 @@
   "durationNote": "Analitik çerezlerin gerçek saklama süreleri tarayıcı sınırlarına ve hizmet yapılandırmasına göre değişebilir. Çerez tercih kaydı 180 gün sonunda geçersiz sayılır; LocalStorage kayıtları tarayıcıdan otomatik olarak silinmeyebilir.",
 
   "thirdPartyTitle": "Üçüncü Taraf Hizmetleri",
-  "googleDescription": "Web sitesi kullanım istatistiklerinin değerlendirilmesi amacıyla Google Analytics ve Google Tag Manager hizmetlerinden yararlanılmaktadır. Analitik etiketlerin çalışması ilgili çerez onayına bağlıdır.",
+  "googleDescription": "Web sitesi kullanım istatistiklerinin ve reklam kampanyalarının performansının değerlendirilmesi amacıyla Google Analytics ve Google Tag Manager hizmetlerinden yararlanılmaktadır. Analitik ve reklam etiketleri, ilgili kategoriler için verdiğiniz ayrı onaylara göre çalışır.",
   "googlePrivacy": "Google Gizlilik Politikası",
   "connexeaseDescription": "Canlı destek hizmeti Connexease altyapısı üzerinden sunulmaktadır. Canlı destek hizmetinin etkinleştirilmesi işlevsel çerez tercihlerinize bağlıdır.",
   "connexeasePrivacy": "Connexease Gizlilik Sözleşmesi",

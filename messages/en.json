@@ -237,7 +237,7 @@
 
 "CookieConsent": {
   "title": "COOKIE PREFERENCES",
-  "description": "We use cookies and similar technologies to provide essential website functionality, offer optional services and analyse visitor statistics with your permission.",
+  "description": "We use cookies and similar technologies, subject to your consent, to provide essential functionality, offer optional services, analyse visits and measure advertising.",
   "accept": "ACCEPT ALL",
   "reject": "REJECT ALL",
   "managePreferences": "MANAGE PREFERENCES",
@@ -249,6 +249,8 @@
   "functionalDescription": "These enable optional services such as live chat support.",
   "analyticsTitle": "Analytics Cookies",
   "analyticsDescription": "These help us measure visitor statistics and website performance.",
+  "advertisingTitle": "Advertising and Marketing Cookies",
+  "advertisingDescription": "These are used to measure advertising campaign performance and, where you consent, support personalised advertising.",
   "alwaysActive": "Always active",
   "savePreferences": "SAVE PREFERENCES",
   "close": "Close",
@@ -1519,6 +1521,7 @@
   "necessaryDescription": "These storage technologies support essential website functionality and remember your cookie preferences.",
   "functionalDescription": "These support optional services such as live support and the digital assistant. Optional storage within this category depends on your preferences.",
   "analyticsDescription": "These help evaluate website visits, page interactions and usage statistics. Analytics measurements depend on your consent.",
+  "advertisingDescription": "These are used to measure advertising campaign effectiveness, manage the use of advertising-related user data and, where you consent, support personalised advertising. Advertising and marketing activities depend on your separate consent.",
 
   "inventoryTitle": "Cookies and Storage Technologies",
   "inventoryDescription": "The main storage records identified on our website are described below.",
@@ -1541,7 +1544,7 @@
   "durationNote": "Actual analytics cookie lifetimes may vary depending on browser restrictions and service configuration. Cookie preferences expire after 180 days, but LocalStorage records may not be automatically deleted from your browser.",
 
   "thirdPartyTitle": "Third-Party Services",
-  "googleDescription": "Google Analytics and Google Tag Manager are used to evaluate website usage statistics. Analytics tags operate subject to the relevant cookie consent.",
+  "googleDescription": "Google Analytics and Google Tag Manager are used to evaluate website usage statistics and advertising campaign performance. Analytics and advertising tags operate according to the separate consent you provide for each relevant category.",
   "googlePrivacy": "Google Privacy Policy",
   "connexeaseDescription": "Live support is provided through Connexease. Activation of live support depends on your functional cookie preferences.",
   "connexeasePrivacy": "Connexease Privacy Policy",

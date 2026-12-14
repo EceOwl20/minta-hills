@@ -63,7 +63,7 @@ export default async function CookiePolicyPage({
 
   const cookies = [
     {
-      name: "minta-hills:cookie-consent:v2",
+      name: "minta-hills:cookie-consent:v3",
       provider: "Minta Hills",
       technology: "LocalStorage",
       category: tConsent("necessaryTitle"),
@@ -213,6 +213,16 @@ export default async function CookiePolicyPage({
 
               <p className={paragraphClassName}>
                 {t("analyticsDescription")}
+              </p>
+            </div>
+
+            <div className="space-y-2 p-5 md:p-6">
+              <h3 className="text-sm font-semibold">
+                {tConsent("advertisingTitle")}
+              </h3>
+
+              <p className={paragraphClassName}>
+                {t("advertisingDescription")}
               </p>
             </div>
           </div>

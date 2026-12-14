@@ -192,75 +192,119 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
             ))}
           </div>
 
-          {/* Header actions */}
-          <div className="flex items-center justify-self-end gap-1.5">
-            <div className="hidden items-center gap-1.5 xl:flex">
-              {/* Phone */}
-              <a
-                href={siteConfig.phone.href}
-                aria-label={labels.callUs}
-                className="
-                  grid size-[34px] shrink-0 place-items-center
-                  rounded-full border border-white/50
-                  transition-colors
-                  hover:bg-white hover:text-brand-dark
-                "
-              >
-                <svg
-                  width={16}
-                  height={16}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0"
-                >
-                  <path d="M5.4 3.8 8.8 3l1.6 4-2.2 1.7a14 14 0 0 0 7.1 7.1l1.7-2.2 4 1.6-.8 3.4c-.2.9-1 1.5-1.9 1.4C10.7 19.1 4.9 13.3 4 5.7c-.1-.9.5-1.7 1.4-1.9Z" />
-                </svg>
-              </a>
+         {/* Header actions */}
+<div className="flex items-center justify-self-end gap-1.5">
+  <div className="flex items-center gap-1.5">
+    {/* Phone */}
+    <a
+      href={siteConfig.phone.href}
+      aria-label={labels.callUs}
+      className="
+        grid size-[44px] shrink-0 place-items-center
+        rounded-full border border-white/50
+        bg-black/15
 
-              {/* Language */}
-              <LanguageSwitcher label={labels.chooseLanguage} />
+        transition-colors duration-200
+        hover:bg-white hover:text-brand-dark
 
-              {/* Reservation */}
-              <a
-                href={reservationHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-    inline-flex h-[34px] min-w-[112px]
-    items-center justify-center whitespace-nowrap
-    rounded-full border border-white/55 px-3
-    text-[9px] font-medium tracking-widest
-    transition-colors duration-200
-    hover:border-white hover:bg-white
-    hover:text-brand-dark
-  "
-              >
-                {labels.reservation}
-              </a>
-            </div>
+        xl:size-[34px] xl:bg-transparent
+      "
+    >
+      <svg
+        width={16}
+        height={16}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        aria-hidden="true"
+        className="size-[18px] shrink-0 xl:size-4"
+      >
+        <path d="M5.4 3.8 8.8 3l1.6 4-2.2 1.7a14 14 0 0 0 7.1 7.1l1.7-2.2 4 1.6-.8 3.4c-.2.9-1 1.5-1.9 1.4C10.7 19.1 4.9 13.3 4 5.7c-.1-.9.5-1.7 1.4-1.9Z" />
+      </svg>
+    </a>
 
-            {/* Mobile menu toggle */}
-            <button
-              type="button"
-              aria-label={labels.openMenu}
-              aria-controls="mobile-menu"
-              aria-expanded={isMenuOpen}
-              onClick={() => setIsMenuOpen(true)}
-              className="
-                grid size-[44px] place-content-center
-                gap-[5px] rounded-full
-                border border-white/50 bg-black/15
-                xl:hidden
-              "
-            >
-              <span className="block h-px w-5 bg-current" />
-              <span className="block h-px w-5 bg-current" />
-              <span className="block h-px w-5 bg-current" />
-            </button>
-          </div>
+    {/* Language - Desktop only */}
+    <div className="hidden xl:block">
+      <LanguageSwitcher label={labels.chooseLanguage} />
+    </div>
+
+    {/* Reservation */}
+    <a
+      href={reservationHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={labels.reservation}
+      className="
+        inline-flex h-[44px] min-w-[44px]
+        shrink-0 items-center justify-center
+        whitespace-nowrap rounded-full
+        border border-white/55 bg-black/15
+        px-3
+
+        text-[9px] font-medium tracking-widest
+
+        transition-colors duration-200
+        hover:border-white hover:bg-white
+        hover:text-brand-dark
+
+        xl:h-[34px] xl:min-w-[112px]
+        xl:bg-transparent
+      "
+    >
+      {/* Calendar icon for narrow mobile screens */}
+      <svg
+        width={18}
+        height={18}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="size-[18px] min-[360px]:hidden"
+      >
+        <rect
+          x="3"
+          y="5"
+          width="18"
+          height="16"
+          rx="2"
+        />
+
+        <path d="M16 3v4M8 3v4M3 10h18" />
+
+        <path d="m9 15 2 2 4-4" />
+      </svg>
+
+      {/* Reservation label */}
+      <span className="hidden min-[360px]:inline">
+        {labels.reservation}
+      </span>
+    </a>
+  </div>
+
+  {/* Mobile menu toggle */}
+  <button
+    type="button"
+    aria-label={labels.openMenu}
+    aria-controls="mobile-menu"
+    aria-expanded={isMenuOpen}
+    onClick={() => setIsMenuOpen(true)}
+    className="
+      grid size-[44px] shrink-0
+      place-content-center
+      gap-[5px] rounded-full
+      border border-white/50 bg-black/15
+      xl:hidden
+    "
+  >
+    <span className="block h-px w-5 bg-current" />
+    <span className="block h-px w-5 bg-current" />
+    <span className="block h-px w-5 bg-current" />
+  </button>
+</div>
         </nav>
       </header>
 

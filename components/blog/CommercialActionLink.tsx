@@ -4,10 +4,7 @@ import type { ReactNode } from "react";
 
 import type { BlogLocale } from "@/data/blog";
 import { hasCookieConsent } from "@/lib/cookieConsent";
-
-type AnalyticsWindow = Window & {
-  dataLayer?: Record<string, unknown>[];
-};
+import { pushGoogleTagManagerEvent } from "@/lib/googleTagManager";
 
 type Props = {
   href: string;
@@ -52,12 +49,7 @@ export default function CommercialActionLink({
           return;
         }
 
-        const analyticsWindow = window as AnalyticsWindow;
-
-        analyticsWindow.dataLayer =
-          analyticsWindow.dataLayer || [];
-
-        analyticsWindow.dataLayer.push({
+        pushGoogleTagManagerEvent({
           event: eventName,
           landing_group: landingGroup,
           language: locale,

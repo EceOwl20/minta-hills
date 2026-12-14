@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { buildReservationUrl } from "@/lib/reservation";
 import { hasCookieConsent } from "@/lib/cookieConsent";
+import { pushGoogleTagManagerEvent } from "@/lib/googleTagManager";
 
 const MIN_ADULTS = 1;
 const MAX_GUESTS = 6;
@@ -13,10 +14,6 @@ const CHILD_AGES = Array.from({ length: 13 }, (_, age) => age);
 type Props = {
   contactHref?: string;
   landingGroup?: number;
-};
-
-type AnalyticsWindow = Window & {
-  dataLayer?: Record<string, unknown>[];
 };
 
 function CounterButton({
@@ -94,8 +91,6 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
       landingGroup &&
       hasCookieConsent("analytics")
     ) {
-      const analyticsWindow = window as AnalyticsWindow;
-
       const eventName = contactHref
         ? landingGroup === 1
           ? "pool_heating_enquiry_click"
@@ -106,10 +101,7 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
               : "availability_contact_click"
         : "booking_click";
 
-      analyticsWindow.dataLayer =
-        analyticsWindow.dataLayer || [];
-
-      analyticsWindow.dataLayer.push({
+      pushGoogleTagManagerEvent({
         event: eventName,
         landing_group: landingGroup,
         language: locale,

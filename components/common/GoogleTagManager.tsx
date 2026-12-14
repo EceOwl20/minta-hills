@@ -3,9 +3,11 @@
 import { useEffect } from "react";
 
 import {
-  hasCookieConsent,
+  getCookieConsent,
   subscribeToCookieConsent,
+  type CookieConsentValue,
 } from "@/lib/cookieConsent";
+import { GTM_DATA_LAYER_NAME } from "@/lib/googleTagManager";
 
 const GTM_SCRIPT_ID = "google-tag-manager";
 
@@ -28,15 +30,17 @@ type GoogleConsentCommand = (
 ) => void;
 
 type GoogleWindow = {
-  dataLayer?: unknown[];
+  mintaDataLayer?: unknown[];
   gtag?: GoogleConsentCommand;
   __mintaGtmStarted?: boolean;
   __mintaGtmReloading?: boolean;
+  __mintaConsentDefaultSet?: boolean;
+  __mintaAnalyticsAllowed?: boolean;
+  __mintaAdvertisingAllowed?: boolean;
 };
 
-type MintaConsentValue = "true" | "false";
-
-// All optional Google permissions are denied by default.
+// Consent Mode v2 starts privacy-safe. Optional permissions are
+// granted only after the visitor has made an explicit choice.
 const DEFAULT_CONSENT: GoogleConsentSettings = {
   analytics_storage: "denied",
   ad_storage: "denied",
@@ -51,24 +55,84 @@ function getGoogleWindow(): GoogleWindow {
   return window as unknown as GoogleWindow;
 }
 
-function pushMintaConsentUpdate(
-  dataLayer: unknown[],
-  consentGranted: MintaConsentValue
-): void {
+function ensureGoogleConsentApi(): {
+  dataLayer: unknown[];
+  gtag: GoogleConsentCommand;
+} {
+  const googleWindow = getGoogleWindow();
+  const dataLayer =
+    googleWindow.mintaDataLayer ??
+    (googleWindow.mintaDataLayer = []);
+
+  const gtag =
+    googleWindow.gtag ??
+    ((...args) => {
+      dataLayer.push(args);
+    });
+
+  googleWindow.gtag = gtag;
+
+  if (!googleWindow.__mintaConsentDefaultSet) {
+    gtag("consent", "default", DEFAULT_CONSENT);
+    googleWindow.__mintaConsentDefaultSet = true;
+  }
+
+  return { dataLayer, gtag };
+}
+
+function getConsentSettings(
+  consent: CookieConsentValue | null
+): GoogleConsentSettings {
+  const analyticsState: ConsentState =
+    consent?.analytics === true ? "granted" : "denied";
+
+  const advertisingState: ConsentState =
+    consent?.advertising === true ? "granted" : "denied";
+
+  return {
+    ...DEFAULT_CONSENT,
+    analytics_storage: analyticsState,
+    ad_storage: advertisingState,
+    ad_user_data: advertisingState,
+    ad_personalization: advertisingState,
+    functionality_storage:
+      consent?.functional === true ? "granted" : "denied",
+  };
+}
+
+function pushAnalyticsReady(dataLayer: unknown[]): void {
+  // The published container currently uses this event to start GA4.
+  // It is intentionally separate from Consent Mode updates so the
+  // legacy single-value consent tag cannot grant advertising consent.
   dataLayer.push({
-    event: "minta_consent_update",
-    minta_consent_granted: consentGranted,
+    event: "minta_analytics_ready",
+    minta_consent_granted: "true",
   });
 }
 
-// Remove known Google Analytics first-party cookies.
-function clearAnalyticsCookies(): void {
+function pushConsentState(
+  dataLayer: unknown[],
+  settings: GoogleConsentSettings
+): void {
+  // Diagnostic event only. Google consent is controlled by the native
+  // consent command, not by a second custom GTM consent tag.
+  dataLayer.push({
+    event: "minta_google_consent_state",
+    minta_consent_granted:
+      settings.analytics_storage === "granted"
+        ? "true"
+        : "false",
+    minta_analytics_consent: settings.analytics_storage,
+    minta_advertising_consent: settings.ad_storage,
+  });
+}
+
+function clearFirstPartyCookies(
+  matches: (name: string) => boolean
+): void {
   try {
     const hostname = window.location.hostname;
-
-    const domains = new Set<string>([
-      hostname,
-    ]);
+    const domains = new Set<string>([hostname]);
 
     if (
       hostname === "mintahills.com" ||
@@ -84,12 +148,9 @@ function clearAnalyticsCookies(): void {
 
     const cookieNames = document.cookie
       .split(";")
-      .map((cookie) =>
-        cookie.trim().split("=")[0]
-      )
-      .filter((name) =>
-        /^_ga(?:_[A-Za-z0-9_]+)?$/.test(name)
-      );
+      .map((cookie) => cookie.trim().split("=")[0])
+      .filter(Boolean)
+      .filter(matches);
 
     for (const name of cookieNames) {
       const expiredCookie =
@@ -97,10 +158,8 @@ function clearAnalyticsCookies(): void {
         "Expires=Thu, 01 Jan 1970 00:00:00 GMT; " +
         `Path=/${secure}`;
 
-      // Remove host-only cookies.
       document.cookie = expiredCookie;
 
-      // Remove domain cookies.
       for (const domain of domains) {
         document.cookie =
           `${expiredCookie}; Domain=${domain}`;
@@ -111,9 +170,21 @@ function clearAnalyticsCookies(): void {
   }
 }
 
-// Initialize Google Tag Manager after analytics consent.
+function clearAnalyticsCookies(): void {
+  clearFirstPartyCookies((name) =>
+    /^_ga(?:_[A-Za-z0-9_]+)?$/.test(name)
+  );
+}
+
+function clearAdvertisingCookies(): void {
+  clearFirstPartyCookies((name) =>
+    /^_(?:gcl|gac)_/.test(name)
+  );
+}
+
 function initializeGoogleTagManager(
-  containerId: string
+  containerId: string,
+  consent: CookieConsentValue
 ): void {
   const googleWindow = getGoogleWindow();
 
@@ -121,44 +192,22 @@ function initializeGoogleTagManager(
     return;
   }
 
-  const dataLayer =
-    googleWindow.dataLayer ??
-    (googleWindow.dataLayer = []);
+  const { dataLayer, gtag } = ensureGoogleConsentApi();
 
-  // Do not replay events collected before consent.
-  dataLayer.length = 0;
+  const settings = getConsentSettings(consent);
 
-  const gtag: GoogleConsentCommand = (...args) => {
-    dataLayer.push(args);
-  };
+  // Apply the visitor's persisted choice before the first GTM event.
+  gtag("consent", "update", settings);
+  pushConsentState(dataLayer, settings);
 
-  googleWindow.gtag = gtag;
-
-  // Set the default consent before loading Google tags.
-  gtag("consent", "default", {
-    ...DEFAULT_CONSENT,
-  });
-
-  // Grant analytics permission only.
-  gtag("consent", "update", {
-    ...DEFAULT_CONSENT,
-    analytics_storage: "granted",
-  });
-
-  // Standard Google Tag Manager initialization event.
   dataLayer.push({
     "gtm.start": Date.now(),
     event: "gtm.js",
   });
 
-  // Keep the application consent state in sync with the
-  // custom events and variables configured in this GTM container.
-  pushMintaConsentUpdate(dataLayer, "true");
-
-  dataLayer.push({
-    event: "minta_analytics_ready",
-    minta_consent_granted: "true",
-  });
+  if (consent.analytics) {
+    pushAnalyticsReady(dataLayer);
+  }
 
   const script = document.createElement("script");
 
@@ -166,9 +215,36 @@ function initializeGoogleTagManager(
   script.async = true;
   script.src =
     "https://www.googletagmanager.com/gtm.js" +
-    `?id=${encodeURIComponent(containerId)}`;
+    `?id=${encodeURIComponent(containerId)}` +
+    `&l=${encodeURIComponent(GTM_DATA_LAYER_NAME)}`;
 
   googleWindow.__mintaGtmStarted = true;
+  googleWindow.__mintaAnalyticsAllowed = consent.analytics;
+  googleWindow.__mintaAdvertisingAllowed = consent.advertising;
+
+  script.addEventListener(
+    "load",
+    () => {
+      // Reapply the latest native Consent Mode state after the published
+      // container has completed its own initialization. This keeps the
+      // visitor's separate choices authoritative without requiring a
+      // change in the GTM workspace.
+      window.setTimeout(() => {
+        const latestConsent = getCookieConsent();
+        const latestSettings =
+          getConsentSettings(latestConsent);
+
+        googleWindow.gtag?.(
+          "consent",
+          "update",
+          latestSettings
+        );
+
+        pushConsentState(dataLayer, latestSettings);
+      }, 0);
+    },
+    { once: true }
+  );
 
   script.addEventListener(
     "error",
@@ -182,51 +258,66 @@ function initializeGoogleTagManager(
   document.head.appendChild(script);
 }
 
-// Withdraw analytics consent and stop the loaded runtime.
-function revokeAnalyticsConsent(): void {
+function synchronizeLoadedConsent(
+  consent: CookieConsentValue | null
+): void {
   const googleWindow = getGoogleWindow();
+  const dataLayer = googleWindow.mintaDataLayer;
+  const settings = getConsentSettings(consent);
+  const analyticsAllowed = consent?.analytics === true;
+  const advertisingAllowed = consent?.advertising === true;
+  const previousAnalytics =
+    googleWindow.__mintaAnalyticsAllowed === true;
+  const previousAdvertising =
+    googleWindow.__mintaAdvertisingAllowed === true;
 
-  if (googleWindow.__mintaGtmReloading) {
-    return;
+  googleWindow.gtag?.("consent", "update", settings);
+
+  if (dataLayer) {
+    pushConsentState(dataLayer, settings);
+
+    if (analyticsAllowed && !previousAnalytics) {
+      pushAnalyticsReady(dataLayer);
+    }
   }
 
-  const wasStarted =
-    googleWindow.__mintaGtmStarted === true;
-
-  if (!wasStarted) {
+  if (previousAnalytics && !analyticsAllowed) {
     clearAnalyticsCookies();
+  }
+
+  if (previousAdvertising && !advertisingAllowed) {
+    clearAdvertisingCookies();
+  }
+
+  googleWindow.__mintaAnalyticsAllowed = analyticsAllowed;
+  googleWindow.__mintaAdvertisingAllowed = advertisingAllowed;
+}
+
+function stopGoogleTagManager(): void {
+  const googleWindow = getGoogleWindow();
+
+  if (
+    !googleWindow.__mintaGtmStarted ||
+    googleWindow.__mintaGtmReloading
+  ) {
+    clearAnalyticsCookies();
+    clearAdvertisingCookies();
     return;
   }
 
   googleWindow.__mintaGtmReloading = true;
 
-  try {
-    // Notify Google about the withdrawn permission.
-    googleWindow.gtag?.(
-      "consent",
-      "update",
-      {
-        ...DEFAULT_CONSENT,
-      }
-    );
+  clearAnalyticsCookies();
+  clearAdvertisingCookies();
 
-    if (googleWindow.dataLayer) {
-      pushMintaConsentUpdate(
-        googleWindow.dataLayer,
-        "false"
-      );
-    }
-  } finally {
-    clearAnalyticsCookies();
+  document.getElementById(GTM_SCRIPT_ID)?.remove();
 
-    document
-      .getElementById(GTM_SCRIPT_ID)
-      ?.remove();
-
-    // Removing a script does not stop already executed code.
-    // Reload to start without the Google Tag Manager runtime.
+  // An executed GTM runtime cannot be stopped by removing its script.
+  // Reload after the native update has had a chance to be processed;
+  // the next load remains tag-free under Basic Consent Mode.
+  window.setTimeout(() => {
     window.location.reload();
-  }
+  }, 150);
 }
 
 export default function GoogleTagManager() {
@@ -235,33 +326,51 @@ export default function GoogleTagManager() {
 
   useEffect(() => {
     function synchronizeConsent() {
-      const analyticsAllowed =
-        hasCookieConsent("analytics");
+      const consent = getCookieConsent();
+      const analyticsAllowed = consent?.analytics === true;
+      const advertisingAllowed =
+        consent?.advertising === true;
+      const measurementAllowed =
+        analyticsAllowed || advertisingAllowed;
+      const googleWindow = getGoogleWindow();
+      const hasValidContainerId =
+        Boolean(containerId) &&
+        /^GTM-[A-Z0-9]+$/i.test(containerId!);
 
-      if (!analyticsAllowed) {
-        revokeAnalyticsConsent();
+      // Establish denied defaults even in Basic Consent Mode, while
+      // keeping the GTM network script blocked until consent exists.
+      if (hasValidContainerId) {
+        ensureGoogleConsentApi();
+      }
+
+      if (googleWindow.__mintaGtmStarted) {
+        synchronizeLoadedConsent(consent);
+
+        if (!measurementAllowed) {
+          stopGoogleTagManager();
+        }
+
         return;
       }
 
-      if (
-        !containerId ||
-        !/^GTM-[A-Z0-9]+$/i.test(containerId)
-      ) {
+      if (!measurementAllowed) {
+        clearAnalyticsCookies();
+        clearAdvertisingCookies();
         return;
       }
 
-      initializeGoogleTagManager(containerId);
+      if (!containerId || !hasValidContainerId) {
+        return;
+      }
+
+      initializeGoogleTagManager(containerId, consent!);
     }
 
     const unsubscribe =
-      subscribeToCookieConsent(
-        synchronizeConsent
-      );
+      subscribeToCookieConsent(synchronizeConsent);
 
-    // Apply the current preference on initialization.
     synchronizeConsent();
 
-    // Recheck when a page is restored from browser cache.
     window.addEventListener(
       "pageshow",
       synchronizeConsent

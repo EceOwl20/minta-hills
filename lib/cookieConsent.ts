@@ -1,7 +1,12 @@
-export const COOKIE_CONSENT_VERSION = 2;
+export const COOKIE_CONSENT_VERSION = 3;
 
 export const COOKIE_CONSENT_KEY =
-  "minta-hills:cookie-consent:v2";
+  "minta-hills:cookie-consent:v3";
+
+const LEGACY_COOKIE_CONSENT_KEYS = [
+  "minta-hills:cookie-consent:v1",
+  "minta-hills:cookie-consent:v2",
+] as const;
 
 export const COOKIE_CONSENT_EVENT =
   "minta-hills:consent-change";
@@ -20,6 +25,7 @@ const MAX_TIMEOUT_MS = 2_147_483_647;
 export type CookieConsentPreferences = {
   functional: boolean;
   analytics: boolean;
+  advertising: boolean;
 };
 
 export type CookieConsentCategory =
@@ -71,6 +77,7 @@ function parseCookieConsent(
       consent.necessary !== true ||
       typeof consent.functional !== "boolean" ||
       typeof consent.analytics !== "boolean" ||
+      typeof consent.advertising !== "boolean" ||
       typeof consent.consentDate !== "number" ||
       typeof consent.expiresAt !== "number" ||
       !Number.isSafeInteger(consent.consentDate) ||
@@ -86,6 +93,7 @@ function parseCookieConsent(
       necessary: true,
       functional: consent.functional,
       analytics: consent.analytics,
+      advertising: consent.advertising,
       version: COOKIE_CONSENT_VERSION,
       consentDate: consent.consentDate,
       expiresAt: consent.expiresAt,
@@ -164,6 +172,7 @@ export function setCookieConsent(
     necessary: true,
     functional: preferences.functional === true,
     analytics: preferences.analytics === true,
+    advertising: preferences.advertising === true,
     version: COOKIE_CONSENT_VERSION,
     consentDate,
     expiresAt:
@@ -179,6 +188,12 @@ export function setCookieConsent(
       COOKIE_CONSENT_KEY,
       raw
     );
+
+    // Earlier versions did not contain a separate advertising choice.
+    // Remove them instead of interpreting analytics consent as ad consent.
+    for (const key of LEGACY_COOKIE_CONSENT_KEYS) {
+      window.localStorage.removeItem(key);
+    }
 
     cachedRawConsent = raw;
     cachedConsent = consent;
@@ -215,6 +230,7 @@ export function acceptAllCookies(): boolean {
   return setCookieConsent({
     functional: true,
     analytics: true,
+    advertising: true,
   });
 }
 
@@ -223,6 +239,7 @@ export function rejectAllCookies(): boolean {
   return setCookieConsent({
     functional: false,
     analytics: false,
+    advertising: false,
   });
 }
 

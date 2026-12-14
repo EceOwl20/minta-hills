@@ -23,7 +23,7 @@ export const siteConfig = {
     urls: {
       tr: "https://minta-hills-kemer.rezervasyonal.com/?language=tr",
       en: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
-      de: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
+      de: "https://minta-hills-kemer.rezervasyonal.com/de/",
       ru: "https://minta-hills-kemer.rezervasyonal.com/ru/?language=ru",
     } satisfies Record<Locale, string>,
   },

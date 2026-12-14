@@ -235,7 +235,7 @@
 
 "CookieConsent": {
   "title": "COOKIE-EINSTELLUNGEN",
-  "description": "Wir verwenden Cookies und ähnliche Technologien, um grundlegende Website-Funktionen bereitzustellen, optionale Dienste anzubieten und mit Ihrer Einwilligung Besucherstatistiken auszuwerten.",
+  "description": "Wir verwenden einwilligungsabhängige Cookies und ähnliche Technologien, um grundlegende Funktionen bereitzustellen, optionale Dienste anzubieten, Besuche auszuwerten und Werbung zu messen.",
   "accept": "ALLE AKZEPTIEREN",
   "reject": "ALLE ABLEHNEN",
   "managePreferences": "EINSTELLUNGEN VERWALTEN",
@@ -247,6 +247,8 @@
   "functionalDescription": "Diese ermöglichen optionale Dienste wie den Live-Chat-Support.",
   "analyticsTitle": "Analyse-Cookies",
   "analyticsDescription": "Diese helfen uns, Besucherstatistiken und die Leistung unserer Website zu messen.",
+  "advertisingTitle": "Werbe- und Marketing-Cookies",
+  "advertisingDescription": "Diese dienen der Messung von Werbekampagnen und unterstützen mit Ihrer Einwilligung personalisierte Werbung.",
   "alwaysActive": "Immer aktiv",
   "savePreferences": "EINSTELLUNGEN SPEICHERN",
   "close": "Schließen",
@@ -1519,6 +1521,7 @@
   "necessaryDescription": "Diese Speichertechnologien unterstützen grundlegende Website-Funktionen und speichern Ihre Cookie-Einstellungen.",
   "functionalDescription": "Diese unterstützen optionale Dienste wie den Live-Support und den digitalen Assistenten. Die optionale Speicherung in dieser Kategorie hängt von Ihren Einstellungen ab.",
   "analyticsDescription": "Diese dienen der Auswertung von Website-Besuchen, Seiteninteraktionen und Nutzungsstatistiken. Analytische Messungen erfolgen abhängig von Ihrer Einwilligung.",
+  "advertisingDescription": "Diese dienen der Messung der Wirksamkeit von Werbekampagnen, der Steuerung der Nutzung werbebezogener Nutzerdaten und, mit Ihrer Einwilligung, der Unterstützung personalisierter Werbung. Werbe- und Marketingaktivitäten bedürfen Ihrer gesonderten Einwilligung.",
 
   "inventoryTitle": "Cookies und Speichertechnologien",
   "inventoryDescription": "Die wichtigsten auf unserer Website festgestellten Speichereinträge werden nachfolgend beschrieben.",
@@ -1541,7 +1544,7 @@
   "durationNote": "Die tatsächliche Speicherdauer von Analyse-Cookies kann je nach Browserbeschränkungen und Dienstkonfiguration variieren. Cookie-Einstellungen verlieren nach 180 Tagen ihre Gültigkeit. LocalStorage-Einträge werden möglicherweise nicht automatisch gelöscht.",
 
   "thirdPartyTitle": "Dienste von Drittanbietern",
-  "googleDescription": "Google Analytics und Google Tag Manager werden zur Auswertung von Website-Nutzungsstatistiken eingesetzt. Analyse-Tags werden abhängig von der entsprechenden Cookie-Einwilligung aktiviert.",
+  "googleDescription": "Google Analytics und Google Tag Manager werden zur Auswertung von Website-Nutzungsstatistiken und der Leistung von Werbekampagnen eingesetzt. Analyse- und Werbe-Tags werden entsprechend Ihrer gesonderten Einwilligung für die jeweilige Kategorie aktiviert.",
   "googlePrivacy": "Google-Datenschutzerklärung",
   "connexeaseDescription": "Der Live-Support wird über Connexease bereitgestellt. Die Aktivierung des Live-Supports hängt von Ihren Einstellungen für funktionale Cookies ab.",
   "connexeasePrivacy": "Datenschutzerklärung von Connexease",
