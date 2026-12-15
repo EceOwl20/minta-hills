@@ -11,6 +11,8 @@ const MIN_ADULTS = 1;
 const MAX_GUESTS = 6;
 const CHILD_AGES = Array.from({ length: 13 }, (_, age) => age);
 
+type LuxuryVillaCategory = "corner" | "standard" | "promo";
+
 type Props = {
   contactHref?: string;
   landingGroup?: number;
@@ -60,6 +62,9 @@ export default function ReservationWidget({
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [childAges, setChildAges] = useState<string[]>([]);
+  const [villaCategory, setVillaCategory] = useState<
+    LuxuryVillaCategory | ""
+  >("");
   const [error, setError] = useState("");
 
   const totalGuests = adults + children;
@@ -121,10 +126,30 @@ if (!contactHref) {
 
     if (contactHref) {
       const contactUrl = new URL(contactHref, window.location.origin);
+
+      contactUrl.searchParams.set("source", "commercial-blog");
+
+      if (landingGroup) {
+        contactUrl.searchParams.set(
+          "landingGroup",
+          String(landingGroup).padStart(2, "0"),
+        );
+      }
+
       if (checkIn) contactUrl.searchParams.set("checkIn", checkIn);
       if (checkOut) contactUrl.searchParams.set("checkOut", checkOut);
       contactUrl.searchParams.set("adults", String(adults));
       contactUrl.searchParams.set("children", String(children));
+
+      if (childAges.length > 0) {
+        contactUrl.searchParams.set("childAges", childAges.join(","));
+      }
+
+      if (landingGroup === 3 && villaCategory) {
+        contactUrl.searchParams.set("villaCategory", villaCategory);
+      }
+
+      contactUrl.hash = "contactForm";
       window.location.assign(contactUrl.toString());
       return;
     }
@@ -361,6 +386,32 @@ if (!contactHref) {
               </label>
             ))}
           </fieldset>
+        )}
+
+        {contactHref && landingGroup === 3 && (
+          <label
+            className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-black/10 py-4 sm:col-span-2 lg:col-span-5 lg:px-7"
+          >
+            <span className="text-[10px] font-semibold tracking-[0.13em]">
+              {t("villaCategory")}
+            </span>
+
+            <select
+              name="villaCategory"
+              value={villaCategory}
+              onChange={(event) =>
+                setVillaCategory(
+                  event.target.value as LuxuryVillaCategory | "",
+                )
+              }
+              className="min-h-9 border border-black/15 bg-transparent px-3 text-[11px] text-brand-dark outline-none focus:border-[#a98656]"
+            >
+              <option value="">{t("villaCategories.any")}</option>
+              <option value="corner">{t("villaCategories.corner")}</option>
+              <option value="standard">{t("villaCategories.standard")}</option>
+              <option value="promo">{t("villaCategories.promo")}</option>
+            </select>
+          </label>
         )}
 
         <div

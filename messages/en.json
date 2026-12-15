@@ -96,6 +96,13 @@
   "childCount": "{count} children",
   "childAges": "CHILD AGES",
   "childAge": "Child {number}",
+  "villaCategory": "VILLA CATEGORY",
+  "villaCategories": {
+    "any": "No preference",
+    "corner": "Corner Villa",
+    "standard": "Standard Villa",
+    "promo": "Promo Villa"
+  },
   "childAgeError": "Please select an age for each child.",
   "datePairError": "Please select both check-in and check-out dates.",
   "dateOrderError": "Check-out must be after check-in."
@@ -1315,6 +1322,31 @@
     "availabilityAndPrice": "Availability and prices",
     "directions": "Directions",
     "other": "Other"
+  },
+  "prefill": {
+    "intro": "Hello Minta Hills, I would like to check availability and pricing for the stay details below.",
+    "source": "Enquiry topic",
+    "checkIn": "Check-in date",
+    "checkOut": "Check-out date",
+    "adults": "Adults",
+    "children": "Children",
+    "childAges": "Children's ages",
+    "villaCategory": "Preferred villa category",
+    "detailsPrompt": "Additional note:",
+    "sources": {
+      "01": "Villa with a heated pool",
+      "02": "Villa with a shared pool",
+      "03": "Luxury villa options",
+      "04": "Booking platforms and listing comparison",
+      "22": "Modern countryside villa",
+      "23": "Villa capacity and bedroom layout",
+      "24": "Year-round villa rental"
+    },
+    "categories": {
+      "corner": "Corner Villa",
+      "standard": "Standard Villa",
+      "promo": "Promo Villa"
+    }
   },
   "submit": "Send message",
   "sending": "Sending...",

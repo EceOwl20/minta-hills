@@ -95,6 +95,13 @@
   "childCount": "{count} çocuk",
   "childAges": "ÇOCUK YAŞLARI",
   "childAge": "{number}. çocuk",
+  "villaCategory": "VİLLA KATEGORİSİ",
+  "villaCategories": {
+    "any": "Fark etmez",
+    "corner": "Köşe Villa",
+    "standard": "Standart Villa",
+    "promo": "Promo Villa"
+  },
   "childAgeError": "Lütfen her çocuk için yaş seçin.",
   "datePairError": "Lütfen giriş ve çıkış tarihlerini birlikte seçin.",
   "dateOrderError": "Çıkış tarihi giriş tarihinden sonra olmalıdır."
@@ -1315,6 +1322,31 @@
     "availabilityAndPrice": "Müsaitlik ve fiyat",
     "directions": "Yol tarifi",
     "other": "Diğer"
+  },
+  "prefill": {
+    "intro": "Merhaba Minta Hills, aşağıdaki konaklama bilgileri için müsaitlik ve fiyat öğrenmek istiyorum.",
+    "source": "Talep konusu",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "adults": "Yetişkin sayısı",
+    "children": "Çocuk sayısı",
+    "childAges": "Çocuk yaşları",
+    "villaCategory": "Tercih edilen villa kategorisi",
+    "detailsPrompt": "Eklemek istediğim not:",
+    "sources": {
+      "01": "Isıtmalı havuzlu villa",
+      "02": "Ortak havuzlu villa",
+      "03": "Lüks villa seçenekleri",
+      "04": "Rezervasyon platformları ve ilan karşılaştırması",
+      "22": "Modern kır villası",
+      "23": "Villa kapasitesi ve yatak düzeni",
+      "24": "Yaz-kış villa kiralama"
+    },
+    "categories": {
+      "corner": "Köşe Villa",
+      "standard": "Standart Villa",
+      "promo": "Promo Villa"
+    }
   },
   "submit": "Mesajı gönder",
   "sending": "Gönderiliyor...",

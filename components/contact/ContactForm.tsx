@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
 import { useTranslations } from "next-intl";
@@ -40,6 +40,49 @@ type ContactApiResponse = {
   code?: string;
   errors?: FieldErrors;
 };
+
+const commercialLandingGroups = [
+  "01",
+  "02",
+  "03",
+  "04",
+  "22",
+  "23",
+  "24",
+] as const;
+
+type CommercialLandingGroup = (typeof commercialLandingGroups)[number];
+type LuxuryVillaCategory = "corner" | "standard" | "promo";
+
+function isCommercialLandingGroup(
+  value: string | null,
+): value is CommercialLandingGroup {
+  return commercialLandingGroups.some((group) => group === value);
+}
+
+function isLuxuryVillaCategory(
+  value: string | null,
+): value is LuxuryVillaCategory {
+  return value === "corner" || value === "standard" || value === "promo";
+}
+
+function getBoundedInteger(
+  value: string | null,
+  minimum: number,
+  maximum: number,
+): number | undefined {
+  if (!value || !/^\d+$/.test(value)) return undefined;
+
+  const parsed = Number(value);
+
+  return Number.isInteger(parsed) && parsed >= minimum && parsed <= maximum
+    ? parsed
+    : undefined;
+}
+
+function getIsoDate(value: string | null): string | undefined {
+  return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined;
+}
 
 const labelClassName = `
   mb-2.5 block
@@ -94,8 +137,71 @@ export default function ContactForm({
     useState<FieldErrors>({});
 
   const submittingRef = useRef(false);
+  const subjectRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const disabled = isSubmitting || !enabled;
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("source") !== "commercial-blog") return;
+
+    const landingGroup = params.get("landingGroup");
+
+    if (!isCommercialLandingGroup(landingGroup)) return;
+
+    const checkIn = getIsoDate(params.get("checkIn"));
+    const checkOut = getIsoDate(params.get("checkOut"));
+    const adults = getBoundedInteger(params.get("adults"), 1, 6);
+    const children = getBoundedInteger(params.get("children"), 0, 5);
+    const villaCategory = params.get("villaCategory");
+    const childAges = (params.get("childAges") ?? "")
+      .split(",")
+      .map((age) => getBoundedInteger(age, 0, 12))
+      .filter((age): age is number => age !== undefined)
+      .slice(0, children ?? 0);
+
+    const summary = [
+      t("prefill.intro"),
+      `${t("prefill.source")}: ${t(`prefill.sources.${landingGroup}`)}`,
+    ];
+
+    if (checkIn && checkOut) {
+      summary.push(`${t("prefill.checkIn")}: ${checkIn}`);
+      summary.push(`${t("prefill.checkOut")}: ${checkOut}`);
+    }
+
+    if (adults !== undefined) {
+      summary.push(`${t("prefill.adults")}: ${adults}`);
+    }
+
+    if (children !== undefined) {
+      summary.push(`${t("prefill.children")}: ${children}`);
+    }
+
+    if (childAges.length > 0) {
+      summary.push(`${t("prefill.childAges")}: ${childAges.join(", ")}`);
+    }
+
+    if (landingGroup === "03" && isLuxuryVillaCategory(villaCategory)) {
+      summary.push(
+        `${t("prefill.villaCategory")}: ${t(
+          `prefill.categories.${villaCategory}`,
+        )}`,
+      );
+    }
+
+    summary.push("", t("prefill.detailsPrompt"));
+
+    if (subjectRef.current) {
+      subjectRef.current.value = "availabilityAndPrice";
+    }
+
+    if (messageRef.current) {
+      messageRef.current.value = summary.join("\n");
+    }
+  }, [t]);
 
   function getInputClassName(
     field: ContactField
@@ -444,6 +550,7 @@ async function handleSubmit(
         </label>
 
         <select
+          ref={subjectRef}
           id="contactSubject"
           name="subject"
           defaultValue="reservation"
@@ -455,9 +562,9 @@ async function handleSubmit(
               ? "contact-error-subject"
               : undefined
           }
-          onChange={() =>
-            clearFieldError("subject")
-          }
+          onChange={() => {
+            clearFieldError("subject");
+          }}
           className={`
             ${getInputClassName("subject")}
             cursor-pointer
@@ -486,6 +593,7 @@ async function handleSubmit(
         </label>
 
         <textarea
+          ref={messageRef}
           id="contactMessage"
           name="message"
           rows={5}
@@ -498,9 +606,9 @@ async function handleSubmit(
               ? "contact-error-message"
               : undefined
           }
-          onChange={() =>
-            clearFieldError("message")
-          }
+          onChange={() => {
+            clearFieldError("message");
+          }}
           className={`
             ${getInputClassName("message")}
 
