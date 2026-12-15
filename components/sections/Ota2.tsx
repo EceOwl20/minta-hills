@@ -57,7 +57,7 @@ function getTrackedPartner(href: string) {
 export default async function Ota2({
   landingGroup,
 }: {
-  landingGroup: 1 | 2 | 3 | 4 | 5 | 22 | 23 | 24 | 25 | 26;
+  landingGroup: 1 | 2 | 3 | 4 | 5 | 6 | 22 | 23 | 24 | 25 | 26;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();
@@ -66,8 +66,10 @@ export default async function Ota2({
     : routing.defaultLocale;
   const channels = bookingChannels.filter((channel) => channel.enabled);
 
-  const supportsPlatformTracking =
-  landingGroup === 4 || landingGroup === 5;
+const supportsPlatformTracking =
+  landingGroup === 4 ||
+  landingGroup === 5 ||
+  landingGroup === 6;
 
   if (channels.length === 0) return null;
 

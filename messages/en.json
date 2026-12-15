@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "privateVilla": {
+  "title": "Kemer Villa Holidays | Your Own Private Villa at Minta Hills",
+  "excerpt": "Enjoy a whole villa with three bedrooms, your own kitchen and three balconies in Kemer. The garden and outdoor pool are shared. Check dates and prices.",
+  "imageAlt": "Kitchen and dining table opening onto the living room in a Minta Hills villa"
+},
   "seasonalVilla": {
   "title": "Kemer Villa Holidays | Seasonal Rentals at Minta Hills",
   "excerpt": "Explore a furnished villa in Kemer for the summer season. Check the layout for up to six guests and ask about one house for your dates and the full cost.",
@@ -1632,6 +1637,42 @@
   "nights": "{count, plural, one {# night} other {# nights}}",
   "disclaimer": "This calculation only shows the length of your stay. It does not guarantee pricing, availability or a continuous stay in the same villa.",
   "calendarAction": "View the official booking calendar"
+},
+
+"PrivateVillaAreaSelector": {
+  "eyebrow": "Villa living spaces",
+  "title": "Which areas are exclusively yours?",
+  "description": "Explore the private spaces inside your villa and the shared areas of the estate.",
+  "selectLabel": "Choose an area to explore",
+  "privateLabel": "Exclusive use",
+  "sharedLabel": "Shared use",
+  "areas": {
+    "livingKitchen": {
+      "label": "Living room and open-plan kitchen",
+      "description": "The living room and kitchen are reserved exclusively for guests staying in your villa. You can choose your own meal and relaxation times."
+    },
+    "bedrooms": {
+      "label": "Three bedrooms",
+      "description": "All three bedrooms are included in your booking. Unused bedrooms will not be rented to other guests."
+    },
+    "bathrooms": {
+      "label": "Bathrooms and toilets",
+      "description": "The two bathrooms and three toilets are reserved exclusively for guests staying in your villa."
+    },
+    "balconies": {
+      "label": "Three balconies",
+      "description": "The balconies are for your exclusive use. However, visibility from garden paths and neighbouring villas depends on the position of your house."
+    },
+    "garden": {
+      "label": "Orange garden",
+      "description": "The orange garden, covering approximately 20,000 square metres, is shared by guests of all eight villas."
+    },
+    "pool": {
+      "label": "Outdoor swimming pool",
+      "description": "The outdoor pool is shared by guests of all eight villas. Individual villas do not have separate pools. Pool heating is included in the accommodation price, and only the heating is switched off in summer."
+    }
+  },
+  "note": "Exclusive use does not guarantee complete visual privacy in outdoor areas."
 }
 
 }

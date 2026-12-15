@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "privateVilla": {
+  "title": "Private Villa in Kemer mit eigener Küche und drei Schlafzimmern",
+  "excerpt": "Genießen Sie eine Villa in Kemer mit eigener Küche, drei Schlafzimmern und drei Balkonen. Garten und Pool nutzen Sie gemeinsam mit den anderen Gästen.",
+  "imageAlt": "Offene Küche und Esstisch am Wohnbereich einer Villa bei Minta Hills"
+},
   "seasonalVilla": {
   "title": "Villa in Kemer für die ganze Saison mieten",
   "excerpt": "Planen Sie Ihren Sommer in Kemer. Entdecken Sie möblierte Villen für bis zu sechs Gäste und fragen Sie nach demselben Haus und dem Gesamtpreis für Ihre Reise.",
@@ -1632,5 +1637,41 @@
   "nights": "{count, plural, one {# Nacht} other {# Nächte}}",
   "disclaimer": "Diese Berechnung zeigt lediglich die Aufenthaltsdauer. Sie garantiert weder den Preis noch die Verfügbarkeit oder einen durchgehenden Aufenthalt in derselben Villa.",
   "calendarAction": "Offiziellen Buchungskalender auf Englisch öffnen"
+},
+
+"PrivateVillaAreaSelector": {
+  "eyebrow": "Wohn- und Außenbereiche",
+  "title": "Welche Bereiche stehen Ihnen allein zur Verfügung?",
+  "description": "Entdecken Sie die privaten Bereiche Ihrer Villa und die gemeinschaftlich genutzten Bereiche der Anlage.",
+  "selectLabel": "Wählen Sie einen Bereich aus",
+  "privateLabel": "Alleinige Nutzung",
+  "sharedLabel": "Gemeinschaftliche Nutzung",
+  "areas": {
+    "livingKitchen": {
+      "label": "Wohnzimmer und offene Küche",
+      "description": "Das Wohnzimmer und die offene Küche stehen ausschließlich den Gästen Ihrer Villa zur Verfügung. Ihre Essens- und Ruhezeiten bestimmen Sie selbst."
+    },
+    "bedrooms": {
+      "label": "Drei Schlafzimmer",
+      "description": "Alle drei Schlafzimmer gehören zu Ihrer Buchung. Nicht genutzte Zimmer werden nicht an andere Gäste vermietet."
+    },
+    "bathrooms": {
+      "label": "Bäder und Toiletten",
+      "description": "Die zwei Bäder und drei Toiletten stehen ausschließlich den Gästen Ihrer Villa zur Verfügung."
+    },
+    "balconies": {
+      "label": "Drei Balkone",
+      "description": "Die Balkone stehen Ihnen zur alleinigen Nutzung zur Verfügung. Ob sie von Gartenwegen oder Nachbarvillen aus einsehbar sind, hängt jedoch von der Lage des Hauses ab."
+    },
+    "garden": {
+      "label": "Orangengarten",
+      "description": "Der rund 20.000 Quadratmeter große Orangengarten wird von den Gästen aller acht Villen gemeinsam genutzt."
+    },
+    "pool": {
+      "label": "Außenpool",
+      "description": "Der Außenpool wird von den Gästen aller acht Villen gemeinsam genutzt. Die einzelnen Villen verfügen über keine eigenen Pools. Die Poolheizung ist im Aufenthaltspreis enthalten. Im Sommer wird lediglich die Heizung ausgeschaltet."
+    }
+  },
+  "note": "Die alleinige Nutzung garantiert keinen vollständigen Sichtschutz in den Außenbereichen."
 }
 }

@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "privateVilla": {
+  "title": "Kemer Villa Tatili | Aileler ve Çiftler İçin Özel Villa",
+  "excerpt": "Kemer’de üç yatak odalı villanın tamamı size ayrılır. Minta Hills’te mutfak ve balkonlar size özel, bahçe ve havuz ortaktır. Tarih ve fiyat bilgisi alın.",
+  "imageAlt": "Minta Hills villasında salona açılan mutfak ve yemek masası"
+},
   "seasonalVilla": {
   "title": "Kemer Villa Tatili | Sezonluk Kiralık Villa Seçenekleri",
   "excerpt": "Kemer’de sezonluk villa kiralamak için tarihlerinizi paylaşın. Üç yatak odalı eşyalı evleri inceleyin, aynı villada kesintisiz kalış ve toplam fiyatı sorun.",
@@ -1632,5 +1637,41 @@
   "nights": "{count, number} gece",
   "disclaimer": "Bu hesaplama yalnızca konaklama süresini gösterir. Fiyat, müsaitlik veya aynı villada kesintisiz konaklama garantisi vermez.",
   "calendarAction": "Resmî rezervasyon takvimini inceleyin"
+},
+
+"PrivateVillaAreaSelector": {
+  "eyebrow": "Villa kullanım alanları",
+  "title": "Hangi alanlar size özel?",
+  "description": "Villanızdaki özel alanları ve tesisin ortak kullanım alanlarını keşfedin.",
+  "selectLabel": "İncelemek istediğiniz alanı seçin",
+  "privateLabel": "Özel kullanım",
+  "sharedLabel": "Ortak kullanım",
+  "areas": {
+    "livingKitchen": {
+      "label": "Salon ve açık mutfak",
+      "description": "Salon ve açık mutfak yalnızca sizin villanızda konaklayan misafirlere ayrılır. Yemek ve dinlenme saatlerinizi kendiniz belirleyebilirsiniz."
+    },
+    "bedrooms": {
+      "label": "Üç yatak odası",
+      "description": "Üç yatak odasının tamamı rezervasyonunuza dahildir. Kullanmadığınız odalara başka misafir yerleştirilmez."
+    },
+    "bathrooms": {
+      "label": "Banyolar ve tuvaletler",
+      "description": "İki banyo ve üç tuvalet yalnızca sizin villanızdaki misafirlerin kullanımına ayrılır."
+    },
+    "balconies": {
+      "label": "Üç balkon",
+      "description": "Balkonlar sizin villanıza özeldir. Ancak bahçe yollarından veya komşu villalardan görünürlük, evin konumuna göre değişebilir."
+    },
+    "garden": {
+      "label": "Portakal bahçesi",
+      "description": "Yaklaşık 20.000 m² büyüklüğündeki portakal bahçesi sekiz villanın misafirleri tarafından ortak kullanılır."
+    },
+    "pool": {
+      "label": "Açık yüzme havuzu",
+      "description": "Açık havuz sekiz villanın misafirlerine ortaktır. Her villaya ait ayrı bir havuz bulunmaz. Havuz ısıtması konaklama fiyatına dahildir ve yazın yalnızca ısıtma kapatılır."
+    }
+  },
+  "note": "Özel kullanım, açık alanlarda tam görsel mahremiyet garantisi anlamına gelmez."
 }
 }

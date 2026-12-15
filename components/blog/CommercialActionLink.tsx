@@ -18,9 +18,10 @@ type Props = {
     | "luxury_villa_enquiry_click"
     | "villa_enquiry_click"
     | "seasonal_enquiry_click"
+    | "private_villa_enquiry_click"
     | "booking_calendar_click"
     | "partner_click";
-  landingGroup: 1 | 2 | 3 | 4 | 5 | 22 | 23 | 24 | 25 | 26;
+  landingGroup: 1 | 2 | 3 | 4 | 5 | 6 | 22 | 23 | 24 | 25 | 26;
   locale: BlogLocale;
   ctaPosition?:
     | "primary"
@@ -48,7 +49,9 @@ export default function CommercialActionLink({
   const isExternal = href.startsWith("http");
 
   const supportsPlacement =
-    landingGroup === 4 || landingGroup === 5;
+    landingGroup === 4 ||
+    landingGroup === 5 ||
+    landingGroup === 6;
 
   return (
     <a

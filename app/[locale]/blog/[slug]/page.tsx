@@ -35,8 +35,10 @@ import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
 import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
 import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
+import { commercialPrivateVilla } from "@/data/commercialPrivateVilla";
 
 const commercialBlogContents = {
+  privateVilla: commercialPrivateVilla,
   seasonalVilla: commercialSeasonalVilla,
   bookingPlatforms: commercialBookingPlatforms,
   luxuryVilla: commercialLuxuryVilla,

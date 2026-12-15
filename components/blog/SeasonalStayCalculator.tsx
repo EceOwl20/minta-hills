@@ -8,6 +8,7 @@ import CommercialActionLink from "@/components/blog/CommercialActionLink";
 
 type Props = {
   locale: BlogLocale;
+  landingGroup?: 5 | 6;
 };
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -69,6 +70,7 @@ const calendarClassName = `
 
 export default function SeasonalStayCalculator({
   locale,
+  landingGroup = 5,
 }: Props) {
   const t = useTranslations("SeasonalStayCalculator");
 
@@ -83,18 +85,12 @@ export default function SeasonalStayCalculator({
   const hasBothDates = Boolean(checkIn && checkOut);
 
   const hasInvalidDate =
-    (checkIn !== "" && start === null) ||
-    (checkOut !== "" && end === null);
+    (checkIn !== "" && start === null) || (checkOut !== "" && end === null);
 
-  const hasInvalidRange =
-    start !== null &&
-    end !== null &&
-    end <= start;
+  const hasInvalidRange = start !== null && end !== null && end <= start;
 
   const nights =
-    start !== null &&
-    end !== null &&
-    end > start
+    start !== null && end !== null && end > start
       ? (end - start) / MS_PER_DAY
       : null;
 
@@ -112,10 +108,12 @@ export default function SeasonalStayCalculator({
     >
       {/* Heading */}
       <div className="max-w-[720px]">
-        <p className="
+        <p
+          className="
           text-[10px] font-semibold uppercase
           tracking-[0.18em] text-brand-dark/60
-        ">
+        "
+        >
           {t("eyebrow")}
         </p>
 
@@ -131,19 +129,23 @@ export default function SeasonalStayCalculator({
           {t("title")}
         </h3>
 
-        <p className="
+        <p
+          className="
           mt-4 text-[14px] leading-relaxed
           text-text-body md:text-[16px]
-        ">
+        "
+        >
           {t("description")}
         </p>
       </div>
 
       {/* Date inputs */}
-      <div className="
+      <div
+        className="
         mt-7 grid grid-cols-1 gap-5
         sm:grid-cols-2
-      ">
+      "
+      >
         <div className="min-w-0">
           <label
             htmlFor={`${id}-check-in`}
@@ -156,9 +158,7 @@ export default function SeasonalStayCalculator({
             id={`${id}-check-in`}
             type="date"
             value={checkIn}
-            onChange={(event) =>
-              setCheckIn(event.target.value)
-            }
+            onChange={(event) => setCheckIn(event.target.value)}
             aria-invalid={checkIn !== "" && start === null}
             aria-describedby={`${id}-result ${id}-note`}
             className={inputClassName}
@@ -177,13 +177,8 @@ export default function SeasonalStayCalculator({
             id={`${id}-check-out`}
             type="date"
             value={checkOut}
-            onChange={(event) =>
-              setCheckOut(event.target.value)
-            }
-            aria-invalid={
-              hasInvalidRange ||
-              (checkOut !== "" && end === null)
-            }
+            onChange={(event) => setCheckOut(event.target.value)}
+            aria-invalid={hasInvalidRange || (checkOut !== "" && end === null)}
             aria-describedby={`${id}-result ${id}-note`}
             className={inputClassName}
           />
@@ -209,9 +204,7 @@ export default function SeasonalStayCalculator({
       >
         {hasError ? (
           <p className="text-[14px] font-medium leading-relaxed">
-            {hasInvalidDate
-              ? t("invalidDate")
-              : t("invalidRange")}
+            {hasInvalidDate ? t("invalidDate") : t("invalidRange")}
           </p>
         ) : !hasBothDates || nights === null ? (
           <p className="text-[14px] leading-relaxed text-text-body">
@@ -219,17 +212,21 @@ export default function SeasonalStayCalculator({
           </p>
         ) : (
           <>
-            <p className="
+            <p
+              className="
               text-[11px] font-medium uppercase
               tracking-[0.1em] text-brand-dark/65
-            ">
+            "
+            >
               {t("resultLabel")}
             </p>
 
-            <p className="
+            <p
+              className="
               mt-2 font-serif text-[clamp(32px,4vw,46px)]
               leading-none tabular-nums
-            ">
+            "
+            >
               {t("nights", { count: nights })}
             </p>
           </>
@@ -251,7 +248,7 @@ export default function SeasonalStayCalculator({
       <CommercialActionLink
         href={calendarUrls[locale]}
         eventName="booking_calendar_click"
-        landingGroup={5}
+        landingGroup={landingGroup}
         locale={locale}
         ctaPosition="article_body"
         className={calendarClassName}

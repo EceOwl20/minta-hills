@@ -22,8 +22,17 @@ import { Fragment, type ReactNode } from "react";
 import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
 import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
 import SeasonalStayCalculator from "@/components/blog/SeasonalStayCalculator";
+import { commercialPrivateVilla } from "@/data/commercialPrivateVilla";
+import PrivateVillaAreaSelector from "@/components/blog/PrivateVillaAreaSelector";
 
 const commercialArticles = {
+  privateVilla: {
+    content: commercialPrivateVilla,
+    landingGroup: 6,
+    eventName: "private_villa_enquiry_click",
+    faqId: "private-villa-blog-faq-heading",
+    useContact: true,
+  },
   seasonalVilla: {
     content: commercialSeasonalVilla,
     landingGroup: 5,
@@ -429,7 +438,8 @@ function ArticleLink({
 }) {
   const { landingGroup } = commercialArticles[postId];
 
-  const supportsPlatformTracking = landingGroup === 4 || landingGroup === 5;
+  const supportsPlatformTracking =
+    landingGroup === 4 || landingGroup === 5 || landingGroup === 6;
 
   const tracking = supportsPlatformTracking
     ? getBookingPlatformTracking(href)
@@ -474,8 +484,11 @@ function CommercialArticle({ postId, locale }: Props) {
 
   const content: ArticleContentData = config.content[locale];
 
+  const calculatorLandingGroup =
+    postId === "privateVilla" ? 6 : postId === "seasonalVilla" ? 5 : undefined;
+
   const calculatorAfterIndex =
-    postId === "seasonalVilla"
+    calculatorLandingGroup !== undefined
       ? content.blocks.findIndex((block) => block.type === "table")
       : -1;
 
@@ -495,7 +508,7 @@ function CommercialArticle({ postId, locale }: Props) {
           blocks={content.blocks}
         />
 
-        <div className="lg:col-start-2 lg:row-start-2">
+        <div className="w-full min-w-0 lg:col-start-2 lg:row-start-2">
           {content.blocks.map((block, index) => (
             <Fragment key={`${block.type}-${index}`}>
               <ArticleBlock
@@ -505,9 +518,17 @@ function CommercialArticle({ postId, locale }: Props) {
                 locale={locale}
               />
 
-              {index === calculatorAfterIndex && (
-                <SeasonalStayCalculator locale={locale} />
+              {postId === "privateVilla" && index === calculatorAfterIndex && (
+                <PrivateVillaAreaSelector locale={locale} />
               )}
+
+              {calculatorLandingGroup !== undefined &&
+                index === calculatorAfterIndex && (
+                  <SeasonalStayCalculator
+                    locale={locale}
+                    landingGroup={calculatorLandingGroup}
+                  />
+                )}
             </Fragment>
           ))}
         </div>

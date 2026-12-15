@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "privateVilla"
   | "seasonalVilla"
   | "bookingPlatforms"
   | "luxuryVilla"
@@ -22,6 +23,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "privateVilla"
   | "seasonalVilla"
   | "bookingPlatforms"
   | "luxuryVilla"
@@ -44,6 +46,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "privateVilla",
+  slugs: {
+    tr: "kemer-ozel-villa",
+    en: "private-villa-in-kemer",
+    de: "private-villa-in-kemer",
+    ru: "chastnaya-villa-v-kemere",
+  },
+  image: "/images/exteriors/new/gardengate3.jpg",
+  publishedAt: "2026-12-15",
+  status: "published",
+},
   {
   id: "seasonalVilla",
   slugs: {
