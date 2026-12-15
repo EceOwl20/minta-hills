@@ -42,7 +42,7 @@ export default function VillaLocationMap({
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1000px]">
+    <div className="mx-auto w-full max-w-[1300px]">
       {/* Interactive drone image */}
       <div
         role="region"
@@ -63,23 +63,82 @@ export default function VillaLocationMap({
 "
         >
           <Image
-            src={villaLocationMap.image}
-            alt={imageAlt}
-            width={villaLocationMap.width}
-            height={villaLocationMap.height}
-            sizes="(max-width: 640px) 560px, (max-width: 1200px) 86vw, 1000px"
-            className="block h-auto w-full"
-          />
+  src={villaLocationMap.image}
+  alt={imageAlt}
+  width={villaLocationMap.width}
+  height={villaLocationMap.height}
+  sizes="
+    (max-width: 607px) 560px,
+    (max-width: 1023px) calc(100vw - 48px),
+    (max-width: 1511px) 86vw,
+    1300px
+  "
+  className="block h-auto w-full"
+/>
 
-          {/* Subtle image overlay */}
-          <div
-            aria-hidden="true"
-            className="
-              pointer-events-none absolute
-              inset-0 bg-black/[0.06]
-            "
-          />
+{/* Subtle image overlay */}
+<div
+  aria-hidden="true"
+  className="
+    pointer-events-none absolute
+    inset-0 bg-black/[0.06]
+  "
+/>
 
+{/* Smooth edge transitions */}
+
+{/* Top gradient */}
+<div
+  aria-hidden="true"
+  className="
+    pointer-events-none absolute
+    inset-x-0 top-0 z-[5]
+    h-[clamp(25px,5vw,70px)]
+    bg-linear-to-b
+    from-[#f6f4ef]
+    to-transparent
+  "
+/>
+
+{/* Bottom gradient */}
+<div
+  aria-hidden="true"
+  className="
+    pointer-events-none absolute
+    inset-x-0 bottom-0 z-[5]
+    h-[clamp(45px,8vw,110px)]
+    bg-linear-to-b
+    from-transparent
+    via-[#f6f4ef]/40
+    to-[#f6f4ef]
+  "
+/>
+
+{/* Left gradient */}
+<div
+  aria-hidden="true"
+  className="
+    pointer-events-none absolute
+    inset-y-0 left-0 z-[5]
+    w-[clamp(20px,5vw,75px)]
+    bg-linear-to-r
+    from-[#f6f4ef]
+    to-transparent
+  "
+/>
+
+{/* Right gradient */}
+<div
+  aria-hidden="true"
+  className="
+    pointer-events-none absolute
+    inset-y-0 right-0 z-[5]
+    w-[clamp(20px,5vw,75px)]
+    bg-linear-to-l
+    from-[#f6f4ef]
+    to-transparent
+  "
+/>
           {/* Villa hotspots */}
           {villaLocationHotspots.map((hotspot) => {
             const location = locations.find(
@@ -150,12 +209,14 @@ export default function VillaLocationMap({
       <div
         role="group"
         aria-label={mapLabel}
-        className="
-          mt-6 grid grid-cols-3
-          divide-x divide-brand-dark/10
-          border border-brand-dark/10
-          md:mt-8 
-        "
+         className="
+    mx-auto mt-6 grid
+    w-full max-w-[1300px]
+    grid-cols-3 items-stretch
+    divide-x divide-brand-dark/10
+    border border-brand-dark/10
+    md:mt-8
+  "
       >
         {locations.map((location) => {
           const isActive = activeLocation === location.key;
@@ -223,10 +284,10 @@ export default function VillaLocationMap({
             bg-white px-6 py-7
             md:flex-row items-center
             md:justify-between
-            md:px-10 md:py-9 text-center justify-center
+            md:px-10 md:py-9 text-center justify-center md:text-start 
           "
         >
-          <div aria-live="polite" className="min-w-0 max-w-3xl">
+          <div aria-live="polite" className="min-w-0 max-w-[1000px]">
             <p
               className="
                 text-[10px] font-medium

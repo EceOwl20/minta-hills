@@ -151,13 +151,29 @@ const commercialClosingFallbacks: Record<
 };
 
 const articleClassName =
-  "mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-16 md:py-24";
+  "mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-2 md:py-6";
 
 const paragraphClassName =
   "mt-5 text-[16px] leading-[1.9] text-text-body md:text-[18px]";
 
-const linkClassName =
-  "inline-flex border-b border-brand-dark pb-1 text-[13px] font-semibold tracking-[0.04em] text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none";
+const linkClassName = `
+  inline-flex min-h-[38px] max-w-full
+  items-center justify-center gap-3
+  bg-brand-dark px-3 py-2
+
+  text-center text-[12px] font-medium
+  leading-relaxed tracking-[0.04em]
+  text-white
+
+  transition-colors duration-300
+  hover:bg-brand-charcoal
+
+  focus-visible:outline-2
+  focus-visible:outline-offset-4
+  focus-visible:outline-brand-dark
+
+  motion-reduce:transition-none
+`;
 
 const closingTitleClassName =
   "mx-auto max-w-[820px] font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.15] tracking-[-0.025em]";
@@ -238,9 +254,13 @@ function InlineContent({
         href={segment.href}
         postId={postId}
         locale={locale}
-        className="border-b border-current text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none"
+        className={`${linkClassName} mx-1 my-1 align-middle`}
       >
         {segment.text}
+
+        <span aria-hidden="true" className="shrink-0">
+          ↗
+        </span>
       </ArticleLink>
     );
   });
@@ -356,7 +376,7 @@ function ArticleBlock({
         >
           {block.text}
 
-          <span aria-hidden="true" className="ml-2">
+          <span aria-hidden="true" className="shrink-0">
             ↗
           </span>
         </ArticleLink>

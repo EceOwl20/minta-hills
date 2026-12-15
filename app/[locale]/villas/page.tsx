@@ -98,6 +98,8 @@ const guidePosts = (
 
       <BookingChannels />
 
+       <VillaLocationSection />
+
       <ManifestoSection
   namespace="VillasPage.manifesto"
   values={{
@@ -117,7 +119,7 @@ const guidePosts = (
 
 <VillaCapacitySection />
 
-  <VillaLocationSection />
+ 
 
 <VillaEquipmentSection variant="villas" />
 
