@@ -159,8 +159,24 @@ const commercialClosingFallbacks: Record<
   },
 };
 
-const articleClassName =
-  "mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-2 md:py-6";
+const articleClassName = `
+  mx-auto grid w-[calc(100%_-_40px)]
+  max-w-[1220px]
+  py-2 md:py-6
+
+  lg:grid-cols-[260px_minmax(0,1120px)]
+  lg:items-start
+  lg:justify-start
+  lg:gap-x-6
+
+  xl:max-w-[1380px]
+  xl:grid-cols-[340px_minmax(0,1120px)]
+  xl:gap-x-6
+
+  2xl:max-w-[1460px]
+  2xl:grid-cols-[400px_minmax(0,1120px)]
+  2xl:gap-x-8
+`;
 
 const paragraphClassName =
   "mt-5 text-[16px] leading-[1.9] text-text-body md:text-[18px]";
@@ -479,7 +495,7 @@ function CommercialArticle({ postId, locale }: Props) {
           blocks={content.blocks}
         />
 
-        <div>
+        <div className="lg:col-start-2 lg:row-start-2">
           {content.blocks.map((block, index) => (
             <Fragment key={`${block.type}-${index}`}>
               <ArticleBlock
