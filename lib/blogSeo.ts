@@ -15,6 +15,7 @@ import { commercialModernCountrysideVilla } from "@/data/commercialModernCountry
 import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
+import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
 
 import type {
   BlogLocale,
@@ -160,6 +161,10 @@ function getCommercialArticleSeo(
   locale: BlogLocale,
   postId: BlogPostSummary["id"]
 ) {
+  if (postId === "luxuryVilla") {
+    return commercialLuxuryVilla[locale];
+  }
+
   if (postId === "poolVilla") {
     return commercialPoolVilla[locale];
   }

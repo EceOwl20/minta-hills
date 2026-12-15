@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "luxuryVilla"
   | "poolVilla"
   | "heatedPoolVilla"
   | "modernCountrysideVilla"
@@ -19,6 +20,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "luxuryVilla"
   | "poolVilla"
   | "heatedPoolVilla"
   | "modernCountrysideVilla"
@@ -39,6 +41,18 @@ export type BlogPostConfig = {
 
 export const blogPosts = [
   {
+  id: "luxuryVilla",
+  slugs: {
+    tr: "kemer-luks-villa",
+    en: "luxury-villas-in-kemer",
+    de: "luxusvilla-in-kemer",
+    ru: "roskoshnye-villy-v-kemere",
+  },
+  image: "/images/exteriors/new/villa1.jpg",
+  publishedAt: "2026-12-15",
+  status: "published",
+},
+  {
     id: "poolVilla",
     slugs: {
       tr: "kemer-havuzlu-villa",
@@ -46,7 +60,7 @@ export const blogPosts = [
       de: "villa-mit-pool-in-kemer",
       ru: "villa-s-basseynom-v-kemere",
     },
-    image: "/images/exteriors/pool-2.jpg",
+    image: "/images/exteriors/new/pool2.jpg",
     publishedAt: "2026-12-14",
     status: "published",
   },
@@ -70,7 +84,7 @@ export const blogPosts = [
       de: "moderne-landvilla-in-kemer",
       ru: "sovremennaya-zagorodnaya-villa-v-kemere",
     },
-    image: "/images/exteriors/villa-1.jpg",
+    image: "/images/exteriors/new/villa2.jpg",
     publishedAt: "2026-12-08",
     status: "published",
   },
@@ -82,7 +96,7 @@ export const blogPosts = [
       de: "villa-in-kemer-belegung-und-schlafzimmer",
       ru: "vmestimost-i-spalni-villy-v-kemere",
     },
-    image: "/images/exteriors/villa-1.jpg",
+    image: "/images/exteriors/new/villa3.jpg",
     publishedAt: "2026-12-08",
     status: "published",
   },

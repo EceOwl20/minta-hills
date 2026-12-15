@@ -24,10 +24,10 @@ const logoScales: Record<string, string> = {
   tatilox: "scale-125",
 };
 
-export default async function                              Ota2({
+export default async function Ota2({
   landingGroup,
 }: {
-  landingGroup: 1 | 2 | 22 | 23 | 24 | 25 | 26;
+   landingGroup: 1 | 2 | 3 | 22 | 23 | 24 | 25 | 26;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();

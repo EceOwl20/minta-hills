@@ -17,8 +17,16 @@ import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 import CommercialArticleNavigation from "@/components/blog/CommercialArticleNavigation";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
+import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
 
 const commercialArticles = {
+   luxuryVilla: {
+    content: commercialLuxuryVilla,
+    landingGroup: 3,
+    eventName: "luxury_villa_enquiry_click",
+    faqId: "luxury-villa-blog-faq-heading",
+    useContact: true,
+  },
   poolVilla: {
     content: commercialPoolVilla,
     landingGroup: 2,
@@ -284,6 +292,22 @@ function ArticleBlock({
       </h3>
     );
   }
+
+  if (block.type === "h4") {
+  return (
+    <h4 className="mt-8 font-serif text-[clamp(20px,1.8vw,26px)] font-normal leading-[1.3] tracking-[-0.015em] text-brand-dark">
+      <InlineContent block={block} />
+    </h4>
+  );
+}
+
+if (block.type === "h5") {
+  return (
+    <h5 className="mt-6 font-sans text-[clamp(17px,1.5vw,20px)] font-medium leading-[1.4] text-brand-dark">
+      <InlineContent block={block} />
+    </h5>
+  );
+}
 
   if (block.type === "link" && block.href) {
     const isExternal = isExternalLink(block.href);

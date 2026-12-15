@@ -6,7 +6,7 @@ export type CommercialBlogInline = {
 };
 
 export type CommercialBlogTextBlock = {
-  type: "h2" | "h3" | "p" | "link";
+  type: "h2" | "h3" | "h4" | "h5" | "p" | "link";
   text?: string;
   href?: string;
   segments?: readonly CommercialBlogInline[];

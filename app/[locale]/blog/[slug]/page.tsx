@@ -32,8 +32,10 @@ import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
 import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 import type { CommercialBlogPostId } from "@/data/blog";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
+import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
 
 const commercialBlogContents = {
+  luxuryVilla: commercialLuxuryVilla,
   poolVilla: commercialPoolVilla,
   heatedPoolVilla: commercialHeatedPoolVilla,
   modernCountrysideVilla: commercialModernCountrysideVilla,

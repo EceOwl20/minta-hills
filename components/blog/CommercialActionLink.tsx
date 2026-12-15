@@ -14,8 +14,9 @@ type Props = {
     | "capacity_enquiry_click"
     | "countryside_villa_enquiry_click"
     | "pool_heating_enquiry_click"
-    | "pool_villa_enquiry_click";
-  landingGroup: 1 | 2 | 22 | 23 | 24 | 25 | 26;
+    | "pool_villa_enquiry_click"
+    | "luxury_villa_enquiry_click";
+  landingGroup: 1 | 2 | 3 | 22 | 23 | 24 | 25 | 26;
   locale: BlogLocale;
   ctaPosition?:
     | "primary"
