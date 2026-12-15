@@ -343,13 +343,15 @@ useEffect(() => {
           title={copy.backToAssistant}
           onClick={openAssistant}
           className="
-            fixed bottom-4 right-24 z-[70]
-            inline-flex size-12 items-center
+            fixed bottom-4 right-[10px] z-[70]
+            inline-flex size-[52px] items-center
             justify-center rounded-full
             border border-white/70
             bg-[#232323] text-white
             shadow-lg transition-colors
             hover:bg-white hover:text-[#232323]
+            md:right-[22px]
+            lg:right-[18px] lg:size-[60px]
           "
         >
           <TbMessageCircleUser
@@ -693,7 +695,7 @@ useEffect(() => {
           aria-label={copy.open}
           onClick={openAssistant}
           className="
-            fixed bottom-4 right-5 z-[70]
+            fixed bottom-4 right-[10px] z-[70]
             inline-flex size-[52px]
             items-center justify-center
             rounded-full border border-white
@@ -702,7 +704,8 @@ useEffect(() => {
             transition-colors duration-200
             hover:border-[#232323]
             hover:bg-white hover:text-[#b99b6c]
-            lg:right-7 lg:size-[60px]
+            md:right-[22px]
+            lg:right-[18px] lg:size-[60px]
           "
         >
           <TbMessageCircleUser

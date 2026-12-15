@@ -26,6 +26,9 @@ import {
 const WEB_MESSENGER_SRC =
   "https://cdn.livechat.connexease.com/connexease.1.1.15.min.js";
 
+const COLLAPSED_MESSENGER_MAX_WIDTH = 120;
+const COLLAPSED_MESSENGER_MAX_HEIGHT = 130;
+
 const connexeaseLocales: Record<Locale, string> = {
   tr: "tr-TR",
   en: "en-GB",
@@ -165,6 +168,102 @@ export default function ConnexeaseLiveChat({
     if (!functionalAllowed) return;
 
     watchFunctionalConsent();
+  }, [functionalAllowed]);
+
+  // Connexease leaves its own launcher iframe behind after the
+  // conversation window is closed. Minta Hills already provides the
+  // assistant launcher, so hide only this duplicate collapsed state.
+  // ResizeObserver restores the iframe as soon as Connexease opens it.
+  useEffect(() => {
+    if (!functionalAllowed) return;
+
+    let observedFrame: HTMLIFrameElement | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+
+    function updateFrameState(frame: HTMLIFrameElement) {
+      const { width, height } =
+        frame.getBoundingClientRect();
+
+      const isCollapsed =
+        width > 0 &&
+        height > 0 &&
+        width <= COLLAPSED_MESSENGER_MAX_WIDTH &&
+        height <= COLLAPSED_MESSENGER_MAX_HEIGHT;
+
+      frame.dataset.connexeaseCollapsed = String(
+        isCollapsed
+      );
+
+      if (isCollapsed) {
+        frame.style.setProperty(
+          "visibility",
+          "hidden",
+          "important"
+        );
+        frame.style.setProperty(
+          "opacity",
+          "0",
+          "important"
+        );
+        frame.style.setProperty(
+          "pointer-events",
+          "none",
+          "important"
+        );
+        return;
+      }
+
+      frame.style.removeProperty("visibility");
+      frame.style.removeProperty("opacity");
+      frame.style.removeProperty("pointer-events");
+    }
+
+    function observeMessengerFrame() {
+      const frame =
+        document.querySelector<HTMLIFrameElement>(
+          "#web-messenger-container"
+        );
+
+      if (!frame || frame === observedFrame) return;
+
+      resizeObserver?.disconnect();
+      observedFrame?.removeAttribute(
+        "data-connexease-collapsed"
+      );
+      observedFrame?.style.removeProperty("visibility");
+      observedFrame?.style.removeProperty("opacity");
+      observedFrame?.style.removeProperty("pointer-events");
+
+      observedFrame = frame;
+      resizeObserver = new ResizeObserver(() => {
+        updateFrameState(frame);
+      });
+
+      resizeObserver.observe(frame);
+      updateFrameState(frame);
+    }
+
+    const mutationObserver = new MutationObserver(
+      observeMessengerFrame
+    );
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    observeMessengerFrame();
+
+    return () => {
+      mutationObserver.disconnect();
+      resizeObserver?.disconnect();
+      observedFrame?.removeAttribute(
+        "data-connexease-collapsed"
+      );
+      observedFrame?.style.removeProperty("visibility");
+      observedFrame?.style.removeProperty("opacity");
+      observedFrame?.style.removeProperty("pointer-events");
+    };
   }, [functionalAllowed]);
 
   const initializeChat = useCallback(async () => {
