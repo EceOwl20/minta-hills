@@ -8,19 +8,42 @@ import { siteConfig } from "@/data/site";
 import type { HeaderProps } from "@/types/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MobileMenu from "./MobileMenu";
-import { useLocale } from "next-intl";
+import { hasLocale, useLocale, useTranslations } from "next-intl";
 import { getReservationUrl } from "@/lib/reservation";
+import { useParams } from "next/navigation";
+import { FiChevronDown, FiArrowUpRight } from "react-icons/fi";
+
+import { rooms } from "@/data/rooms";
+import { routing } from "@/i18n/routing";
 
 export default function HeaderClient({ items, labels }: HeaderProps) {
   const pathname = usePathname();
   const locale = useLocale();
+  const params = useParams();
+
+  const tRoom = useTranslations("RoomDetail");
+
+  const activeLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
 
   const reservationHref = getReservationUrl(locale);
 
+  const villaLinks = rooms.map((room) => ({
+    id: room.id,
+    label: tRoom(`${room.id}.title`),
+    slug: room.slugs[activeLocale],
+  }));
+
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isVillaMenuOpen, setIsVillaMenuOpen] = useState(false);
 
   const progressRef = useRef<HTMLDivElement>(null);
+
+  const villaMenuRef = useRef<HTMLDivElement>(null);
+  const villaMenuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let animationFrame: number | null = null;
@@ -81,7 +104,9 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
     function handleResize(event: MediaQueryListEvent) {
       if (event.matches) {
         setIsMenuOpen(false);
-      }
+      } else {
+    setIsVillaMenuOpen(false);
+  }
     }
 
     mediaQuery.addEventListener("change", handleResize);
@@ -90,6 +115,27 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
       mediaQuery.removeEventListener("change", handleResize);
     };
   }, []);
+  
+
+  useEffect(() => {
+  if (!isVillaMenuOpen) return;
+
+  function handleOutsideClick(event: PointerEvent) {
+    if (
+      event.target instanceof Node &&
+      villaMenuRef.current &&
+      !villaMenuRef.current.contains(event.target)
+    ) {
+      setIsVillaMenuOpen(false);
+    }
+  }
+
+  document.addEventListener("pointerdown", handleOutsideClick);
+
+  return () => {
+    document.removeEventListener("pointerdown", handleOutsideClick);
+  };
+}, [isVillaMenuOpen]);
 
   function isActive(href: string) {
     return (
@@ -163,35 +209,204 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
             />
           </Link>
 
-          {/* Desktop navigation */}
-          <div
-            className="
-              hidden min-w-0 items-center justify-center
-              gap-[clamp(10px,1.25vw,24px)]
-              xl:flex
-            "
+        {/* Desktop navigation */}
+<div
+  className="
+    hidden min-w-0 items-center justify-center
+    gap-[clamp(10px,1.25vw,24px)]
+    xl:flex
+  "
+>
+  {items.map((item) => {
+    const active = isActive(item.href);
+
+    const linkClassName = `
+      whitespace-nowrap text-[11px] lg:text-[12px]
+      font-light leading-none tracking-[0.045em]
+      text-white transition-opacity duration-200
+      2xl:text-[13px] 2xl:tracking-[0.09em]
+      ${
+        active
+          ? "opacity-100"
+          : "opacity-85 hover:opacity-100"
+      }
+    `;
+
+    // Accommodation dropdown
+    if (item.href === "/villas") {
+      return (
+        <div
+          key={item.href}
+          ref={villaMenuRef}
+          className="relative shrink-0"
+          onBlur={(event) => {
+            if (
+              !event.currentTarget.contains(event.relatedTarget)
+            ) {
+              setIsVillaMenuOpen(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && isVillaMenuOpen) {
+              event.preventDefault();
+              setIsVillaMenuOpen(false);
+              villaMenuButtonRef.current?.focus();
+            }
+          }}
+        >
+          {/* Dropdown trigger */}
+          <button
+            ref={villaMenuButtonRef}
+            type="button"
+            aria-expanded={isVillaMenuOpen}
+            aria-controls="desktop-villa-menu"
+            onClick={() =>
+              setIsVillaMenuOpen((previous) => !previous)
+            }
+            className={`
+              inline-flex cursor-pointer
+              items-center gap-1.5
+              ${linkClassName}
+            `}
           >
-            {items.map((item) => (
+            {item.label}
+
+            <FiChevronDown
+              aria-hidden="true"
+              className={`
+                size-3 shrink-0
+                transition-transform duration-300
+                motion-reduce:transition-none
+                ${isVillaMenuOpen ? "rotate-180" : ""}
+              `}
+            />
+          </button>
+
+          {/* Accommodation dropdown links */}
+         <ul
+  id="desktop-villa-menu"
+  hidden={!isVillaMenuOpen}
+  className="
+    absolute left-1/2 top-full z-50
+    mt-2 w-[165px]
+    -translate-x-1/2
+   bg-[linear-gradient(180deg,rgba(7,11,13,0.10)_0%,rgba(7,11,13,0.55)_36%,rgba(7,11,13,0.70)_100%)]
+    border border-white/10
+    p-1
+    shadow-lg backdrop-blur-md
+  "
+>
+            {/* Main accommodation page */}
+            <li className="mb-1 border-b border-white/15 pb-1">
               <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
+                href="/villas"
+                aria-current={
+                  pathname === "/villas" ? "page" : undefined
+                }
+                onClick={() => setIsVillaMenuOpen(false)}
                 className={`
-                  whitespace-nowrap text-[11px] lg:text-[12px]
-                  font-light leading-none tracking-[0.045em]
-                  text-white transition-opacity duration-200
-                  2xl:text-[13px] 2xl:tracking-[0.09em]
+                  group flex items-center justify-between gap-2 px-3 py-2.5
+
+                  text-[12px] font-medium
+                  leading-relaxed tracking-wide
+
+                  transition-colors duration-200
+                  hover:bg-white/10 hover:text-white
+
                   ${
-                    isActive(item.href)
-                      ? "opacity-100"
-                      : "opacity-85 hover:opacity-100"
+                    pathname === "/villas"
+                      ? "bg-white/10 text-white"
+                      : "text-white/90"
                   }
                 `}
               >
                 {item.label}
+
+                <FiArrowUpRight
+                  aria-hidden="true"
+                  className="
+                    size-3 shrink-0
+                    transition-transform duration-200
+                    group-hover:-translate-y-0.5
+                    group-hover:translate-x-0.5
+                    motion-reduce:transform-none
+                  "
+                />
               </Link>
-            ))}
-          </div>
+            </li>
+
+            {/* Villa category links */}
+            {villaLinks.map((villa) => {
+              const isVillaActive =
+                pathname === "/villas/[slug]" &&
+                params.slug === villa.slug;
+
+              return (
+                <li key={villa.id}>
+                  <Link
+                    href={{
+                      pathname: "/villas/[slug]",
+                      params: {
+                        slug: villa.slug,
+                      },
+                    }}
+                    aria-current={
+                      isVillaActive ? "page" : undefined
+                    }
+                    onClick={() => setIsVillaMenuOpen(false)}
+                    className={`
+                      group flex items-center justify-between gap-5
+                      whitespace-nowrap px-4 py-3
+
+                      text-[12px] font-light
+                      leading-relaxed tracking-wide
+
+                      transition-colors duration-200
+                      hover:bg-white/10 hover:text-white
+
+                      ${
+                        isVillaActive
+                          ? "bg-white/10 text-white"
+                          : "text-white/75"
+                      }
+                    `}
+                  >
+                    {villa.label}
+
+                    <FiArrowUpRight
+                      aria-hidden="true"
+                      className="
+                        size-3 shrink-0
+                        transition-transform duration-200
+                        group-hover:-translate-y-0.5
+                        group-hover:translate-x-0.5
+                        motion-reduce:transform-none
+                      "
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      );
+    }
+
+    // Existing navigation links
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={
+          pathname === item.href ? "page" : undefined
+        }
+        className={linkClassName}
+      >
+        {item.label}
+      </Link>
+    );
+  })}
+</div>
 
          {/* Header actions */}
 <div className="flex items-center justify-self-end gap-1.5">
