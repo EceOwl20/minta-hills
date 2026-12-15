@@ -15,15 +15,22 @@ type Props = {
     | "countryside_villa_enquiry_click"
     | "pool_heating_enquiry_click"
     | "pool_villa_enquiry_click"
-    | "luxury_villa_enquiry_click";
-  landingGroup: 1 | 2 | 3 | 22 | 23 | 24 | 25 | 26;
+    | "luxury_villa_enquiry_click"
+    | "villa_enquiry_click"
+    | "booking_calendar_click"
+    | "partner_click";
+  landingGroup: 1 | 2 | 3 | 4 | 22 | 23 | 24 | 25 | 26;
   locale: BlogLocale;
-  ctaPosition?:
-    | "primary"
-    | "closing"
-    | "ota_direct_booking";
-  className?: string;
-  children: ReactNode;
+ctaPosition?:
+  | "primary"
+  | "closing"
+  | "ota_direct_booking"
+  | "article_body"
+  | "ota_partner";
+ partner?: string;
+ariaLabel?: string;
+className?: string;
+children: ReactNode;
 };
 
 export default function CommercialActionLink({
@@ -32,6 +39,8 @@ export default function CommercialActionLink({
   landingGroup,
   locale,
   ctaPosition,
+  partner,
+  ariaLabel,
   className,
   children,
 }: Props) {
@@ -40,6 +49,7 @@ export default function CommercialActionLink({
   return (
     <a
       href={href}
+       aria-label={ariaLabel}
       {...(isExternal
         ? {
             target: "_blank",
@@ -58,6 +68,16 @@ export default function CommercialActionLink({
           ad_group_id: String(landingGroup).padStart(2, "0"),
           page_language: locale,
           cta_position: ctaPosition ?? null,
+
+          ...(landingGroup === 4
+            ? {
+                placement: ctaPosition ?? null,
+              }
+            : {}),
+
+          ...(eventName === "partner_click" && partner
+            ? { partner }
+            : {}),
         });
       }}
       className={className}

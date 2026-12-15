@@ -16,6 +16,7 @@ import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
 import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
+import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
 
 import type {
   BlogLocale,
@@ -161,6 +162,10 @@ function getCommercialArticleSeo(
   locale: BlogLocale,
   postId: BlogPostSummary["id"]
 ) {
+  if (postId === "bookingPlatforms") {
+    return commercialBookingPlatforms[locale];
+  }
+
   if (postId === "luxuryVilla") {
     return commercialLuxuryVilla[locale];
   }
@@ -195,7 +200,6 @@ function getCommercialArticleSeo(
 
   return undefined;
 }
-
 export function buildBlogArticleMetadata({
   locale,
   post,

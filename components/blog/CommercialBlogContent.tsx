@@ -18,9 +18,18 @@ import { commercialModernCountrysideVilla } from "@/data/commercialModernCountry
 import CommercialArticleNavigation from "@/components/blog/CommercialArticleNavigation";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
+import type { ReactNode } from "react";
+import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
 
 const commercialArticles = {
-   luxuryVilla: {
+  bookingPlatforms: {
+    content: commercialBookingPlatforms,
+    landingGroup: 4,
+    eventName: "villa_enquiry_click",
+    faqId: "booking-platforms-blog-faq-heading",
+    useContact: true,
+  },
+  luxuryVilla: {
     content: commercialLuxuryVilla,
     landingGroup: 3,
     eventName: "luxury_villa_enquiry_click",
@@ -84,10 +93,7 @@ const commercialArticles = {
   },
 } as const;
 
-type CommercialPostId = Extract<
-  BlogPostId,
-  keyof typeof commercialArticles
->;
+type CommercialPostId = Extract<BlogPostId, keyof typeof commercialArticles>;
 
 type Props = {
   postId: CommercialPostId;
@@ -144,7 +150,6 @@ const commercialClosingFallbacks: Record<
   },
 };
 
-
 const articleClassName =
   "mx-auto w-[calc(100%_-_40px)] max-w-[920px] py-16 md:py-24";
 
@@ -169,18 +174,53 @@ function isExternalLink(href: string) {
 
     return (
       ["http:", "https:"].includes(url.protocol) &&
-      !["mintahills.com", "www.mintahills.com"].includes(
-        url.hostname
-      )
+      !["mintahills.com", "www.mintahills.com"].includes(url.hostname)
     );
   } catch {
     return false;
   }
 }
 
+function getBookingPlatformTracking(
+  href: string,
+):
+  | { eventName: "booking_calendar_click"; partner?: never }
+  | { eventName: "partner_click"; partner: string }
+  | undefined {
+  try {
+    const url = new URL(href);
+
+    if (url.protocol !== "https:") return undefined;
+
+    switch (url.hostname) {
+      case "minta-hills-kemer.rezervasyonal.com":
+        return { eventName: "booking_calendar_click" };
+
+      case "www.booking.com":
+        return { eventName: "partner_click", partner: "booking" };
+
+      case "www.airbnb.com":
+        return { eventName: "partner_click", partner: "airbnb" };
+
+      case "www.expedia.com":
+        return { eventName: "partner_click", partner: "expedia" };
+
+      case "www.etstur.com":
+        return { eventName: "partner_click", partner: "etstur" };
+
+      default:
+        return undefined;
+    }
+  } catch {
+    return undefined;
+  }
+}
+
 function InlineContent({
   block,
-}: {
+  postId,
+  locale,
+}: Props & {
   block: CommercialBlogTextBlock;
 }) {
   if (!block.segments?.length) {
@@ -192,22 +232,16 @@ function InlineContent({
       return <span key={index}>{segment.text}</span>;
     }
 
-    const isExternal = isExternalLink(segment.href);
-
     return (
-      <a
+      <ArticleLink
         key={`${segment.href}-${index}`}
         href={segment.href}
-        {...(isExternal
-          ? {
-              target: "_blank",
-              rel: "noopener noreferrer",
-            }
-          : {})}
+        postId={postId}
+        locale={locale}
         className="border-b border-current text-brand-dark transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none"
       >
         {segment.text}
-      </a>
+      </ArticleLink>
     );
   });
 }
@@ -215,7 +249,9 @@ function InlineContent({
 function ArticleBlock({
   block,
   index,
-}: {
+  postId,
+  locale,
+}: Props & {
   block: CommercialBlogBlock;
   index: number;
 }) {
@@ -264,7 +300,7 @@ function ArticleBlock({
                     >
                       {cell}
                     </td>
-                  )
+                  ),
                 )}
               </tr>
             ))}
@@ -280,7 +316,7 @@ function ArticleBlock({
         id={`section-${index}`}
         className="mt-16 scroll-mt-28 font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.1] tracking-[-0.03em] first:mt-0 md:mt-24"
       >
-        <InlineContent block={block} />
+        <InlineContent block={block} postId={postId} locale={locale} />
       </h2>
     );
   }
@@ -288,40 +324,34 @@ function ArticleBlock({
   if (block.type === "h3") {
     return (
       <h3 className="mt-10 font-serif text-[clamp(23px,2.2vw,32px)] font-normal leading-[1.25] tracking-[-0.02em]">
-        <InlineContent block={block} />
+        <InlineContent block={block} postId={postId} locale={locale} />
       </h3>
     );
   }
 
   if (block.type === "h4") {
-  return (
-    <h4 className="mt-8 font-serif text-[clamp(20px,1.8vw,26px)] font-normal leading-[1.3] tracking-[-0.015em] text-brand-dark">
-      <InlineContent block={block} />
-    </h4>
-  );
-}
+    return (
+      <h4 className="mt-8 font-serif text-[clamp(20px,1.8vw,26px)] font-normal leading-[1.3] tracking-[-0.015em] text-brand-dark">
+        <InlineContent block={block} postId={postId} locale={locale} />
+      </h4>
+    );
+  }
 
-if (block.type === "h5") {
-  return (
-    <h5 className="mt-6 font-sans text-[clamp(17px,1.5vw,20px)] font-medium leading-[1.4] text-brand-dark">
-      <InlineContent block={block} />
-    </h5>
-  );
-}
+  if (block.type === "h5") {
+    return (
+      <h5 className="mt-6 font-sans text-[clamp(17px,1.5vw,20px)] font-medium leading-[1.4] text-brand-dark">
+        <InlineContent block={block} postId={postId} locale={locale} />
+      </h5>
+    );
+  }
 
   if (block.type === "link" && block.href) {
-    const isExternal = isExternalLink(block.href);
-
     return (
       <p className="mt-7">
-        <a
+        <ArticleLink
           href={block.href}
-          {...(isExternal
-            ? {
-                target: "_blank",
-                rel: "noopener noreferrer",
-              }
-            : {})}
+          postId={postId}
+          locale={locale}
           className={linkClassName}
         >
           {block.text}
@@ -329,29 +359,74 @@ if (block.type === "h5") {
           <span aria-hidden="true" className="ml-2">
             ↗
           </span>
-        </a>
+        </ArticleLink>
       </p>
     );
   }
 
   return (
     <p className={paragraphClassName}>
-      <InlineContent block={block} />
+      <InlineContent block={block} postId={postId} locale={locale} />
     </p>
   );
 }
 
-function CommercialArticle({
+function ArticleLink({
+  href,
   postId,
   locale,
-}: Props) {
+  className,
+  children,
+}: Props & {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
+  const tracking =
+    postId === "bookingPlatforms"
+      ? getBookingPlatformTracking(href)
+      : undefined;
+
+  if (tracking) {
+    return (
+      <CommercialActionLink
+        href={href}
+        eventName={tracking.eventName}
+        landingGroup={4}
+        locale={locale}
+        ctaPosition="article_body"
+        partner={tracking.partner}
+        className={className}
+      >
+        {children}
+      </CommercialActionLink>
+    );
+  }
+
+  const isExternal = isExternalLink(href);
+
+  return (
+    <a
+      href={href}
+      {...(isExternal
+        ? {
+            target: "_blank",
+            rel: "noopener noreferrer",
+          }
+        : {})}
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+function CommercialArticle({ postId, locale }: Props) {
   const config = commercialArticles[postId];
 
-  const content: ArticleContentData =
-    config.content[locale];
+  const content: ArticleContentData = config.content[locale];
   const fallback = commercialClosingFallbacks[locale];
-  const closingTitle =
-    content.closingTitle.trim() || fallback.title;
+  const closingTitle = content.closingTitle.trim() || fallback.title;
   const closingParagraphs =
     content.closingParagraphs.length > 0
       ? content.closingParagraphs
@@ -372,6 +447,8 @@ function CommercialArticle({
               key={`${block.type}-${index}`}
               block={block}
               index={index}
+              postId={postId}
+              locale={locale}
             />
           ))}
         </div>
@@ -390,26 +467,21 @@ function CommercialArticle({
               key={`${link.href}-${index}`}
               block={link}
               index={index}
+              postId={postId}
+              locale={locale}
             />
           ))}
         </div>
       )}
 
       <div className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        <h2 className={closingTitleClassName}>
-          {closingTitle}
-        </h2>
+        <h2 className={closingTitleClassName}>{closingTitle}</h2>
 
-        {closingParagraphs.map(
-          (paragraph, index) => (
-            <p
-              key={index}
-              className={closingParagraphClassName}
-            >
-              {paragraph}
-            </p>
-          )
-        )}
+        {closingParagraphs.map((paragraph, index) => (
+          <p key={index} className={closingParagraphClassName}>
+            {paragraph}
+          </p>
+        ))}
 
         <CommercialActionLink
           href={content.closingAction.href}
@@ -427,18 +499,12 @@ function CommercialArticle({
 }
 
 export function isCommercialBlogPostId(
-  postId: BlogPostId
+  postId: BlogPostId,
 ): postId is CommercialPostId {
-  return Object.prototype.hasOwnProperty.call(
-    commercialArticles,
-    postId
-  );
+  return Object.prototype.hasOwnProperty.call(commercialArticles, postId);
 }
 
-export default function CommercialBlogContent({
-  postId,
-  locale,
-}: Props) {
+export default function CommercialBlogContent({ postId, locale }: Props) {
   const config = commercialArticles[postId];
 
   const contactHref = config.useContact
@@ -454,10 +520,7 @@ export default function CommercialBlogContent({
 
       <Ota2 landingGroup={config.landingGroup} />
 
-      <CommercialArticle
-        postId={postId}
-        locale={locale}
-      />
+      <CommercialArticle postId={postId} locale={locale} />
     </>
   );
 }

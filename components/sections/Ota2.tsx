@@ -1,9 +1,6 @@
 import Image from "next/image";
 import { hasLocale } from "next-intl";
-import {
-  getLocale,
-  getTranslations,
-} from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { bookingChannels } from "@/data/bookingChannels";
 import { routing } from "@/i18n/routing";
@@ -24,19 +21,50 @@ const logoScales: Record<string, string> = {
   tatilox: "scale-125",
 };
 
+function getTrackedPartner(href: string) {
+  try {
+    const url = new URL(href);
+
+    if (url.protocol !== "https:") {
+      return undefined;
+    }
+
+    switch (url.hostname) {
+      case "booking.com":
+      case "www.booking.com":
+        return "booking";
+
+      case "expedia.com":
+      case "www.expedia.com":
+        return "expedia";
+
+      case "airbnb.com":
+      case "www.airbnb.com":
+        return "airbnb";
+
+      case "etstur.com":
+      case "www.etstur.com":
+        return "etstur";
+
+      default:
+        return undefined;
+    }
+  } catch {
+    return undefined;
+  }
+}
+
 export default async function Ota2({
   landingGroup,
 }: {
-   landingGroup: 1 | 2 | 3 | 22 | 23 | 24 | 25 | 26;
+  landingGroup: 1 | 2 | 3 | 4 | 22 | 23 | 24 | 25 | 26;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();
   const locale = hasLocale(routing.locales, requestedLocale)
     ? requestedLocale
     : routing.defaultLocale;
-  const channels = bookingChannels.filter(
-    (channel) => channel.enabled
-  );
+  const channels = bookingChannels.filter((channel) => channel.enabled);
 
   if (channels.length === 0) return null;
 
@@ -52,39 +80,31 @@ export default async function Ota2({
               {t("eyebrow")}
             </p>
 
-            <div
-              aria-hidden="true"
-              className="my-6 h-px w-10 bg-black/25 "
-            />
+            <div aria-hidden="true" className="my-6 h-px w-10 bg-black/25 " />
 
             <h2
               id="ota2-title"
               className="font-serif text-[clamp(40px,5vw,70px)] font-normal leading-[1.02] tracking-[-0.03em] text-white"
             >
               {t("title")}
-              <span className="block italic text-white">
-                {t("subtitle")}
-              </span>
+              <span className="block italic text-white">{t("subtitle")}</span>
             </h2>
 
             <p className="mt-6 max-w-[500px] text-[14px] font-light leading-[1.9] text-text-body text-white">
               {t("description")}
             </p>
 
-           <CommercialActionLink
-  href={getReservationUrl(locale)}
-  eventName="booking_click"
-  landingGroup={landingGroup}
-  locale={locale}
-  ctaPosition="ota_direct_booking"
-  className="group text-black justify-center px-3 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none  rounded-4xl"
->
-              <Image
-                src={mintalogo}
-                alt=""
-                width={50}
-                height={50}
-              />
+            <CommercialActionLink
+              href={getReservationUrl(locale)}
+              eventName={
+                landingGroup === 4 ? "booking_calendar_click" : "booking_click"
+              }
+              landingGroup={landingGroup}
+              locale={locale}
+              ctaPosition="ota_direct_booking"
+              className="group text-black justify-center px-3 mt-8 inline-flex min-h-11 items-center bg-white gap-1 border-b border-white pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-opacity duration-200 hover:opacity-55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none  rounded-4xl"
+            >
+              <Image src={mintalogo} alt="" width={50} height={50} />
               {t("directBooking")}
               <span
                 aria-hidden="true"
@@ -112,9 +132,12 @@ export default async function Ota2({
             className="mt-8 grid grid-cols-2 border-l border-t border-white/10 md:grid-cols-3 xl:grid-cols-5"
           >
             {channels.map((channel) => {
-              const href =
-                channel.localizedUrls?.[locale] ??
-                channel.href;
+              const href = channel.localizedUrls?.[locale] ?? channel.href;
+
+              const partner =
+                landingGroup === 4 && href
+                  ? getTrackedPartner(href)
+                  : undefined;
 
               const logo = (
                 <div className="relative h-[54px] w-full max-w-[150px] md:h-[64px] md:max-w-[170px]">
@@ -138,20 +161,37 @@ export default async function Ota2({
               return (
                 <li
                   key={channel.id}
-                  className="min-w-0 overflow-hidden border-b border-r border-black/10 bg-white "
+                  className="min-w-0 overflow-hidden border-b border-r border-black/10 bg-white"
                 >
                   {href ? (
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t("visitPlatform", {
-                        platform: channel.name,
-                      })}
-                      className={itemClassName}
-                    >
-                      {logo}
-                    </a>
+                    partner ? (
+                      <CommercialActionLink
+                        href={href}
+                        eventName="partner_click"
+                        landingGroup={landingGroup}
+                        locale={locale}
+                        ctaPosition="ota_partner"
+                        partner={partner}
+                        ariaLabel={t("visitPlatform", {
+                          platform: channel.name,
+                        })}
+                        className={itemClassName}
+                      >
+                        {logo}
+                      </CommercialActionLink>
+                    ) : (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("visitPlatform", {
+                          platform: channel.name,
+                        })}
+                        className={itemClassName}
+                      >
+                        {logo}
+                      </a>
+                    )
                   ) : (
                     <div className={itemClassName}>{logo}</div>
                   )}

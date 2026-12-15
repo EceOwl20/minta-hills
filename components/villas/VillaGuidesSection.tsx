@@ -16,7 +16,9 @@ export default async function VillaGuidesSection({ posts }: Props) {
   ]);
 
 const useFourColumns =
-  posts.length === 4 || posts.length >= 7;
+  posts.length === 4 ||
+  (posts.length >= 7 &&
+    (posts.length % 4 === 0 || posts.length % 3 !== 0));
 
 const gridColumns = useFourColumns
   ? "xl:grid-cols-8"

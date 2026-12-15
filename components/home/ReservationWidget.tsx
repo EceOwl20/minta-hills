@@ -97,11 +97,13 @@ if (!contactHref) {
         ? "pool_villa_enquiry_click"
         : landingGroup === 3
           ? "luxury_villa_enquiry_click"
-          : landingGroup === 22
-            ? "countryside_villa_enquiry_click"
-            : landingGroup === 23
-              ? "capacity_enquiry_click"
-              : "availability_contact_click";
+          : landingGroup === 4
+            ? "villa_enquiry_click"
+            : landingGroup === 22
+              ? "countryside_villa_enquiry_click"
+              : landingGroup === 23
+                ? "capacity_enquiry_click"
+                : "availability_contact_click";
 
   pushGoogleTagManagerEvent({
     event: eventName,
@@ -110,6 +112,10 @@ if (!contactHref) {
     ad_group_id: String(landingGroup).padStart(2, "0"),
     page_language: locale,
     cta_position: "reservation_widget",
+
+    ...(landingGroup === 4
+      ? { placement: "reservation_widget" }
+      : {}),
   });
 }
 

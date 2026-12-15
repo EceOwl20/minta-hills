@@ -24,6 +24,7 @@ import VillaLocationSection from "@/components/villas/VillaLocationSection";
 import { createPageMetadata } from "@/lib/metadata";
 
 const villaGuidePostIds = new Set<BlogPostId>([
+  "bookingPlatforms",
   "luxuryVilla",
   "poolVilla",
   "heatedPoolVilla",

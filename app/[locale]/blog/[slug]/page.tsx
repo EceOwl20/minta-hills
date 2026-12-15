@@ -33,8 +33,10 @@ import { commercialModernCountrysideVilla } from "@/data/commercialModernCountry
 import type { CommercialBlogPostId } from "@/data/blog";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
+import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
 
 const commercialBlogContents = {
+  bookingPlatforms: commercialBookingPlatforms,
   luxuryVilla: commercialLuxuryVilla,
   poolVilla: commercialPoolVilla,
   heatedPoolVilla: commercialHeatedPoolVilla,
@@ -131,9 +133,9 @@ const jsonLd = buildBlogArticleJsonLd({
   post,
   homeLabel: t("breadcrumbs.home"),
   blogLabel: t("breadcrumbs.blog"),
-  faqs: isCommercialBlogPostId(post.id)
-    ? commercialBlogContents[post.id][locale].faqs
-    : undefined,
+faqs: isCommercialBlogPostId(post.id)
+  ? commercialBlogContents[post.id][locale].faqs
+  : undefined,
 });
 
   return (

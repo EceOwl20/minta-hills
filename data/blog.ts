@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "bookingPlatforms"
   | "luxuryVilla"
   | "poolVilla"
   | "heatedPoolVilla"
@@ -20,6 +21,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "bookingPlatforms"
   | "luxuryVilla"
   | "poolVilla"
   | "heatedPoolVilla"
@@ -40,6 +42,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "bookingPlatforms",
+  slugs: {
+    tr: "kemer-villa-rezervasyon-platformlari",
+    en: "kemer-villa-booking-platforms",
+    de: "villa-in-kemer-buchen-portale",
+    ru: "bronirovanie-villy-v-kemere",
+  },
+  image: "/images/exteriors/new/garden3.jpg",
+  publishedAt: "2026-12-15",
+  status: "published",
+},
   {
   id: "luxuryVilla",
   slugs: {
