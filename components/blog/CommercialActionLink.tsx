@@ -17,20 +17,21 @@ type Props = {
     | "pool_villa_enquiry_click"
     | "luxury_villa_enquiry_click"
     | "villa_enquiry_click"
+    | "seasonal_enquiry_click"
     | "booking_calendar_click"
     | "partner_click";
-  landingGroup: 1 | 2 | 3 | 4 | 22 | 23 | 24 | 25 | 26;
+  landingGroup: 1 | 2 | 3 | 4 | 5 | 22 | 23 | 24 | 25 | 26;
   locale: BlogLocale;
-ctaPosition?:
-  | "primary"
-  | "closing"
-  | "ota_direct_booking"
-  | "article_body"
-  | "ota_partner";
- partner?: string;
-ariaLabel?: string;
-className?: string;
-children: ReactNode;
+  ctaPosition?:
+    | "primary"
+    | "closing"
+    | "ota_direct_booking"
+    | "article_body"
+    | "ota_partner";
+  partner?: string;
+  ariaLabel?: string;
+  className?: string;
+  children: ReactNode;
 };
 
 export default function CommercialActionLink({
@@ -46,10 +47,13 @@ export default function CommercialActionLink({
 }: Props) {
   const isExternal = href.startsWith("http");
 
+  const supportsPlacement =
+    landingGroup === 4 || landingGroup === 5;
+
   return (
     <a
       href={href}
-       aria-label={ariaLabel}
+      aria-label={ariaLabel}
       {...(isExternal
         ? {
             target: "_blank",
@@ -69,7 +73,7 @@ export default function CommercialActionLink({
           page_language: locale,
           cta_position: ctaPosition ?? null,
 
-          ...(landingGroup === 4
+          ...(supportsPlacement
             ? {
                 placement: ctaPosition ?? null,
               }

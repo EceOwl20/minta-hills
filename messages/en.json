@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "seasonalVilla": {
+  "title": "Kemer Villa Holidays | Seasonal Rentals at Minta Hills",
+  "excerpt": "Explore a furnished villa in Kemer for the summer season. Check the layout for up to six guests and ask about one house for your dates and the full cost.",
+  "imageAlt": "Minta Hills villas and the shared pool among orange trees"
+},
   "bookingPlatforms": {
   "title": "Kemer Villa Bookings | Find and Compare Minta Hills in Antalya",
   "excerpt": "Find Minta Hills in Kemer on Booking.com, Airbnb and Expedia. Compare villa layouts, the full price for your dates and booking terms, or ask us directly.",
@@ -1612,6 +1617,21 @@
   "contactTitle": "Contact",
   "contactDescription": "If you have questions about cookies and similar technologies used on our website, please contact us through our contact page.",
   "contactLink": "Contact Page"
+},
+
+"SeasonalStayCalculator": {
+  "eyebrow": "Seasonal Villa Holidays",
+  "title": "Calculate the length of your stay",
+  "description": "Select your preferred arrival and departure dates to calculate the total number of nights.",
+  "checkIn": "Arrival date",
+  "checkOut": "Departure date",
+  "selectDates": "Please select your arrival and departure dates.",
+  "invalidDate": "Please select a valid date.",
+  "invalidRange": "The departure date must be after the arrival date.",
+  "resultLabel": "Total length of your stay",
+  "nights": "{count, plural, one {# night} other {# nights}}",
+  "disclaimer": "This calculation only shows the length of your stay. It does not guarantee pricing, availability or a continuous stay in the same villa.",
+  "calendarAction": "View the official booking calendar"
 }
 
 }

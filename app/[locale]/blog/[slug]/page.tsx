@@ -34,8 +34,10 @@ import type { CommercialBlogPostId } from "@/data/blog";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
 import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
+import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
 
 const commercialBlogContents = {
+  seasonalVilla: commercialSeasonalVilla,
   bookingPlatforms: commercialBookingPlatforms,
   luxuryVilla: commercialLuxuryVilla,
   poolVilla: commercialPoolVilla,

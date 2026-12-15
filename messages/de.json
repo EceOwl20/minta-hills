@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "seasonalVilla": {
+  "title": "Villa in Kemer für die ganze Saison mieten",
+  "excerpt": "Planen Sie Ihren Sommer in Kemer. Entdecken Sie möblierte Villen für bis zu sechs Gäste und fragen Sie nach demselben Haus und dem Gesamtpreis für Ihre Reise.",
+  "imageAlt": "Villen und gemeinsamer Pool zwischen den Orangenbäumen bei Minta Hills"
+},
   "bookingPlatforms": {
   "title": "Villa in Kemer buchen und die Angebote für Minta Hills vergleichen",
   "excerpt": "Finden Sie Minta Hills auf Booking.com, Airbnb und Expedia. Vergleichen Sie Lage, Betten und Gesamtpreis oder fragen Sie Ihre Reisedaten direkt bei uns an.",
@@ -1612,5 +1617,20 @@
   "contactTitle": "Kontakt",
   "contactDescription": "Bei Fragen zu Cookies und ähnlichen Technologien auf unserer Website können Sie uns über unsere Kontaktseite erreichen.",
   "contactLink": "Kontaktseite"
+},
+
+"SeasonalStayCalculator": {
+  "eyebrow": "Villa zur Saisonmiete",
+  "title": "Berechnen Sie Ihre Aufenthaltsdauer",
+  "description": "Wählen Sie Ihr gewünschtes Anreise- und Abreisedatum, um die Anzahl der Übernachtungen zu berechnen.",
+  "checkIn": "Anreisedatum",
+  "checkOut": "Abreisedatum",
+  "selectDates": "Bitte wählen Sie Ihr Anreise- und Abreisedatum.",
+  "invalidDate": "Bitte wählen Sie ein gültiges Datum.",
+  "invalidRange": "Das Abreisedatum muss nach dem Anreisedatum liegen.",
+  "resultLabel": "Ihre gesamte Aufenthaltsdauer",
+  "nights": "{count, plural, one {# Nacht} other {# Nächte}}",
+  "disclaimer": "Diese Berechnung zeigt lediglich die Aufenthaltsdauer. Sie garantiert weder den Preis noch die Verfügbarkeit oder einen durchgehenden Aufenthalt in derselben Villa.",
+  "calendarAction": "Offiziellen Buchungskalender auf Englisch öffnen"
 }
 }

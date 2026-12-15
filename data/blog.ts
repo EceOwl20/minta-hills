@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "seasonalVilla"
   | "bookingPlatforms"
   | "luxuryVilla"
   | "poolVilla"
@@ -21,6 +22,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "seasonalVilla"
   | "bookingPlatforms"
   | "luxuryVilla"
   | "poolVilla"
@@ -42,6 +44,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "seasonalVilla",
+  slugs: {
+    tr: "kemer-sezonluk-kiralik-villa",
+    en: "seasonal-villa-rental-in-kemer",
+    de: "villa-in-kemer-zur-saisonmiete",
+    ru: "arenda-villy-na-sezon-v-kemere",
+  },
+  image: "/images/exteriors/new/gardengate2.jpg",
+  publishedAt: "2026-12-15",
+  status: "published",
+},
   {
   id: "bookingPlatforms",
   slugs: {

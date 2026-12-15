@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "seasonalVilla": {
+  "title": "Kemer Villa Tatili | Sezonluk Kiralık Villa Seçenekleri",
+  "excerpt": "Kemer’de sezonluk villa kiralamak için tarihlerinizi paylaşın. Üç yatak odalı eşyalı evleri inceleyin, aynı villada kesintisiz kalış ve toplam fiyatı sorun.",
+  "imageAlt": "Portakal ağaçları arasında Minta Hills villaları ve ortak havuz"
+},
   "bookingPlatforms": {
   "title": "Kemer Villa Rezervasyonu | Minta Hills Hangi Platformlarda?",
   "excerpt": "Minta Hills’i Booking.com, Airbnb, Etstur ve Expedia’da bulun. Kemer’deki villaların adresini, yatak düzenini ve toplam fiyatını karşılaştırın.",
@@ -1612,5 +1617,20 @@
   "contactTitle": "İletişim",
   "contactDescription": "Web sitemizde kullanılan çerezler ve benzer teknolojiler hakkında sorularınız için iletişim sayfamız üzerinden bizimle iletişime geçebilirsiniz.",
   "contactLink": "İletişim Sayfası"
+},
+
+"SeasonalStayCalculator": {
+  "eyebrow": "Sezonluk Villa Tatili",
+  "title": "Konaklama sürenizi hesaplayın",
+  "description": "Planladığınız giriş ve çıkış tarihlerini seçerek toplam konaklama sürenizi öğrenin.",
+  "checkIn": "Giriş tarihi",
+  "checkOut": "Çıkış tarihi",
+  "selectDates": "Lütfen giriş ve çıkış tarihlerinizi seçin.",
+  "invalidDate": "Lütfen geçerli bir tarih seçin.",
+  "invalidRange": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+  "resultLabel": "Toplam konaklama süreniz",
+  "nights": "{count, number} gece",
+  "disclaimer": "Bu hesaplama yalnızca konaklama süresini gösterir. Fiyat, müsaitlik veya aynı villada kesintisiz konaklama garantisi vermez.",
+  "calendarAction": "Resmî rezervasyon takvimini inceleyin"
 }
 }

@@ -18,10 +18,19 @@ import { commercialModernCountrysideVilla } from "@/data/commercialModernCountry
 import CommercialArticleNavigation from "@/components/blog/CommercialArticleNavigation";
 import { commercialPoolVilla } from "@/data/commercialPoolVilla";
 import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
+import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
+import SeasonalStayCalculator from "@/components/blog/SeasonalStayCalculator";
 
 const commercialArticles = {
+  seasonalVilla: {
+    content: commercialSeasonalVilla,
+    landingGroup: 5,
+    eventName: "seasonal_enquiry_click",
+    faqId: "seasonal-villa-blog-faq-heading",
+    useContact: true,
+  },
   bookingPlatforms: {
     content: commercialBookingPlatforms,
     landingGroup: 4,
@@ -402,17 +411,20 @@ function ArticleLink({
   className: string;
   children: ReactNode;
 }) {
-  const tracking =
-    postId === "bookingPlatforms"
-      ? getBookingPlatformTracking(href)
-      : undefined;
+  const { landingGroup } = commercialArticles[postId];
+
+  const supportsPlatformTracking = landingGroup === 4 || landingGroup === 5;
+
+  const tracking = supportsPlatformTracking
+    ? getBookingPlatformTracking(href)
+    : undefined;
 
   if (tracking) {
     return (
       <CommercialActionLink
         href={href}
         eventName={tracking.eventName}
-        landingGroup={4}
+        landingGroup={landingGroup}
         locale={locale}
         ctaPosition="article_body"
         partner={tracking.partner}
@@ -445,6 +457,12 @@ function CommercialArticle({ postId, locale }: Props) {
   const config = commercialArticles[postId];
 
   const content: ArticleContentData = config.content[locale];
+
+  const calculatorAfterIndex =
+    postId === "seasonalVilla"
+      ? content.blocks.findIndex((block) => block.type === "table")
+      : -1;
+
   const fallback = commercialClosingFallbacks[locale];
   const closingTitle = content.closingTitle.trim() || fallback.title;
   const closingParagraphs =
@@ -463,13 +481,18 @@ function CommercialArticle({ postId, locale }: Props) {
 
         <div>
           {content.blocks.map((block, index) => (
-            <ArticleBlock
-              key={`${block.type}-${index}`}
-              block={block}
-              index={index}
-              postId={postId}
-              locale={locale}
-            />
+            <Fragment key={`${block.type}-${index}`}>
+              <ArticleBlock
+                block={block}
+                index={index}
+                postId={postId}
+                locale={locale}
+              />
+
+              {index === calculatorAfterIndex && (
+                <SeasonalStayCalculator locale={locale} />
+              )}
+            </Fragment>
           ))}
         </div>
       </div>

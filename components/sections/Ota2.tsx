@@ -57,7 +57,7 @@ function getTrackedPartner(href: string) {
 export default async function Ota2({
   landingGroup,
 }: {
-  landingGroup: 1 | 2 | 3 | 4 | 22 | 23 | 24 | 25 | 26;
+  landingGroup: 1 | 2 | 3 | 4 | 5 | 22 | 23 | 24 | 25 | 26;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();
@@ -65,6 +65,9 @@ export default async function Ota2({
     ? requestedLocale
     : routing.defaultLocale;
   const channels = bookingChannels.filter((channel) => channel.enabled);
+
+  const supportsPlatformTracking =
+  landingGroup === 4 || landingGroup === 5;
 
   if (channels.length === 0) return null;
 
@@ -96,9 +99,11 @@ export default async function Ota2({
 
             <CommercialActionLink
               href={getReservationUrl(locale)}
-              eventName={
-                landingGroup === 4 ? "booking_calendar_click" : "booking_click"
-              }
+             eventName={
+  supportsPlatformTracking
+    ? "booking_calendar_click"
+    : "booking_click"
+}
               landingGroup={landingGroup}
               locale={locale}
               ctaPosition="ota_direct_booking"
@@ -134,10 +139,10 @@ export default async function Ota2({
             {channels.map((channel) => {
               const href = channel.localizedUrls?.[locale] ?? channel.href;
 
-              const partner =
-                landingGroup === 4 && href
-                  ? getTrackedPartner(href)
-                  : undefined;
+             const partner =
+  supportsPlatformTracking && href
+    ? getTrackedPartner(href)
+    : undefined;
 
               const logo = (
                 <div className="relative h-[54px] w-full max-w-[150px] md:h-[64px] md:max-w-[170px]">
