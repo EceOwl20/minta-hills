@@ -18,6 +18,17 @@ Türkçe temel sayfalar, tesis bilgileri ve Kemer gezi rehberleri.
 - [Galeri](tr/galeri): Villalar, bahçe, havuz ve ortak alanların fotoğrafları.
 - [Journal](tr/blog): Kemer gezi rehberleri ve villa tatili yazıları.
 - [İletişim](tr/iletisim): Adres, telefon, WhatsApp, e-posta ve konum bilgileri.
+- [Kemer'de özel villa tatili](tr/blog/kemer-ozel-villa): Aileler ve çiftler için villanın tamamının özel kullanımı, ortak bahçe ve havuz, balkon mahremiyeti ve rezervasyon bilgileri.
+- [Kemer'de sezonluk kiralık villa](tr/blog/kemer-sezonluk-kiralik-villa): Sezonluk konaklama, eşyalı villa seçenekleri, uzun süreli müsaitlik ve toplam fiyat bilgileri.
+- [Kemer villa rezervasyon platformları](tr/blog/kemer-villa-rezervasyon-platformlari): Minta Hills'in resmî rezervasyon kanalı, Booking.com, Airbnb, Expedia ve diğer rezervasyon seçenekleri.
+- [Kemer'de lüks villa tatili](tr/blog/kemer-luks-villa): Portakal bahçesindeki 145 m² villalar, Köşe, Standart ve Promo Villa seçenekleri.
+- [Kemer'de havuzlu villa](tr/blog/kemer-havuzlu-villa): Ortak açık yüzme havuzuna sahip villalar, aile tatili ve haftalık konaklama seçenekleri.
+- [Kemer'de ısıtmalı havuzlu villa](tr/blog/kemer-isitmali-havuzlu-villa): Ortak ısıtmalı havuz, mevsimsel kullanım koşulları ve villa olanakları.
+- [Kemer'de modern kır villası](tr/blog/kemer-modern-kir-villasi): Portakal bahçesinde modern villa yaşamı, balkonlar, doğal çevre ve konaklama seçenekleri.
+- [Kemer'de villa kapasitesi ve yatak yerleşimi](tr/blog/kemerde-villa-kapasitesi-ve-yatak-yerlesimi): İki ile altı misafir için üç yatak odası, iki çift kişilik ve iki tek kişilik yatak düzeni.
+- [Kemer'de yaz kış kiralık villa](tr/blog/kemer-yaz-kis-kiralik-villa): Dört mevsim konaklama, yerden ısıtma, klima ve villa donanımı.
+- [Kemer'de villa kiralama ve rezervasyon](tr/blog/kemerde-villa-kiralama-ve-rezervasyon): Villa seçimi, müsaitlik sorgulama, fiyat karşılaştırma ve rezervasyon adımları.
+- [Kemer villa seçenekleri ve Minta Hills](tr/blog/kemer-villa): Minta Hills villalarına, oda düzenine, ortak alanlara, konuma ve aile konaklamasına ilişkin genel rehber.
 - [Çıralı, Yanartaş ve Olympos gezi rehberi](tr/blog/cirali-yanartas-olympos-gezi-rehberi): Doğa ve tarihi birleştiren bir günlük rota.
 - [Tahtalı Dağı ve Olympos Teleferik rehberi](tr/blog/tahtali-dagi-olympos-teleferik-rehberi): Zirve ziyareti için hava, kıyafet ve zamanlama önerileri.
 - [Phaselis Antik Kenti gezi rehberi](tr/blog/phaselis-antik-kenti-gezi-rehberi): Koylar, kalıntılar ve ziyaret hazırlıkları.
@@ -36,6 +47,17 @@ English pages covering the property, its facilities and Kemer travel guides.
 - [Gallery](en/gallery): Photos of the villas, garden, pool and shared areas.
 - [Journal](en/blog): Kemer travel guides and villa holiday articles.
 - [Contact](en/contact): Address, phone, WhatsApp, email and location details.
+- [Private villa in Kemer](en/blog/private-villa-in-kemer): Exclusive use of an entire villa for families and couples, shared gardens and pool, balcony privacy and booking information.
+- [Seasonal villa rental in Kemer](en/blog/seasonal-villa-rental-in-kemer): Furnished villas for seasonal stays, extended availability and total rental costs.
+- [Kemer villa booking platforms](en/blog/kemer-villa-booking-platforms): Official Minta Hills reservations, Booking.com, Airbnb, Expedia and other booking channels.
+- [Luxury villas in Kemer](en/blog/luxury-villas-in-kemer): Explore 145 m² villas among orange trees, including Corner, Standard and Promo Villa options.
+- [Kemer villas with a pool](en/blog/kemer-villas-with-pool): Villas with a shared outdoor swimming pool, family holidays and weekly stays.
+- [Kemer villa with a heated pool](en/blog/kemer-villa-with-heated-pool): Shared heated swimming pool, seasonal operating conditions and villa amenities.
+- [Modern countryside villa in Kemer](en/blog/modern-countryside-villa-in-kemer): Modern villa living among orange groves, balconies, natural surroundings and accommodation options.
+- [Villa capacity and bedroom layout in Kemer](en/blog/villa-capacity-and-bedroom-layout-in-kemer): Three bedrooms, two double beds and two single beds for parties of two to six guests.
+- [Year-round villa rental in Kemer](en/blog/year-round-villa-rental-in-kemer): Four-season accommodation, underfloor heating, air conditioning and villa facilities.
+- [Rent and book a villa in Kemer](en/blog/rent-and-book-a-villa-in-kemer): Villa selection, availability enquiries, price comparisons and booking steps.
+- [Villas in Kemer at Minta Hills](en/blog/villas-in-kemer): A comprehensive guide to Minta Hills villas, room layouts, shared areas, location and family accommodation.
 - [Çıralı, Yanartaş and Olympos travel guide](en/blog/cirali-yanartas-olympos-travel-guide): A one-day route combining nature and history.
 - [Tahtalı Mountain and Olympos Cable Car guide](en/blog/tahtali-mountain-olympos-cable-car-guide): Weather, clothing and timing advice for a summit visit.
 - [Phaselis Ancient City travel guide](en/blog/phaselis-ancient-city-travel-guide): Bays, ruins and practical visit preparation.
@@ -54,6 +76,17 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Galerie](de/galerie): Fotos der Villen, des Gartens, des Pools und der Gemeinschaftsbereiche.
 - [Journal](de/blog): Reiseführer für Kemer und Beiträge zum Villenurlaub.
 - [Kontakt](de/kontakt): Adresse, Telefon, WhatsApp, E-Mail und Standortinformationen.
+- [Private Villa in Kemer](de/blog/private-villa-in-kemer): Alleinige Nutzung einer ganzen Villa für Familien und Paare, Gemeinschaftsgarten, Außenpool, Privatsphäre und Buchungsinformationen.
+- [Villa in Kemer zur Saisonmiete](de/blog/villa-in-kemer-zur-saisonmiete): Möblierte Villen für längere Aufenthalte, saisonale Verfügbarkeit und Gesamtpreise.
+- [Buchungsportale für Villen in Kemer](de/blog/villa-in-kemer-buchen-portale): Offizielle Buchungsmöglichkeiten bei Minta Hills sowie Booking.com, Airbnb, Expedia und weitere Plattformen.
+- [Luxusvilla in Kemer](de/blog/luxusvilla-in-kemer): Villen mit 145 m² Wohnfläche im Orangengarten sowie Eckvillen, Standard- und Promo-Villen.
+- [Villa mit Pool in Kemer](de/blog/villa-mit-pool-in-kemer): Villen mit gemeinsamem Außenpool für Familienurlaub und wochenweise Aufenthalte.
+- [Villa mit beheiztem Pool in Kemer](de/blog/villa-mit-beheiztem-pool-in-kemer): Beheizter Gemeinschaftspool, saisonale Nutzungsbedingungen und Ausstattung der Villen.
+- [Moderne Landvilla in Kemer](de/blog/moderne-landvilla-in-kemer): Modernes Wohnen im Orangengarten, Balkone, natürliche Umgebung und Unterkunftsmöglichkeiten.
+- [Villa in Kemer: Belegung und Schlafzimmer](de/blog/villa-in-kemer-belegung-und-schlafzimmer): Drei Schlafzimmer, zwei Doppelbetten und zwei Einzelbetten für zwei bis sechs Gäste.
+- [Villa in Kemer ganzjährig mieten](de/blog/villa-in-kemer-ganzjaehrig-mieten): Urlaub zu jeder Jahreszeit mit Fußbodenheizung, Klimaanlage und eigener Küche.
+- [Eine Villa in Kemer mieten und buchen](de/blog/eine-villa-in-kemer-mieten-und-buchen): Villenauswahl, Verfügbarkeitsanfragen, Preisvergleich und Buchungsschritte.
+- [Villen in Kemer bei Minta Hills](de/blog/villen-in-kemer): Umfassender Überblick über die Villen, Raumaufteilung, Gemeinschaftsbereiche, Lage und Familienurlaub.
 - [Reiseführer für Çıralı, Yanartaş und Olympos](de/blog/cirali-yanartas-olympos-reisefuehrer): Eine Tagesroute, die Natur und Geschichte verbindet.
 - [Tahtalı-Berg und Olympos-Seilbahn](de/blog/tahtali-berg-olympos-seilbahn-reisefuehrer): Tipps zu Wetter, Kleidung und Besuchszeit für den Gipfel.
 - [Reiseführer zur antiken Stadt Phaselis](de/blog/phaselis-antike-stadt-reisefuehrer): Buchten, Ruinen und praktische Besuchsvorbereitung.
@@ -72,6 +105,17 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Галерея](ru/galereya): Фотографии вилл, сада, бассейна и общих зон.
 - [Журнал](ru/blog): Путеводители по Кемеру и статьи об отдыхе на вилле.
 - [Контакты](ru/kontakty): Адрес, телефон, WhatsApp, электронная почта и местоположение.
+- [Частная вилла в Кемере](ru/blog/chastnaya-villa-v-kemere): Аренда целой виллы для семьи или пары, общий сад и бассейн, уединение на балконах и условия бронирования.
+- [Аренда виллы на сезон в Кемере](ru/blog/arenda-villy-na-sezon-v-kemere): Меблированные виллы для длительного проживания, свободные даты и полная стоимость аренды.
+- [Платформы бронирования вилл в Кемере](ru/blog/bronirovanie-villy-v-kemere): Официальное бронирование Minta Hills, Booking.com, Airbnb, Expedia и другие платформы.
+- [Роскошные виллы в Кемере](ru/blog/roskoshnye-villy-v-kemere): Виллы площадью 145 м² среди апельсиновых деревьев, угловые, стандартные и промовиллы.
+- [Вилла с бассейном в Кемере](ru/blog/villa-s-basseynom-v-kemere): Виллы с общим открытым бассейном для семейного отдыха и проживания на неделю.
+- [Вилла с подогреваемым бассейном в Кемере](ru/blog/villa-s-podogrevaemym-basseynom-v-kemere): Общий бассейн с подогревом, сезонные условия использования и удобства вилл.
+- [Современная загородная вилла в Кемере](ru/blog/sovremennaya-zagorodnaya-villa-v-kemere): Современные виллы в апельсиновом саду, балконы, природное окружение и варианты проживания.
+- [Вместимость и спальни виллы в Кемере](ru/blog/vmestimost-i-spalni-villy-v-kemere): Три спальни, две двуспальные и две односпальные кровати для двух–шести гостей.
+- [Аренда виллы в Кемере круглый год](ru/blog/arenda-villy-v-kemere-kruglyy-god): Круглогодичное проживание, тёплые полы, кондиционеры и оснащение вилл.
+- [Аренда и бронирование виллы в Кемере](ru/blog/arenda-i-bronirovanie-villy-v-kemere): Выбор виллы, проверка свободных дат, сравнение цен и этапы бронирования.
+- [Виллы Minta Hills в Кемере](ru/blog/villy-v-kemere): Подробный обзор вилл, планировки комнат, общих зон, расположения и семейного отдыха.
 - [Путеводитель по Чиралы, Янарташу и Олимпосу](ru/blog/cirali-yanartas-olympos-putevoditel): Однодневный маршрут, объединяющий природу и историю.
 - [Гора Тахталы и канатная дорога Олимпос](ru/blog/tahtali-olympos-kanatnaya-doroga): Советы по погоде, одежде и времени посещения вершины.
 - [Путеводитель по античному городу Фаселис](ru/blog/phaselis-putevoditel): Бухты, руины и практическая подготовка к посещению.

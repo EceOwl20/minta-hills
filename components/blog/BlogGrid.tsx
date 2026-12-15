@@ -18,7 +18,7 @@ export default async function BlogGrid({
       aria-label={t("gridLabel")}
       className="
         mx-auto
-        w-[calc(100%-40px)]
+        w-[calc(100%_-_40px)]
         max-w-[1620px]
 
         py-16
