@@ -937,6 +937,16 @@
 },
 
 "BlogPosts": {
+  "directVillaRental": {
+  "title": "Kemer Villa Rental | Book Direct with Minta Hills",
+  "excerpt": "Contact the Minta Hills team in Kemer. Ask which villa is available, who handles your booking and what the full stay costs for up to six guests.",
+  "imageAlt": "Eight Minta Hills villas arranged around the garden and shared pool"
+},
+  "holidayVilla": {
+  "title": "Kemer Villa Holidays in the Orange Grove at Minta Hills",
+  "excerpt": "Plan a villa holiday in Kemer for two or a family of six. Explore three bedrooms, your own kitchen, a shared pool and a week of trips from Minta Hills.",
+  "imageAlt": "Minta Hills villas and shared outdoor pool among orange trees"
+},
   "villaRentalPrices": {
   "title": "Kemer Villa Rental Prices | Minta Hills in Antalya",
   "excerpt": "Get a quote for your stay in Kemer. Compare nightly and weekly villa rental prices, see what’s included and work out the cost per guest at Minta Hills.",
@@ -1708,6 +1718,126 @@
     "resultLabel": "Length of stay",
     "nights": "{count, plural, one {# night} other {# nights}}"
   }
-}
+},
+
+"HolidayPlanner": {
+    "eyebrow": "PLAN YOUR HOLIDAY",
+    "title": "Find a holiday idea for your stay in Kemer",
+    "description": "Choose a theme. Add your travel dates if you would like an idea suited to the length of your stay.",
+    "themeLabel": "Your holiday theme",
+    "datesLabel": "Stay dates (optional)",
+    "datesHelp": "Dates are used only to calculate the number of nights in this planner.",
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "invalidDate": "Choose valid dates.",
+    "invalidRange": "The departure date must be after the arrival date.",
+    "selectBothDates": "Choose both dates to see the number of nights.",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "planLabels": {
+      "general": "Holiday idea",
+      "short": "Short break idea",
+      "long": "Longer stay idea"
+    },
+    "disclaimer": "These are illustrative suggestions, not a price, availability check or booking guarantee. Check pool opening hours, excursion conditions and transport separately.",
+    "calendarAction": "Open the booking calendar",
+    "themes": {
+      "family": {
+        "label": "Family holiday",
+        "general": "Share breakfast in your own kitchen and plan time in the shared grove and pool around the children’s rest times.",
+        "short": "If you have a full day, choose Phaselis or the Kemer coast and return to the villa for a rest. Make time for a swim if the shared pool is open.",
+        "long": "Alternate outings to Phaselis, the coast and Tahtalı with quieter days at the villa. Let the children choose an activity for one day."
+      },
+      "couples": {
+        "label": "Couples’ break",
+        "general": "Make time for balcony coffee, a stroll in Kemer and dinner together in your own kitchen.",
+        "short": "Explore central Kemer and the marina on one day, then enjoy an evening together back at the villa.",
+        "long": "Explore Phaselis and, in suitable weather, the mountains together. Leave room for long breakfasts and days without a fixed agenda."
+      },
+      "nature": {
+        "label": "Nature and exploring",
+        "general": "Take a walk in the orange grove and enjoy the mountain setting. Ask about the actual outlook from the villa you are considering.",
+        "short": "Choose an outing to Phaselis or the Olympos cable car if the weather and operating conditions suit your plans.",
+        "long": "Set aside separate days for Phaselis, Tahtalı and the coast. If the weather changes, swap an outing for a quiet day in the grove."
+      },
+      "kitchen": {
+        "label": "Self-catering holiday",
+        "general": "Prepare breakfast in your own kitchen with local cheese, olives, bread and fresh vegetables.",
+        "short": "Pick up breakfast supplies on arrival. Spend one evening roasting vegetables together or dining in Kemer.",
+        "long": "Plan some meals at home and others while exploring. Use one shopping trip for two different dinners and finish remaining ingredients before departure."
+      },
+      "winter": {
+        "label": "Winter break",
+        "general": "Combine short walks in Kemer with time in your underfloor-heated villa. Confirm shared pool opening and heating times.",
+        "short": "Weather permitting, spend a day at Phaselis, then return for a warm dinner and a game evening at the villa.",
+        "long": "Alternate coastal walks and Phaselis with relaxed days indoors, depending on the weather. Confirm when the shared pool will be open and heated."
+      }
+    }
+  },
+   "VillaEnquiryBuilder": {
+    "eyebrow": "CONTACT THE TEAM DIRECTLY",
+    "title": "Prepare your villa enquiry",
+    "description": "Choose your dates, guest numbers and the question you want to ask. Create a draft message for the Minta Hills team.",
+    "topicLabel": "Enquiry topic",
+    "datesLabel": "Stay dates (optional)",
+    "datesHelp": "Leave either date blank if you are flexible about that day.",
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "guestsLabel": "Guests",
+    "guestsHelp": "Up to six guests per villa, including children. Contact the team if you need two villas.",
+    "adults": "Adults",
+    "children": "Children",
+    "invalidDate": "Enter a valid date.",
+    "invalidRange": "Departure must be after arrival.",
+    "invalidGuests": "Enter whole numbers: at least one adult and zero or more children.",
+    "capacityExceeded": "One villa accommodates up to six guests. Use the contact link to ask about two villas.",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "draftLabel": "Your draft message",
+    "draftPlaceholder": "Enter valid dates and guest numbers to view your draft.",
+    "childAgesNote": "After pasting the draft, remember to add the ages of the children at the time of travel.",
+    "copyAction": "Copy draft",
+    "copyHelp": "After copying, open the contact page and paste the message into your preferred channel.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying failed. Copy the selected text manually (Ctrl/Cmd+C or your phone’s copy menu).",
+    "copying": "Copying…",
+    "disclaimer": "The draft is prepared only in your browser. Copying does not send a message or make a reservation. The property team confirms prices and availability.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Arrival: {checkIn}. Departure: {checkOut}.",
+      "flexible": "flexible",
+      "nights": "Stay: {count, plural, one {# night} other {# nights}}.",
+      "guests": "Guests: {adults}, {children}.",
+      "adults": "{count, plural, one {# adult} other {# adults}}",
+      "children": "{count, plural, one {# child} other {# children}}",
+      "thanks": "Thank you."
+    },
+    "topics": {
+      "quote": {
+        "label": "Price quote",
+        "message": "Could you tell us which villas are available, the total for the entire stay, the currency, included services, any additional charges and how long the quote is valid?"
+      },
+      "operator": {
+        "label": "Booking contact and contracting party",
+        "message": "Could you include the full name of the person or business providing the accommodation in your written quote and tell us who handles the booking?"
+      },
+      "photos": {
+        "label": "Villa photographs",
+        "message": "Could you share the available villa categories, their locations and recent photographs, especially the balconies and outlook towards the garden? Can a particular house be confirmed?"
+      },
+      "pool": {
+        "label": "Pool and heating",
+        "message": "Could you confirm the opening days and hours of the shared outdoor pool and when its heating will operate during our stay?"
+      },
+      "beds": {
+        "label": "Bedroom arrangement",
+        "message": "Could you show us the beds across the three bedrooms in an available villa and their positions relative to the bathrooms? We would like to check the sleeping arrangements for our group."
+      },
+      "lateArrival": {
+        "label": "Late arrival",
+        "message": "If we arrive late at night or after midnight, which night should we book from, how would we receive the keys, and who should we contact on arrival?"
+      }
+    }
+  }
 
 }

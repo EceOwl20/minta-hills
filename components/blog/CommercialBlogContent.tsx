@@ -24,6 +24,8 @@ import {
 } from "@/data/commercialBlogConfig";
 
 import type { CommercialLandingGroup } from "@/data/commercialBlogTracking";
+import HolidayPlanner from "@/components/blog/HolidayPlanner";
+import VillaEnquiryBuilder from "@/components/blog/VillaEnquiryBuilder";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -387,6 +389,14 @@ function renderArticleWidget(
     case "villaBudgetCalculator":
       return (
         <VillaBudgetCalculator locale={locale} landingGroup={landingGroup} />
+      );
+
+    case "holidayPlanner":
+      return <HolidayPlanner locale={locale} landingGroup={landingGroup} />;
+
+    case "villaEnquiryBuilder":
+      return (
+        <VillaEnquiryBuilder locale={locale} landingGroup={landingGroup} />
       );
 
     default: {

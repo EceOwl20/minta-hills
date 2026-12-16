@@ -936,6 +936,16 @@
 },
 
 "BlogPosts": {
+  "directVillaRental": {
+  "title": "Kemer Villa Kiralama | Sahibinden mi, Tesisten mi?",
+  "excerpt": "Kemer’de sahibinden villa arıyorsanız Minta Hills ekibine doğrudan ulaşın. Uygun evi, teklifi kimin verdiğini ve toplam konaklama bedelini öğrenin.",
+  "imageAlt": "Minta Hills’te sekiz villanın bahçe ve ortak havuz çevresindeki yerleşimi"
+},
+  "holidayVilla": {
+  "title": "Kemer Villa Tatili | Portakal Bahçesinde Tatil Villası",
+  "excerpt": "Kemer’de üç yatak odalı tatil villasında altı kişiye kadar konaklayın. Portakal bahçesini, ortak havuzu ve bir haftalık gezi planını keşfedin.",
+  "imageAlt": "Portakal ağaçları arasında Minta Hills villaları ve ortak açık havuz"
+},
   "villaRentalPrices": {
   "title": "Kemer Villa Kiralama Fiyatları | Minta Hills Antalya",
   "excerpt": "Kemer’de Minta Hills villa fiyatlarını tarihleriniz için sorun. Gecelik ve haftalık toplamı karşılaştırın, aileniz için kişi başına düşen tutarı hesaplayın.",
@@ -1708,5 +1718,126 @@
     "resultLabel": "Konaklama süresi",
     "nights": "{count} gece"
   }
-}
+},
+
+"HolidayPlanner": {
+    "eyebrow": "TATİLİNİZİ PLANLAYIN",
+    "title": "Kemer’de size uygun tatili keşfedin",
+    "description": "Bir tema seçin. İsterseniz konaklama tarihlerinizi de belirleyerek kalış sürenize uygun bir öneri görün.",
+    "themeLabel": "Tatil temanız",
+    "datesLabel": "Konaklama tarihleri (isteğe bağlı)",
+    "datesHelp": "Tarihler yalnızca bu planlayıcıda gece sayısını hesaplamak için kullanılır.",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "invalidDate": "Geçerli tarihler seçin.",
+    "invalidRange": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+    "selectBothDates": "Gece sayısını görmek için iki tarihi de seçin.",
+    "nights": "{count} gece",
+    "planLabels": {
+      "general": "Tatil önerisi",
+      "short": "Kısa tatil planı",
+      "long": "Uzun tatil planı"
+    },
+    "disclaimer": "Bu öneriler örnektir; fiyat, müsaitlik veya rezervasyon garantisi değildir. Havuz saatlerini, gezi koşullarını ve ulaşımı ayrıca kontrol edin.",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "themes": {
+      "family": {
+        "label": "Aile tatili",
+        "general": "Kendi mutfağınızda birlikte kahvaltı edin; çocukların dinlenme saatlerine göre ortak bahçe ve havuzda zaman geçirin.",
+        "short": "Bir tam gününüz varsa Phaselis gezisini veya Kemer sahilini seçin; dönüşte villada dinlenin. Havuz açıksa çocuklarla yüzmeye zaman ayırın.",
+        "long": "Phaselis, sahil ve Tahtalı Dağı gezilerini evde geçen günlerle dönüşümlü planlayın. Çocukların da bir günlük programı seçmesine fırsat verin."
+      },
+      "couples": {
+        "label": "Çiftler için tatil",
+        "general": "Balkonda kahve, Kemer’de sakin bir yürüyüş ve kendi mutfağınızda akşam yemeği için zaman ayırın.",
+        "short": "Bir gün Kemer merkez ve marina çevresini keşfedin; akşamı birlikte villada geçirin.",
+        "long": "Birlikte Phaselis’i gezin, hava uygunsa dağlara çıkın; uzun kahvaltılar ve plansız günler için boşluk bırakın."
+      },
+      "nature": {
+        "label": "Doğa ve keşif",
+        "general": "Portakal bahçesinde yürüyün, Beydağları manzarasını keşfedin; seçtiğiniz villanın balkon görünümünü önceden sorun.",
+        "short": "Hava ve işletme koşulları uygunsa Tahtalı Dağı teleferiğine veya Phaselis’e bir gezi ayırın.",
+        "long": "Phaselis, Tahtalı Dağı ve sahil gezilerini ayrı günlere yerleştirin. Hava değişirse programı bahçede dinlenilen bir günle değiştirin."
+      },
+      "kitchen": {
+        "label": "Mutfaklı villa tatili",
+        "general": "Kendi mutfağınızda yerel peynir, zeytin, ekmek ve taze sebzelerle kahvaltı hazırlayın.",
+        "short": "İlk gün kahvaltılık alışverişinizi yapın; bir akşam birlikte fırında sebze hazırlayın veya Kemer’de yemek yiyin.",
+        "long": "Birkaç öğünü evde, diğerlerini geziler sırasında planlayın. Bir alışverişle iki farklı akşam yemeği hazırlayın; son gün kalan malzemeleri değerlendirin."
+      },
+      "winter": {
+        "label": "Kış tatili",
+        "general": "Yerden ısıtmalı villada dinlenme ile Kemer’de kısa yürüyüşleri birleştirin. Ortak havuzun çalışma ve ısıtma saatlerini teyit edin.",
+        "short": "Hava uygunsa bir günü Phaselis’e ayırın; dönüşte villada sıcak bir yemek ve oyun akşamı planlayın.",
+        "long": "Hava durumuna göre kıyı yürüyüşleri, Phaselis ve evde geçirilen günleri dönüşümlü planlayın. Havuzun açık ve ısıtmalı olduğu zamanları önceden sorun."
+      }
+    }
+  },
+
+  "VillaEnquiryBuilder": {
+    "eyebrow": "DOĞRUDAN İLETİŞİM",
+    "title": "Villa talebinizi hazırlayın",
+    "description": "Tarihlerinizi, kişi sayınızı ve sormak istediğiniz konuyu seçin. Minta Hills ekibine iletebileceğiniz bir mesaj taslağı oluşturun.",
+    "topicLabel": "Mesaj konusu",
+    "datesLabel": "Konaklama tarihleri (isteğe bağlı)",
+    "datesHelp": "Bir tarihi boş bırakabilirsiniz; o gün taslakta esnek olarak belirtilir.",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "guestsLabel": "Misafir sayısı",
+    "guestsHelp": "Bir villa için çocuklar dahil en fazla 6 misafir. İki villa için ekiple iletişime geçin.",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "invalidDate": "Geçerli bir tarih girin.",
+    "invalidRange": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+    "invalidGuests": "En az bir yetişkin ve sıfır veya daha fazla çocuk için tam sayı girin.",
+    "capacityExceeded": "Bir villa en fazla 6 misafir içindir. İki villa için iletişim bağlantısını kullanabilirsiniz.",
+    "nights": "{count} gece",
+    "draftLabel": "Mesaj taslağınız",
+    "draftPlaceholder": "Geçerli tarih ve kişi bilgilerini girerek taslağı görüntüleyin.",
+    "childAgesNote": "Taslağı yapıştırdıktan sonra çocukların seyahat sırasındaki yaşlarını eklemeyi unutmayın.",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Kopyaladıktan sonra iletişim sayfasında tercih ettiğiniz kanala yapıştırabilirsiniz.",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Seçili metni elle kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "copying": "Kopyalanıyor…",
+    "disclaimer": "Taslak yalnızca tarayıcınızda hazırlanır. Kopyalamak mesaj göndermez veya rezervasyon oluşturmaz. Fiyat ve müsaitlik tesis tarafından teyit edilir.",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "dates": "Giriş: {checkIn}. Çıkış: {checkOut}.",
+      "flexible": "esnek",
+      "nights": "Konaklama: {count} gece.",
+      "guests": "Misafirler: {adults}, {children}.",
+      "adults": "{count} yetişkin",
+      "children": "{count} çocuk",
+      "thanks": "Teşekkür ederiz."
+    },
+    "topics": {
+      "quote": {
+        "label": "Fiyat teklifi",
+        "message": "Hangi villaların uygun olduğunu, tüm konaklamanın toplam bedelini, para birimini, fiyata dahil hizmetleri, varsa ek ücretleri ve teklifin geçerlilik süresini paylaşabilir misiniz?"
+      },
+      "operator": {
+        "label": "Muhatap ve kiraya veren",
+        "message": "Yazılı teklifte kiraya veren kişi veya işletmenin tam adını ve rezervasyonla ilgili kiminle iletişim kuracağımızı belirtebilir misiniz?"
+      },
+      "photos": {
+        "label": "Villa fotoğrafları",
+        "message": "Uygun villa kategorilerini ve konumlarını, özellikle balkon ve bahçeye bakan cephelerinin güncel fotoğraflarını paylaşabilir misiniz? Belirli bir evin ayrılması mümkün mü?"
+      },
+      "pool": {
+        "label": "Havuz ve ısıtma",
+        "message": "Konaklama tarihlerimizde ortak açık havuzun açık olduğu günleri ve saatleri, havuz ısıtmasının ne zaman çalışacağını teyit edebilir misiniz?"
+      },
+      "beds": {
+        "label": "Yatak düzeni",
+        "message": "Uygun villanın üç yatak odasındaki yatak düzenini ve odaların banyolara göre konumunu gösterebilir misiniz? Misafir sayımıza uygun yerleşimi değerlendirmek istiyoruz."
+      },
+      "lateArrival": {
+        "label": "Geç giriş",
+        "message": "Geç saatte veya gece yarısından sonra varmamız halinde hangi geceden itibaren rezervasyon yapmamız gerektiğini, anahtar teslimini ve varışta kiminle iletişim kuracağımızı açıklayabilir misiniz?"
+      }
+    }
+  }
 }

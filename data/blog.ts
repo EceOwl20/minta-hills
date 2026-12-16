@@ -4,6 +4,8 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "directVillaRental"
+  | "holidayVilla"
   | "villaRentalPrices"
   | "privateVilla"
   | "seasonalVilla"
@@ -24,6 +26,8 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "directVillaRental"
+  | "holidayVilla"
   | "villaRentalPrices"
   | "privateVilla"
   | "seasonalVilla"
@@ -48,6 +52,30 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "directVillaRental",
+  slugs: {
+    tr: "kemer-sahibinden-kiralik-villa",
+    en: "book-a-villa-direct-in-kemer",
+    de: "villa-in-kemer-direkt-buchen",
+    ru: "snyat-villu-napryamuyu-v-kemere",
+  },
+  image: "/images/exteriors/new/genel3.jpg",
+  publishedAt: "2026-12-16",
+  status: "published",
+},
+  {
+  id: "holidayVilla",
+  slugs: {
+    tr: "kemer-tatil-villasi",
+    en: "holiday-villa-in-kemer",
+    de: "ferienvilla-in-kemer",
+    ru: "villa-dlya-otdyha-v-kemere",
+  },
+  image: "/images/exteriors/new/genel2.jpg",
+  publishedAt: "2026-12-16",
+  status: "published",
+},
   {
   id: "villaRentalPrices",
   slugs: {

@@ -25,6 +25,8 @@ import { commercialPrivateVilla } from "@/data/commercialPrivateVilla";
 import { commercialVillaRentalPrices } from "@/data/commercialVillaRentalPrices";
 
 import { commercialBlogTracking } from "@/data/commercialBlogTracking";
+import { commercialHolidayVilla } from "@/data/commercialHolidayVilla";
+import { commercialDirectVillaRental } from "@/data/commercialDirectVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -37,20 +39,28 @@ export type CommercialArticleContent = VillaBlogContent & {
 /* --------------------------------------------------
    Optional article widgets
 -------------------------------------------------- */
-
 export type CommercialBlogWidget =
   | "seasonalStayCalculator"
   | "privateVillaAreaSelector"
-  | "villaBudgetCalculator";
+  | "villaBudgetCalculator"
+  | "holidayPlanner"
+  | "villaEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
 -------------------------------------------------- */
 
-export type CommercialSectionAnchors = {
-  first: readonly string[];
-  last?: string;
-};
+export type CommercialSectionAnchors =
+  | {
+      first: readonly string[];
+      last?: string;
+    }
+  | {
+      byLocale: Record<
+        BlogLocale,
+        Readonly<Record<string, string>>
+      >;
+    };
 
 /* --------------------------------------------------
    Commercial blog configuration
@@ -82,6 +92,124 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [09] Direct Villa Rental
+directVillaRental: {
+  content: commercialDirectVillaRental,
+  faqId: "direct-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "villaEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        owner: "Kemer’de sahibinden kiralık villa ararken kiminle görüşürsünüz?",
+        direct: "Kemer’de doğrudan tesisten villa kiralama",
+        operator: "İşletmeden villa kiralarken hangi bilgiler önemlidir?",
+        intermediary: "Kemer’de aracısız villa kiralama nasıl ilerler?",
+        night: "Kemer’de günlük kiralık villa için hangi geceyi ayırtmalısınız?",
+        family: "Aileniz için villayı doğrudan seçmek",
+        booking: "Kemer’de villa için doğrudan rezervasyon",
+      },
+
+      en: {
+        direct: "Rent a villa direct in Kemer",
+        operator: "Who handles your booking at Minta Hills?",
+        intermediary: "Can I rent a villa without an intermediary in Kemer?",
+        family: "Booking a family villa in Kemer",
+        night: "Daily villa rentals and short stays in Kemer",
+        booking: "From a direct enquiry to a confirmed booking",
+      },
+
+      de: {
+        direct: "Ihre Villa in Kemer direkt mieten",
+        operator: "Direkt beim Vermieter oder beim Betreiber buchen",
+        intermediary: "Eine Villa in Kemer ohne Vermittler mieten",
+        night: "Eine Villa in Kemer tageweise mieten",
+        family: "Eine Villa für die ganze Familie",
+        booking: "Von der Anfrage zur Direktbuchung",
+      },
+
+      ru: {
+        direct: "Как узнать, свободна ли вилла на ваши даты",
+        operator: "С кем вы договариваетесь об аренде",
+        intermediary: "Аренда виллы без посредников в Кемере",
+        night: "Посуточная аренда и заезд после полуночи",
+        family: "Как снять семейную виллу без посредников в Кемере",
+        booking: "Прямое бронирование виллы в Кемере",
+      },
+    },
+  },
+},
+
+  // [08] Holiday Villa
+holidayVilla: {
+  content: commercialHolidayVilla,
+  faqId: "holiday-villa-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "holidayPlanner",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        holiday: "Kemer’de villada tatil nasıl geçer?",
+        family: "Çocuklu aileler için tatil villası seçimi",
+        rooms: "Üç yatak odalı tatil villasında altı kişi nasıl yerleşir?",
+        couples: "Kemer’de iki kişilik villa tatili",
+        kitchen: "Mutfaklı tatil villasında sofrayı siz kurun",
+        nature: "Doğada villa tatili ve Beydağları manzarası",
+        winter: "Kemer’de kış tatili için kiralık villa",
+        rent: "Kemer’de tatil villası kiralarken iki evi nasıl karşılaştırırsınız?",
+        booking: "Kemer’de tatil için villa rezervasyonu",
+      },
+
+      en: {
+        holiday: "Holiday villas in Kemer, Antalya",
+        family: "Family villa holidays in Kemer with children",
+        rooms: "A three-bedroom holiday villa for a family of six in Kemer",
+        couples: "A holiday villa for couples in Kemer",
+        kitchen: "A self-catering holiday villa in Kemer",
+        nature: "Mountain views and the orange grove at Minta Hills",
+        winter: "A winter villa holiday in Kemer",
+        rent: "Choosing a holiday villa to rent in Kemer",
+        booking: "Booking your Kemer villa holiday",
+      },
+
+      de: {
+        holiday: "Ihre Ferienvilla in Kemer und die Ausflugsziele ringsum",
+        family: "Eine Ferienvilla für Familien in Kemer",
+        rooms: "Eine Ferienvilla für sechs Personen in Kemer",
+        couples: "Eine Ferienvilla für Paare in Kemer",
+        kitchen: "Eine Ferienvilla mit Küche in Kemer",
+        nature: "Zwischen Orangenbäumen und den Gipfeln der Beydağları",
+        winter: "Winterurlaub in der Villa in Kemer",
+        rent: "Eine Urlaubsvilla in Kemer mieten",
+        booking: "So fragen Sie Ihre Ferienvilla bei Minta Hills an",
+      },
+
+      ru: {
+        holiday: "Виллы Minta Hills в апельсиновом саду",
+        family: "Вилла для отдыха с детьми в Кемере",
+        rooms: "Три спальни для семьи из шести человек",
+        couples: "Вилла для отдыха вдвоём в Кемере",
+        kitchen: "Своя кухня на время отпуска",
+        nature: "Апельсиновый сад у подножия гор Бейдаглары",
+        winter: "Зимний отдых на вилле в Кемере",
+        rent: "Аренда виллы для отпуска в Кемере",
+        booking: "Как забронировать виллу Minta Hills",
+      },
+    },
+  },
+},
+
   // [07] Villa Rental Prices
   villaRentalPrices: {
     content: commercialVillaRentalPrices,
@@ -239,40 +367,79 @@ export function getCommercialSectionIds(
   locale: BlogLocale,
 ): Record<number, string> | undefined {
   const config = commercialBlogConfig[postId];
+  const anchors = config.sectionAnchors;
 
-  if (!config.sectionAnchors) {
+  if (!anchors) {
     return undefined;
   }
 
   const blocks = config.content[locale].blocks;
 
+  const ids: Record<number, string> = {};
+
+  // Localized heading-based anchors
+  if ("byLocale" in anchors) {
+    const localizedAnchors = anchors.byLocale[locale];
+
+    for (const [anchor, heading] of Object.entries(
+      localizedAnchors,
+    )) {
+      const index = blocks.findIndex((block) => {
+        if (block.type !== "h2") {
+          return false;
+        }
+
+        const title =
+          block.text?.trim() ||
+          block.segments
+            ?.map((segment) => segment.text)
+            .join("")
+            .trim();
+
+        return title === heading;
+      });
+
+      if (index === -1) {
+        throw new Error(
+          `Commercial blog "${postId}" (${locale}): heading not found for anchor "${anchor}".`,
+        );
+      }
+
+      if (ids[index] !== undefined) {
+        throw new Error(
+          `Commercial blog "${postId}" (${locale}): duplicate anchor mapping for heading "${heading}".`,
+        );
+      }
+
+      ids[index] = anchor;
+    }
+
+    return ids;
+  }
+
+  // Existing position-based anchors
   const headingIndexes = blocks.flatMap(
     (block, index) =>
       block.type === "h2" ? [index] : [],
   );
 
-  const ids: Record<number, string> = {};
+  anchors.first.forEach((anchor, position) => {
+    const index = headingIndexes[position];
 
-  config.sectionAnchors.first.forEach(
-    (anchor, position) => {
-      const index = headingIndexes[position];
-
-      if (index !== undefined) {
-        ids[index] = anchor;
-      }
-    },
-  );
+    if (index !== undefined) {
+      ids[index] = anchor;
+    }
+  });
 
   if (
-    config.sectionAnchors.last &&
-    headingIndexes.length >
-      config.sectionAnchors.first.length
+    anchors.last &&
+    headingIndexes.length > anchors.first.length
   ) {
     const lastIndex =
       headingIndexes[headingIndexes.length - 1];
 
     if (lastIndex !== undefined) {
-      ids[lastIndex] = config.sectionAnchors.last;
+      ids[lastIndex] = anchors.last;
     }
   }
 
