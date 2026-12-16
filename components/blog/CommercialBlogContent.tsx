@@ -114,7 +114,7 @@ const closingParagraphClassName =
   "mx-auto mt-5 max-w-[760px] text-[15px] leading-7 text-white/75 md:text-[17px]";
 
 const closingActionClassName =
-  "mt-8 inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
+  "inline-flex min-h-12 items-center justify-center border border-white/70 px-8 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-white hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none";
 
 function isExternalLink(href: string) {
   try {
@@ -506,6 +506,11 @@ function CommercialArticle({ postId, locale }: Props) {
         ? [fallback.paragraph]
         : [];
 
+  const hasClosingCopy = Boolean(closingTitle || closingParagraphs.length);
+  const hasClosingAction = Boolean(
+    content.closingAction.href.trim() && content.closingAction.text.trim(),
+  );
+
   return (
     <>
       <div className={articleClassName}>
@@ -566,28 +571,36 @@ function CommercialArticle({ postId, locale }: Props) {
         </div>
       )}
 
-      <div className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        {closingTitle && (
-          <h2 className={closingTitleClassName}>{closingTitle}</h2>
-        )}
-
-        {closingParagraphs.map((paragraph, index) => (
-          <p key={index} className={closingParagraphClassName}>
-            {paragraph}
-          </p>
-        ))}
-
-        <CommercialActionLink
-          href={content.closingAction.href}
-          eventName={config.eventName}
-          landingGroup={config.landingGroup}
-          locale={locale}
-          ctaPosition="closing"
-          className={closingActionClassName}
+      {(hasClosingCopy || hasClosingAction) && (
+        <div
+          className={`bg-brand-dark px-5 text-center text-white ${
+            hasClosingCopy ? "py-16 md:py-24" : "py-8 md:py-10"
+          }`}
         >
-          {content.closingAction.text}
-        </CommercialActionLink>
-      </div>
+          {closingTitle && (
+            <h2 className={closingTitleClassName}>{closingTitle}</h2>
+          )}
+
+          {closingParagraphs.map((paragraph, index) => (
+            <p key={index} className={closingParagraphClassName}>
+              {paragraph}
+            </p>
+          ))}
+
+          {hasClosingAction && (
+            <CommercialActionLink
+              href={content.closingAction.href}
+              eventName={config.eventName}
+              landingGroup={config.landingGroup}
+              locale={locale}
+              ctaPosition="closing"
+              className={`${hasClosingCopy ? "mt-8 " : ""}${closingActionClassName}`}
+            >
+              {content.closingAction.text}
+            </CommercialActionLink>
+          )}
+        </div>
+      )}
     </>
   );
 }

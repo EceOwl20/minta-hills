@@ -18,6 +18,7 @@ Türkçe temel sayfalar, tesis bilgileri ve Kemer gezi rehberleri.
 - [Galeri](tr/galeri): Villalar, bahçe, havuz ve ortak alanların fotoğrafları.
 - [Journal](tr/blog): Kemer gezi rehberleri ve villa tatili yazıları.
 - [İletişim](tr/iletisim): Adres, telefon, WhatsApp, e-posta ve konum bilgileri.
+- [Kemer'de haftalık kiralık villa](tr/blog/kemer-haftalik-kiralik-villa): Yedi gecelik villa konaklaması, giriş ve çıkış tarihi hesaplama, altı kişilik mutfaklı villalar, haftalık tatil planı ve toplam fiyat talebi.
 - [Kemer'de bahçeli ve teraslı villa](tr/blog/kemer-bahceli-terasli-villa): Portakal bahçesindeki üç balkonlu villalar, bahçe manzarası, teras düzeni ve açık alan tercihleri.
 - [Kemer'de sahibinden villa kiralama](tr/blog/kemer-sahibinden-kiralik-villa): Minta Hills ekibiyle doğrudan iletişim, müsait villa seçimi, rezervasyonu yürüten işletme ve toplam konaklama bedeli.
 - [Kemer'de tatil villası](tr/blog/kemer-tatil-villasi): Çiftler ve aileler için üç yatak odalı villalar, mutfak, ortak havuz ve haftalık tatil planı.
@@ -51,6 +52,7 @@ English pages covering the property, its facilities and Kemer travel guides.
 - [Gallery](en/gallery): Photos of the villas, garden, pool and shared areas.
 - [Journal](en/blog): Kemer travel guides and villa holiday articles.
 - [Contact](en/contact): Address, phone, WhatsApp, email and location details.
+- [Weekly villa rental in Kemer](en/blog/weekly-villa-rental-in-kemer): Seven-night villa stays, arrival and departure date calculator, self-catering villas for up to six guests, weekly holiday planning and total price enquiries.
 - [Kemer villa with a garden and three balconies](en/blog/kemer-villa-garden-balconies-terrace): Villas in an orange grove, garden views, terrace arrangements and outdoor space preferences.
 - [Book a villa direct in Kemer](en/blog/book-a-villa-direct-in-kemer): Direct enquiries to the Minta Hills team, villa availability, booking arrangements and total accommodation costs.
 - [Holiday villa in Kemer](en/blog/holiday-villa-in-kemer): Three-bedroom villas for couples and families, private kitchens, a shared pool and weekly holiday planning.
@@ -84,6 +86,7 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Galerie](de/galerie): Fotos der Villen, des Gartens, des Pools und der Gemeinschaftsbereiche.
 - [Journal](de/blog): Reiseführer für Kemer und Beiträge zum Villenurlaub.
 - [Kontakt](de/kontakt): Adresse, Telefon, WhatsApp, E-Mail und Standortinformationen.
+- [Villa für eine Woche in Kemer mieten](de/blog/villa-fuer-eine-woche-in-kemer): Sieben Übernachtungen, Berechnung der An- und Abreisedaten, Villen mit eigener Küche für bis zu sechs Gäste, Wochenplanung und Gesamtpreisanfragen.
 - [Villa mit Garten und drei Balkonen in Kemer](de/blog/villa-mit-garten-und-balkonen-in-kemer): Villen im Orangengarten, Gartenblick, Terrassenausstattung und Wünsche zur Nutzung der Außenbereiche.
 - [Villa in Kemer direkt buchen](de/blog/villa-in-kemer-direkt-buchen): Direkte Anfragen bei Minta Hills, verfügbare Villen, Buchungsabwicklung und Gesamtkosten des Aufenthalts.
 - [Ferienvilla in Kemer](de/blog/ferienvilla-in-kemer): Villen mit drei Schlafzimmern für Paare und Familien, eigene Küche, Gemeinschaftspool und Wochenplanung.
@@ -117,6 +120,7 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Галерея](ru/galereya): Фотографии вилл, сада, бассейна и общих зон.
 - [Журнал](ru/blog): Путеводители по Кемеру и статьи об отдыхе на вилле.
 - [Контакты](ru/kontakty): Адрес, телефон, WhatsApp, электронная почта и местоположение.
+- [Аренда виллы на неделю в Кемере](ru/blog/snyat-villu-na-nedelyu-v-kemere): Проживание на семь ночей, расчёт дат заезда и выезда, виллы с кухней для шести гостей, планирование недельного отдыха и запрос полной стоимости.
 - [Вилла с садом и тремя балконами в Кемере](ru/blog/villa-s-sadom-i-balkonami-v-kemere): Виллы в апельсиновом саду, виды на сад, обустройство террас и пожелания по использованию открытых пространств.
 - [Снять виллу напрямую в Кемере](ru/blog/snyat-villu-napryamuyu-v-kemere): Прямое обращение к команде Minta Hills, выбор свободной виллы, оформление бронирования и полная стоимость проживания.
 - [Вилла для отдыха в Кемере](ru/blog/villa-dlya-otdyha-v-kemere): Виллы с тремя спальнями для пар и семей, собственная кухня, общий бассейн и план отдыха на неделю.
