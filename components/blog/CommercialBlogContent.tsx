@@ -1,142 +1,33 @@
+import { Fragment, type ReactNode } from "react";
+
 import ReservationWidget from "@/components/home/ReservationWidget";
 import Ota2 from "@/components/sections/Ota2";
 import FaqSection from "@/components/villas/FaqSection";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
-
-import { commercialBlogRental } from "@/data/commercialBlogRental";
-import {
-  commercialBlogVilla,
-  type CommercialBlogBlock,
-  type CommercialBlogTextBlock,
-} from "@/data/commercialBlogVilla";
-import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
-import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
-
-import type { BlogLocale, BlogPostId } from "@/data/blog";
-import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
-import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
 import CommercialArticleNavigation from "@/components/blog/CommercialArticleNavigation";
-import { commercialPoolVilla } from "@/data/commercialPoolVilla";
-import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
-import { Fragment, type ReactNode } from "react";
-import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
-import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
+
 import SeasonalStayCalculator from "@/components/blog/SeasonalStayCalculator";
-import { commercialPrivateVilla } from "@/data/commercialPrivateVilla";
 import PrivateVillaAreaSelector from "@/components/blog/PrivateVillaAreaSelector";
+import VillaBudgetCalculator from "@/components/blog/VillaBudgetCalculator";
 
-const commercialArticles = {
-  privateVilla: {
-    content: commercialPrivateVilla,
-    landingGroup: 6,
-    eventName: "private_villa_enquiry_click",
-    faqId: "private-villa-blog-faq-heading",
-    useContact: true,
-  },
-  seasonalVilla: {
-    content: commercialSeasonalVilla,
-    landingGroup: 5,
-    eventName: "seasonal_enquiry_click",
-    faqId: "seasonal-villa-blog-faq-heading",
-    useContact: true,
-  },
-  bookingPlatforms: {
-    content: commercialBookingPlatforms,
-    landingGroup: 4,
-    eventName: "villa_enquiry_click",
-    faqId: "booking-platforms-blog-faq-heading",
-    useContact: true,
-  },
-  luxuryVilla: {
-    content: commercialLuxuryVilla,
-    landingGroup: 3,
-    eventName: "luxury_villa_enquiry_click",
-    faqId: "luxury-villa-blog-faq-heading",
-    useContact: true,
-  },
-  poolVilla: {
-    content: commercialPoolVilla,
-    landingGroup: 2,
-    eventName: "pool_villa_enquiry_click",
-    faqId: "pool-villa-blog-faq-heading",
-    useContact: true,
-  },
+import type { BlogLocale, CommercialBlogPostId } from "@/data/blog";
 
-  heatedPoolVilla: {
-    content: commercialHeatedPoolVilla,
-    landingGroup: 1,
-    eventName: "pool_heating_enquiry_click",
-    faqId: "heated-pool-blog-faq-heading",
-    useContact: true,
-  },
+import type {
+  CommercialBlogBlock,
+  CommercialBlogTextBlock,
+} from "@/data/commercialBlogVilla";
 
-  modernCountrysideVilla: {
-    content: commercialModernCountrysideVilla,
-    landingGroup: 22,
-    eventName: "countryside_villa_enquiry_click",
-    faqId: "modern-countryside-villa-blog-faq-heading",
-    useContact: true,
-  },
+import {
+  getCommercialBlogConfig,
+  getCommercialSectionIds,
+  type CommercialBlogWidget,
+} from "@/data/commercialBlogConfig";
 
-  villaCapacity: {
-    content: commercialVillaCapacity,
-    landingGroup: 23,
-    eventName: "capacity_enquiry_click",
-    faqId: "villa-capacity-blog-faq-heading",
-    useContact: true,
-  },
-
-  yearRoundVillaRental: {
-    content: commercialYearRoundVillaRental,
-    landingGroup: 24,
-    eventName: "availability_contact_click",
-    faqId: "year-round-blog-faq-heading",
-    useContact: true,
-  },
-
-  villaRentalBooking: {
-    content: commercialBlogRental,
-    landingGroup: 25,
-    eventName: "booking_click",
-    faqId: "rental-blog-faq-heading",
-    useContact: false,
-  },
-
-  mintaHillsVillas: {
-    content: commercialBlogVilla,
-    landingGroup: 26,
-    eventName: "booking_click",
-    faqId: "villa-blog-faq-heading",
-    useContact: false,
-  },
-} as const;
-
-type CommercialPostId = Extract<BlogPostId, keyof typeof commercialArticles>;
+import type { CommercialLandingGroup } from "@/data/commercialBlogTracking";
 
 type Props = {
-  postId: CommercialPostId;
+  postId: CommercialBlogPostId;
   locale: BlogLocale;
-};
-
-type ArticleAction = {
-  type: "link";
-  text: string;
-  href: string;
-};
-
-type ArticleContentData = {
-  excerpt: string;
-  primaryAction: ArticleAction;
-  blocks: readonly CommercialBlogBlock[];
-  faqTitle: string;
-  faqs: readonly {
-    question: string;
-    answer: string;
-  }[];
-  closingTitle: string;
-  closingParagraphs: readonly string[];
-  closingLinks?: readonly ArticleAction[];
-  closingAction: ArticleAction;
 };
 
 const commercialClosingFallbacks: Record<
@@ -171,19 +62,19 @@ const commercialClosingFallbacks: Record<
 const articleClassName = `
   mx-auto grid w-[calc(100%_-_40px)]
   max-w-[1220px]
-  py-2 md:py-6
+  py-2 md:py-5
 
-  lg:grid-cols-[260px_minmax(0,1120px)]
+   lg:grid-cols-[230px_minmax(0,1fr)]
   lg:items-start
   lg:justify-start
   lg:gap-x-6
 
   xl:max-w-[1380px]
-  xl:grid-cols-[340px_minmax(0,1120px)]
+  xl:grid-cols-[280px_minmax(0,1fr)]
   xl:gap-x-6
 
   2xl:max-w-[1460px]
-  2xl:grid-cols-[400px_minmax(0,1120px)]
+  2xl:grid-cols-[300px_minmax(0,1fr)]
   2xl:gap-x-8
 `;
 
@@ -305,9 +196,11 @@ function ArticleBlock({
   index,
   postId,
   locale,
+  sectionId,
 }: Props & {
   block: CommercialBlogBlock;
   index: number;
+  sectionId?: string;
 }) {
   if (block.type === "table") {
     return (
@@ -367,7 +260,7 @@ function ArticleBlock({
   if (block.type === "h2") {
     return (
       <h2
-        id={`section-${index}`}
+        id={sectionId ?? `section-${index}`}
         className="mt-16 scroll-mt-28 font-serif text-[clamp(30px,3.3vw,48px)] font-normal leading-[1.1] tracking-[-0.03em] first:mt-0 md:mt-24"
       >
         <InlineContent block={block} postId={postId} locale={locale} />
@@ -436,10 +329,8 @@ function ArticleLink({
   className: string;
   children: ReactNode;
 }) {
-  const { landingGroup } = commercialArticles[postId];
-
-  const supportsPlatformTracking =
-    landingGroup === 4 || landingGroup === 5 || landingGroup === 6;
+  const { landingGroup, enhancedTracking: supportsPlatformTracking } =
+    getCommercialBlogConfig(postId);
 
   const tracking = supportsPlatformTracking
     ? getBookingPlatformTracking(href)
@@ -479,25 +370,59 @@ function ArticleLink({
   );
 }
 
+function renderArticleWidget(
+  widget: CommercialBlogWidget,
+  locale: BlogLocale,
+  landingGroup: CommercialLandingGroup,
+): ReactNode {
+  switch (widget) {
+    case "privateVillaAreaSelector":
+      return <PrivateVillaAreaSelector locale={locale} />;
+
+    case "seasonalStayCalculator":
+      return (
+        <SeasonalStayCalculator locale={locale} landingGroup={landingGroup} />
+      );
+
+    case "villaBudgetCalculator":
+      return (
+        <VillaBudgetCalculator locale={locale} landingGroup={landingGroup} />
+      );
+
+    default: {
+      const exhaustive: never = widget;
+      return exhaustive;
+    }
+  }
+}
+
 function CommercialArticle({ postId, locale }: Props) {
-  const config = commercialArticles[postId];
+  const config = getCommercialBlogConfig(postId);
 
-  const content: ArticleContentData = config.content[locale];
+  const content = config.content[locale];
 
-  const calculatorLandingGroup =
-    postId === "privateVilla" ? 6 : postId === "seasonalVilla" ? 5 : undefined;
+  const widgets = config.widgetsAfterFirstTable ?? [];
 
-  const calculatorAfterIndex =
-    calculatorLandingGroup !== undefined
+  const widgetAfterIndex =
+    widgets.length > 0
       ? content.blocks.findIndex((block) => block.type === "table")
       : -1;
 
+  const sectionIds = getCommercialSectionIds(postId, locale);
+
   const fallback = commercialClosingFallbacks[locale];
-  const closingTitle = content.closingTitle.trim() || fallback.title;
+
+  const useClosingFallback = config.useClosingFallback !== false;
+
+  const closingTitle =
+    content.closingTitle.trim() || (useClosingFallback ? fallback.title : "");
+
   const closingParagraphs =
     content.closingParagraphs.length > 0
       ? content.closingParagraphs
-      : [fallback.paragraph];
+      : useClosingFallback
+        ? [fallback.paragraph]
+        : [];
 
   return (
     <>
@@ -506,6 +431,7 @@ function CommercialArticle({ postId, locale }: Props) {
           locale={locale}
           summary={content.excerpt}
           blocks={content.blocks}
+          sectionIds={sectionIds}
         />
 
         <div className="w-full min-w-0 lg:col-start-2 lg:row-start-2">
@@ -516,19 +442,15 @@ function CommercialArticle({ postId, locale }: Props) {
                 index={index}
                 postId={postId}
                 locale={locale}
+                sectionId={sectionIds?.[index]}
               />
 
-              {postId === "privateVilla" && index === calculatorAfterIndex && (
-                <PrivateVillaAreaSelector locale={locale} />
-              )}
-
-              {calculatorLandingGroup !== undefined &&
-                index === calculatorAfterIndex && (
-                  <SeasonalStayCalculator
-                    locale={locale}
-                    landingGroup={calculatorLandingGroup}
-                  />
-                )}
+              {index === widgetAfterIndex &&
+                widgets.map((widget, widgetIndex) => (
+                  <Fragment key={`${widget}-${widgetIndex}`}>
+                    {renderArticleWidget(widget, locale, config.landingGroup)}
+                  </Fragment>
+                ))}
             </Fragment>
           ))}
         </div>
@@ -555,7 +477,9 @@ function CommercialArticle({ postId, locale }: Props) {
       )}
 
       <div className="bg-brand-dark px-5 py-16 text-center text-white md:py-24">
-        <h2 className={closingTitleClassName}>{closingTitle}</h2>
+        {closingTitle && (
+          <h2 className={closingTitleClassName}>{closingTitle}</h2>
+        )}
 
         {closingParagraphs.map((paragraph, index) => (
           <p key={index} className={closingParagraphClassName}>
@@ -578,14 +502,10 @@ function CommercialArticle({ postId, locale }: Props) {
   );
 }
 
-export function isCommercialBlogPostId(
-  postId: BlogPostId,
-): postId is CommercialPostId {
-  return Object.prototype.hasOwnProperty.call(commercialArticles, postId);
-}
+export { isCommercialBlogPostId } from "@/data/commercialBlogConfig";
 
 export default function CommercialBlogContent({ postId, locale }: Props) {
-  const config = commercialArticles[postId];
+  const config = getCommercialBlogConfig(postId);
 
   const contactHref = config.useContact
     ? config.content[locale].primaryAction.href

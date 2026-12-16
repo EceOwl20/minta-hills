@@ -5,10 +5,11 @@ import { useTranslations } from "next-intl";
 
 import type { BlogLocale } from "@/data/blog";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
+import type { CommercialLandingGroup } from "@/data/commercialBlogTracking";
 
 type Props = {
   locale: BlogLocale;
-  landingGroup?: 5 | 6;
+  landingGroup?: CommercialLandingGroup;
 };
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;

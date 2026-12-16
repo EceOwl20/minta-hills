@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { buildReservationUrl } from "@/lib/reservation";
 import { hasCookieConsent } from "@/lib/cookieConsent";
 import { pushGoogleTagManagerEvent, trackBookingClick } from "@/lib/googleTagManager";
+import { getCommercialBlogTracking } from "@/data/commercialBlogTracking";
 
 const MIN_ADULTS = 1;
 const MAX_GUESTS = 6;
@@ -95,24 +96,12 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
 if (!contactHref) {
   trackBookingClick(locale, "reservation_widget", landingGroup);
 } else if (landingGroup && hasCookieConsent("analytics")) {
+  const tracking = getCommercialBlogTracking(landingGroup);
+
   const eventName =
-    landingGroup === 1
-      ? "pool_heating_enquiry_click"
-      : landingGroup === 2
-        ? "pool_villa_enquiry_click"
-        : landingGroup === 3
-          ? "luxury_villa_enquiry_click"
-          : landingGroup === 4
-            ? "villa_enquiry_click"
-            : landingGroup === 5
-              ? "seasonal_enquiry_click"
-              : landingGroup === 6
-                ? "private_villa_enquiry_click"
-                : landingGroup === 22
-                  ? "countryside_villa_enquiry_click"
-                  : landingGroup === 23
-                    ? "capacity_enquiry_click"
-                    : "availability_contact_click";
+    tracking && tracking.eventName !== "booking_click"
+      ? tracking.eventName
+      : "availability_contact_click";
 
   pushGoogleTagManagerEvent({
     event: eventName,
@@ -122,9 +111,7 @@ if (!contactHref) {
     page_language: locale,
     cta_position: "reservation_widget",
 
-    ...(landingGroup === 4 ||
-    landingGroup === 5 ||
-    landingGroup === 6
+    ...(tracking?.enhancedTracking
       ? { placement: "reservation_widget" }
       : {}),
   });

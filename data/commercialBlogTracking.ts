@@ -1,0 +1,112 @@
+import type { CommercialBlogPostId } from "@/data/blog";
+
+type TrackingConfig = {
+  landingGroup: number;
+  eventName: string;
+  enhancedTracking: boolean;
+};
+
+export const commercialBlogTracking = {
+  villaRentalPrices: {
+    landingGroup: 7,
+    eventName: "villa_quote_click",
+    enhancedTracking: true,
+  },
+
+  privateVilla: {
+    landingGroup: 6,
+    eventName: "private_villa_enquiry_click",
+    enhancedTracking: true,
+  },
+
+  seasonalVilla: {
+    landingGroup: 5,
+    eventName: "seasonal_enquiry_click",
+    enhancedTracking: true,
+  },
+
+  bookingPlatforms: {
+    landingGroup: 4,
+    eventName: "villa_enquiry_click",
+    enhancedTracking: true,
+  },
+
+  luxuryVilla: {
+    landingGroup: 3,
+    eventName: "luxury_villa_enquiry_click",
+    enhancedTracking: false,
+  },
+
+  poolVilla: {
+    landingGroup: 2,
+    eventName: "pool_villa_enquiry_click",
+    enhancedTracking: false,
+  },
+
+  heatedPoolVilla: {
+    landingGroup: 1,
+    eventName: "pool_heating_enquiry_click",
+    enhancedTracking: false,
+  },
+
+  modernCountrysideVilla: {
+    landingGroup: 22,
+    eventName: "countryside_villa_enquiry_click",
+    enhancedTracking: false,
+  },
+
+  villaCapacity: {
+    landingGroup: 23,
+    eventName: "capacity_enquiry_click",
+    enhancedTracking: false,
+  },
+
+  yearRoundVillaRental: {
+    landingGroup: 24,
+    eventName: "availability_contact_click",
+    enhancedTracking: false,
+  },
+
+  villaRentalBooking: {
+    landingGroup: 25,
+    eventName: "booking_click",
+    enhancedTracking: false,
+  },
+
+  mintaHillsVillas: {
+    landingGroup: 26,
+    eventName: "booking_click",
+    enhancedTracking: false,
+  },
+} as const satisfies Record<
+  CommercialBlogPostId,
+  TrackingConfig
+>;
+
+type CommercialTracking =
+  (typeof commercialBlogTracking)[keyof typeof commercialBlogTracking];
+
+export type CommercialLandingGroup =
+  CommercialTracking["landingGroup"];
+
+export type CommercialEventName =
+  | CommercialTracking["eventName"]
+  | "booking_calendar_click"
+  | "partner_click";
+
+export function getCommercialBlogTracking(
+  landingGroup?: number,
+) {
+  return Object.values(commercialBlogTracking).find(
+    (config) => config.landingGroup === landingGroup,
+  );
+}
+
+export function supportsCommercialTracking(
+  landingGroup?: number,
+): boolean {
+  return (
+    getCommercialBlogTracking(landingGroup)
+      ?.enhancedTracking ?? false
+  );
+}

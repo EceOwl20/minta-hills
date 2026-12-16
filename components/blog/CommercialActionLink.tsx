@@ -3,25 +3,19 @@
 import type { ReactNode } from "react";
 
 import type { BlogLocale } from "@/data/blog";
+import {
+  supportsCommercialTracking,
+  type CommercialLandingGroup,
+  type CommercialEventName,
+} from "@/data/commercialBlogTracking";
+
 import { hasCookieConsent } from "@/lib/cookieConsent";
 import { pushGoogleTagManagerEvent } from "@/lib/googleTagManager";
 
 type Props = {
   href: string;
-  eventName:
-    | "booking_click"
-    | "availability_contact_click"
-    | "capacity_enquiry_click"
-    | "countryside_villa_enquiry_click"
-    | "pool_heating_enquiry_click"
-    | "pool_villa_enquiry_click"
-    | "luxury_villa_enquiry_click"
-    | "villa_enquiry_click"
-    | "seasonal_enquiry_click"
-    | "private_villa_enquiry_click"
-    | "booking_calendar_click"
-    | "partner_click";
-  landingGroup: 1 | 2 | 3 | 4 | 5 | 6 | 22 | 23 | 24 | 25 | 26;
+  eventName: CommercialEventName;
+  landingGroup: CommercialLandingGroup;
   locale: BlogLocale;
   ctaPosition?:
     | "primary"
@@ -49,9 +43,7 @@ export default function CommercialActionLink({
   const isExternal = href.startsWith("http");
 
   const supportsPlacement =
-    landingGroup === 4 ||
-    landingGroup === 5 ||
-    landingGroup === 6;
+    supportsCommercialTracking(landingGroup);
 
   return (
     <a

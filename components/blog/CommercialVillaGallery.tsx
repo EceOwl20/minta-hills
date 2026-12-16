@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import CommercialArticleIntro from "@/components/blog/CommercialArticleIntro";
 import GalleryLightbox from "@/components/gallery/GalleryLightbox";
 import {
   commercialBlogGalleryCategories,
@@ -18,6 +17,7 @@ import type {
 import { Link } from "@/i18n/navigation";
 import { formatBlogDate } from "@/lib/formatDate";
 import type { BlogPostSummary } from "@/lib/blog";
+import type { ReactNode } from "react";
 
 type ActiveGallery = {
   categoryId: CommercialGalleryCategoryId;
@@ -28,12 +28,13 @@ type Props = {
   locale: BlogLocale;
   post: BlogPostSummary;
   postId: CommercialBlogPostId;
+  intro: ReactNode;
 };
 
 export default function CommercialVillaGallery({
   locale,
   post,
-  postId,
+  intro,
 }: Props) {
   const copy = commercialBlogGalleryCopy[locale];
   const tCaptions = useTranslations("GalleryPage.captions");
@@ -143,10 +144,7 @@ export default function CommercialVillaGallery({
                 {post.title}
               </h1>
               <div className="mt-7 max-w-[720px] text-[14px] font-light leading-[1.85] text-text-body md:text-[15px]">
-                <CommercialArticleIntro
-                  postId={postId}
-                  locale={locale}
-                />
+               {intro}
               </div>
             </div>
           </div>

@@ -18,24 +18,11 @@ import ClosingSection from "@/components/sections/ClosingSection";
 import BookingChannels from "@/components/sections/BookingChannels";
 import ReviewCTA from "@/components/sections/ReviewCTA";
 import VillaGuidesSection from "@/components/villas/VillaGuidesSection";
-import type { BlogLocale, BlogPostId } from "@/data/blog";
+import type { BlogLocale } from "@/data/blog";
+import { isVillaGuidePostId } from "@/data/commercialBlogConfig";
 import { getBlogPostSummaries } from "@/lib/blog";
 import VillaLocationSection from "@/components/villas/VillaLocationSection";
 import { createPageMetadata } from "@/lib/metadata";
-
-const villaGuidePostIds = new Set<BlogPostId>([
-  "privateVilla",
-  "seasonalVilla",
-  "bookingPlatforms",
-  "luxuryVilla",
-  "poolVilla",
-  "heatedPoolVilla",
-  "modernCountrysideVilla",
-  "mintaHillsVillas",
-  "villaRentalBooking",
-  "yearRoundVillaRental",
-  "villaCapacity",
-]);
 
 type Props = {
   params: Promise<{
@@ -65,7 +52,7 @@ export default async function VillasPage({
 
 const guidePosts = (
   await getBlogPostSummaries(locale as BlogLocale)
-).filter((post) => villaGuidePostIds.has(post.id));
+).filter((post) => isVillaGuidePostId(post.id));
 
   return (
     <main id="main">

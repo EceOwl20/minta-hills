@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "villaRentalPrices": {
+  "title": "Villa in Kemer mieten | Mietpreise pro Nacht und Woche",
+  "excerpt": "Fragen Sie Minta Hills nach dem Preis für Ihre Reisedaten. Vergleichen Sie Wochenpreise und berechnen Sie die Kosten pro Nacht und Person in Kemer.",
+  "imageAlt": "Esstisch, offene Küche und Wohnbereich einer Villa bei Minta Hills"
+},
   "privateVilla": {
   "title": "Private Villa in Kemer mit eigener Küche und drei Schlafzimmern",
   "excerpt": "Genießen Sie eine Villa in Kemer mit eigener Küche, drei Schlafzimmern und drei Balkonen. Garten und Pool nutzen Sie gemeinsam mit den anderen Gästen.",
@@ -1673,5 +1678,35 @@
     }
   },
   "note": "Die alleinige Nutzung garantiert keinen vollständigen Sichtschutz in den Außenbereichen."
+},
+
+"VillaBudgetCalculator": {
+  "budgetCalculator": {
+    "eyebrow": "Unterkunftsbudget",
+    "title": "Berechnen Sie die Kosten Ihres Villenaufenthalts",
+    "description": "Wählen Sie Ihren Anreise- und Abreisetag. Geben Sie den Gesamtbetrag Ihres Angebots ein, um die durchschnittlichen Kosten pro Villa und pro Person und Nacht zu berechnen.",
+    "totalAmount": "Gesamtbetrag des Angebots (optional)",
+    "amountPlaceholder": "Gesamtbetrag eingeben",
+    "amountHelp": "Geben Sie den Betrag ohne Tausendertrennzeichen ein. Als Dezimaltrennzeichen können Sie ein Komma oder einen Punkt verwenden.",
+    "currency": "Währung",
+    "guests": "Anzahl der Gäste",
+    "nightlyCost": "Pro Villa und Nacht",
+    "nightlyCostPerGuest": "Pro Person und Nacht",
+    "enterAmount": "Geben Sie den Gesamtbetrag Ihres Angebots ein, um die durchschnittlichen Kosten pro Nacht zu sehen.",
+    "invalidAmount": "Bitte geben Sie einen gültigen Betrag ab null ein.",
+    "disclaimer": "Dieser Rechner dient ausschließlich zur Auswertung eines vorliegenden Angebots. Er liefert keine aktuellen Preise oder Verfügbarkeiten und erstellt keine Buchungen.",
+    "currencyNote": "Die Auswahl einer anderen Währung rechnet den Betrag nicht um. Wählen Sie die Währung Ihres Angebots.",
+    "guestNote": "Die Berechnung pro Person und Nacht setzt voraus, dass alle Gäste gleich lange bleiben und die Kosten zu gleichen Teilen tragen.",
+    "calendarAction": "Buchungskalender von Minta Hills öffnen (auf Englisch)"
+  },
+  "nightCounter": {
+    "checkIn": "Anreise",
+    "checkOut": "Abreise",
+    "invalidDate": "Bitte geben Sie gültige Reisedaten ein.",
+    "invalidRange": "Das Abreisedatum muss nach dem Anreisedatum liegen.",
+    "selectDates": "Wählen Sie Anreise und Abreise, um die Aufenthaltsdauer zu berechnen.",
+    "resultLabel": "Aufenthaltsdauer",
+    "nights": "{count, plural, one {# Nacht} other {# Nächte}}"
+  }
 }
 }

@@ -8,17 +8,7 @@ import {
   type StaticAppPathname,
 } from "@/i18n/routing";
 import { siteConfig } from "@/data/site";
-import { commercialBlogRental } from "@/data/commercialBlogRental";
-import { commercialBlogVilla } from "@/data/commercialBlogVilla";
-import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
-import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
-import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
-import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
-import { commercialPoolVilla } from "@/data/commercialPoolVilla";
-import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
-import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
-import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
-import { commercialPrivateVilla } from "@/data/commercialPrivateVilla";
+
 
 import type {
   BlogLocale,
@@ -26,6 +16,10 @@ import type {
 } from "@/data/blog";
 
 import type { BlogPostSummary } from "@/lib/blog";
+import {
+  isCommercialBlogPostId,
+  getCommercialBlogContent,
+} from "@/data/commercialBlogConfig";
 
 const openGraphLocales: Record<BlogLocale, string> = {
   tr: "tr_TR",
@@ -162,53 +156,15 @@ type BlogArticleMetadataProps = {
 
 function getCommercialArticleSeo(
   locale: BlogLocale,
-  postId: BlogPostSummary["id"]
+  postId: BlogPostSummary["id"],
 ) {
-  if (postId === "privateVilla") {
-  return commercialPrivateVilla[locale];
+  if (!isCommercialBlogPostId(postId)) {
+    return undefined;
+  }
+
+  return getCommercialBlogContent(postId, locale);
 }
-  if (postId === "seasonalVilla") {
-    return commercialSeasonalVilla[locale];
-  }
 
-  if (postId === "bookingPlatforms") {
-    return commercialBookingPlatforms[locale];
-  }
-
-  if (postId === "luxuryVilla") {
-    return commercialLuxuryVilla[locale];
-  }
-
-  if (postId === "poolVilla") {
-    return commercialPoolVilla[locale];
-  }
-
-  if (postId === "heatedPoolVilla") {
-    return commercialHeatedPoolVilla[locale];
-  }
-
-  if (postId === "modernCountrysideVilla") {
-    return commercialModernCountrysideVilla[locale];
-  }
-
-  if (postId === "villaCapacity") {
-    return commercialVillaCapacity[locale];
-  }
-
-  if (postId === "yearRoundVillaRental") {
-    return commercialYearRoundVillaRental[locale];
-  }
-
-  if (postId === "villaRentalBooking") {
-    return commercialBlogRental[locale];
-  }
-
-  if (postId === "mintaHillsVillas") {
-    return commercialBlogVilla[locale];
-  }
-
-  return undefined;
-}
 export function buildBlogArticleMetadata({
   locale,
   post,

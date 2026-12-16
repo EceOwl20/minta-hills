@@ -5,51 +5,34 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { notFound } from "next/navigation";
+
 import { routing } from "@/i18n/routing";
+
 import ArticleHeader from "@/components/blog/ArticleHeader";
 import ArticleCover from "@/components/blog/ArticleCover";
 import ArticleContent from "@/components/blog/ArticleContent";
-import CommercialBlogContent, {
-  isCommercialBlogPostId,
-} from "@/components/blog/CommercialBlogContent";
+import CommercialBlogContent from "@/components/blog/CommercialBlogContent";
 import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import JsonLd from "@/components/common/JsonLd";
-import { commercialBlogRental } from "@/data/commercialBlogRental";
-import { commercialBlogVilla } from "@/data/commercialBlogVilla";
-import { commercialYearRoundVillaRental } from "@/data/commercialYearRoundVillaRental";
-import { commercialVillaCapacity } from "@/data/commercialVillaCapacity";
+import ReviewCTA from "@/components/sections/ReviewCTA";
+
+import {
+  isCommercialBlogPostId,
+  getCommercialBlogContent,
+} from "@/data/commercialBlogConfig";
+
 import {
   getBlogPostDetail,
   getBlogPostBySlug,
   getPublishedBlogPosts,
 } from "@/lib/blog";
+
 import {
   buildBlogArticleMetadata,
   buildBlogArticleJsonLd,
 } from "@/lib/blogSeo";
-import ReviewCTA from "@/components/sections/ReviewCTA";
-import { commercialHeatedPoolVilla } from "@/data/commercialHeatedPoolVilla";
-import { commercialModernCountrysideVilla } from "@/data/commercialModernCountrysideVilla";
-import type { CommercialBlogPostId } from "@/data/blog";
-import { commercialPoolVilla } from "@/data/commercialPoolVilla";
-import { commercialLuxuryVilla } from "@/data/commercialLuxuryVilla";
-import { commercialBookingPlatforms } from "@/data/commercialBookingPlatforms";
-import { commercialSeasonalVilla } from "@/data/commercialSeasonalVilla";
-import { commercialPrivateVilla } from "@/data/commercialPrivateVilla";
+import CommercialArticleIntro from "@/components/blog/CommercialArticleIntro";
 
-const commercialBlogContents = {
-  privateVilla: commercialPrivateVilla,
-  seasonalVilla: commercialSeasonalVilla,
-  bookingPlatforms: commercialBookingPlatforms,
-  luxuryVilla: commercialLuxuryVilla,
-  poolVilla: commercialPoolVilla,
-  heatedPoolVilla: commercialHeatedPoolVilla,
-  modernCountrysideVilla: commercialModernCountrysideVilla,
-  villaCapacity: commercialVillaCapacity,
-  yearRoundVillaRental: commercialYearRoundVillaRental,
-  villaRentalBooking: commercialBlogRental,
-  mintaHillsVillas: commercialBlogVilla,
-} as const satisfies Record<CommercialBlogPostId, unknown>;
 
 type Props = {
   params: Promise<{
@@ -137,9 +120,9 @@ const jsonLd = buildBlogArticleJsonLd({
   post,
   homeLabel: t("breadcrumbs.home"),
   blogLabel: t("breadcrumbs.blog"),
-faqs: isCommercialBlogPostId(post.id)
-  ? commercialBlogContents[post.id][locale].faqs
-  : undefined,
+  faqs: isCommercialBlogPostId(post.id)
+    ? getCommercialBlogContent(post.id, locale).faqs
+    : undefined,
 });
 
   return (
@@ -153,10 +136,16 @@ faqs: isCommercialBlogPostId(post.id)
         {isCommercialBlogPostId(post.id) ? (
           <>
             <CommercialVillaGallery
-              post={post}
-              postId={post.id}
-              locale={locale}
-            />
+  post={post}
+  postId={post.id}
+  locale={locale}
+  intro={
+    <CommercialArticleIntro
+      postId={post.id}
+      locale={locale}
+    />
+  }
+/>
             <CommercialBlogContent
               postId={post.id}
               locale={locale}

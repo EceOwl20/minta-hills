@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "villaRentalPrices"
   | "privateVilla"
   | "seasonalVilla"
   | "bookingPlatforms"
@@ -23,6 +24,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "villaRentalPrices"
   | "privateVilla"
   | "seasonalVilla"
   | "bookingPlatforms"
@@ -46,6 +48,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "villaRentalPrices",
+  slugs: {
+    tr: "kemer-villa-kiralama-fiyatlari",
+    en: "villa-rental-prices-in-kemer",
+    de: "mietpreise-fuer-villen-in-kemer",
+    ru: "tseny-na-arendu-vill-v-kemere",
+  },
+  image: "/images/exteriors/new/gardengate.jpg",
+  publishedAt: "2026-12-15",
+  status: "published",
+},
   {
   id: "privateVilla",
   slugs: {

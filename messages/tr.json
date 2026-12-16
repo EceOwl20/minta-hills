@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "villaRentalPrices": {
+  "title": "Kemer Villa Kiralama Fiyatları | Minta Hills Antalya",
+  "excerpt": "Kemer’de Minta Hills villa fiyatlarını tarihleriniz için sorun. Gecelik ve haftalık toplamı karşılaştırın, aileniz için kişi başına düşen tutarı hesaplayın.",
+  "imageAlt": "Minta Hills villasında yemek masası, açık mutfak ve oturma alanı"
+},
   "privateVilla": {
   "title": "Kemer Villa Tatili | Aileler ve Çiftler İçin Özel Villa",
   "excerpt": "Kemer’de üç yatak odalı villanın tamamı size ayrılır. Minta Hills’te mutfak ve balkonlar size özel, bahçe ve havuz ortaktır. Tarih ve fiyat bilgisi alın.",
@@ -1673,5 +1678,35 @@
     }
   },
   "note": "Özel kullanım, açık alanlarda tam görsel mahremiyet garantisi anlamına gelmez."
+},
+
+"VillaBudgetCalculator": {
+  "budgetCalculator": {
+    "eyebrow": "Konaklama bütçesi",
+    "title": "Villa konaklama maliyetinizi hesaplayın",
+    "description": "Giriş ve çıkış tarihlerinizi seçin. Elinizdeki toplam fiyat teklifini girerek villa başına ve kişi başına gecelik ortalama maliyeti hesaplayın.",
+    "totalAmount": "Toplam teklif tutarı (opsiyonel)",
+    "amountPlaceholder": "Toplam tutarı girin",
+    "amountHelp": "Binlik ayırıcı kullanmadan tutarı girin. Ondalık ayırıcı olarak virgül veya nokta kullanabilirsiniz.",
+    "currency": "Para birimi",
+    "guests": "Misafir sayısı",
+    "nightlyCost": "Villa başına gecelik",
+    "nightlyCostPerGuest": "Kişi başı gecelik",
+    "enterAmount": "Gecelik maliyetleri görmek için toplam teklif tutarını girin.",
+    "invalidAmount": "Lütfen sıfır veya daha büyük, geçerli bir tutar girin.",
+    "disclaimer": "Bu hesaplayıcı yalnızca elinizdeki fiyat teklifini değerlendirmek içindir. Güncel fiyat, müsaitlik veya rezervasyon oluşturmaz.",
+    "currencyNote": "Para birimi seçimi tutarı dönüştürmez. Teklifinizde belirtilen para birimini seçin.",
+    "guestNote": "Kişi başı gecelik hesaplama, tüm misafirlerin aynı süre konakladığını ve maliyeti eşit paylaştığını varsayar.",
+    "calendarAction": "Minta Hills rezervasyon takvimini aç"
+  },
+  "nightCounter": {
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "invalidDate": "Lütfen geçerli tarihler girin.",
+    "invalidRange": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+    "selectDates": "Konaklama sürenizi hesaplamak için giriş ve çıkış tarihlerini seçin.",
+    "resultLabel": "Konaklama süresi",
+    "nights": "{count} gece"
+  }
 }
 }

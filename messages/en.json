@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "villaRentalPrices": {
+  "title": "Kemer Villa Rental Prices | Minta Hills in Antalya",
+  "excerpt": "Get a quote for your stay in Kemer. Compare nightly and weekly villa rental prices, see what’s included and work out the cost per guest at Minta Hills.",
+  "imageAlt": "Dining table, open kitchen and sitting area in a Minta Hills villa"
+},
   "privateVilla": {
   "title": "Kemer Villa Holidays | Your Own Private Villa at Minta Hills",
   "excerpt": "Enjoy a whole villa with three bedrooms, your own kitchen and three balconies in Kemer. The garden and outdoor pool are shared. Check dates and prices.",
@@ -1673,6 +1678,36 @@
     }
   },
   "note": "Exclusive use does not guarantee complete visual privacy in outdoor areas."
+},
+
+"VillaBudgetCalculator": {
+  "budgetCalculator": {
+    "eyebrow": "Accommodation budget",
+    "title": "Calculate the cost of your villa stay",
+    "description": "Choose your arrival and departure dates. Enter the total from your quote to calculate the average nightly cost per villa and per guest.",
+    "totalAmount": "Total quoted amount (optional)",
+    "amountPlaceholder": "Enter the total amount",
+    "amountHelp": "Enter the amount without thousands separators. Use a comma or a decimal point for decimal values.",
+    "currency": "Currency",
+    "guests": "Number of guests",
+    "nightlyCost": "Per villa per night",
+    "nightlyCostPerGuest": "Per guest per night",
+    "enterAmount": "Enter your total quoted amount to see the average nightly costs.",
+    "invalidAmount": "Please enter a valid amount of zero or more.",
+    "disclaimer": "This calculator is designed to help you evaluate an existing quote. It does not provide current prices, availability or reservations.",
+    "currencyNote": "Changing the currency does not convert the amount. Select the currency stated in your quote.",
+    "guestNote": "The calculation per guest per night assumes that all guests stay for the same number of nights and share the cost equally.",
+    "calendarAction": "Open the Minta Hills booking calendar"
+  },
+  "nightCounter": {
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "invalidDate": "Please enter valid dates.",
+    "invalidRange": "The departure date must be after the arrival date.",
+    "selectDates": "Choose your arrival and departure dates to calculate the length of your stay.",
+    "resultLabel": "Length of stay",
+    "nights": "{count, plural, one {# night} other {# nights}}"
+  }
 }
 
 }

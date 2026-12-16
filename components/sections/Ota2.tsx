@@ -7,6 +7,10 @@ import { routing } from "@/i18n/routing";
 import { getReservationUrl } from "@/lib/reservation";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
 import mintalogo from "@/public/images/branding/logo-crest.png";
+import {
+  supportsCommercialTracking,
+  type CommercialLandingGroup,
+} from "@/data/commercialBlogTracking";
 
 const logoScales: Record<string, string> = {
   booking: "scale-[2.2]",
@@ -57,7 +61,7 @@ function getTrackedPartner(href: string) {
 export default async function Ota2({
   landingGroup,
 }: {
-  landingGroup: 1 | 2 | 3 | 4 | 5 | 6 | 22 | 23 | 24 | 25 | 26;
+  landingGroup: CommercialLandingGroup;
 }) {
   const t = await getTranslations("BookingChannels");
   const requestedLocale = await getLocale();
@@ -67,9 +71,7 @@ export default async function Ota2({
   const channels = bookingChannels.filter((channel) => channel.enabled);
 
 const supportsPlatformTracking =
-  landingGroup === 4 ||
-  landingGroup === 5 ||
-  landingGroup === 6;
+  supportsCommercialTracking(landingGroup);
 
   if (channels.length === 0) return null;
 

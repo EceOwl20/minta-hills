@@ -6,6 +6,7 @@ type Props = {
   locale: BlogLocale;
   summary: string;
   blocks: readonly CommercialBlogBlock[];
+  sectionIds?: Record<number, string>;
 };
 
 type Section = {
@@ -25,7 +26,7 @@ function SectionLinks({ sections }: { sections: readonly Section[] }) {
         <li key={section.id}>
           <a
             href={`#${section.id}`}
-            className="group/link flex min-h-10 items-start gap-3 rounded-md px-2 py-2.5 text-[13px] leading-[1.55] text-brand-dark/75 transition-colors hover:bg-[#f5f1e9] hover:text-[#927b57] focus-visible:outline-2 focus-visible:outline-[#927b57]"
+            className="group/link flex min-h-9 items-start gap-3 rounded-md px-2 py-2 text-[12.5px] leading-[1.50] text-brand-dark/75 transition-colors hover:bg-[#f5f1e9] hover:text-[#927b57] focus-visible:outline-2 focus-visible:outline-[#927b57]"
           >
             <span
               aria-hidden="true"
@@ -87,6 +88,7 @@ export default async function CommercialArticleNavigation({
   locale,
   summary,
   blocks,
+  sectionIds,
 }: Props) {
   const t = await getTranslations({
     locale,
@@ -107,12 +109,12 @@ export default async function CommercialArticleNavigation({
 
     if (!title) return [];
 
-    return [
-      {
-        id: `section-${index}`,
-        title,
-      },
-    ];
+  return [
+  {
+    id: sectionIds?.[index] ?? `section-${index}`,
+    title,
+  },
+];
   });
 
   if (!summary.trim() && sections.length === 0) {
