@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "gardenTerraceVilla": {
+  "title": "Villa mit Garten und drei Balkonen in Kemer",
+  "excerpt": "Entdecken Sie die Villen im Orangengarten von Minta Hills in Kemer. Vergleichen Sie die Aussicht und fragen Sie nach Terrasse und freien Reiseterminen.",
+  "imageAlt": "Gartenweg an den Orangenbäumen zwischen den Villen von Minta Hills"
+},
   "directVillaRental": {
   "title": "Villa in Kemer direkt bei Minta Hills buchen",
   "excerpt": "Fragen Sie direkt bei Minta Hills in Kemer an. Erfahren Sie, welche Villa frei ist, wer Ihre Buchung betreut und wie viel der gesamte Aufenthalt kostet.",
@@ -1363,6 +1368,12 @@
       "02": "Villa mit Gemeinschaftspool",
       "03": "Luxusvilla-Optionen",
       "04": "Buchungsplattformen und Angebotsvergleich",
+      "05": "Saisonale Villenmiete in Kemer",
+"06": "Private Villa in Kemer",
+"07": "Mietpreise für Villen in Kemer",
+"08": "Ferienvilla in Kemer",
+"09": "Villa in Kemer direkt buchen",
+"10": "Villa mit Garten und Terrasse in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -1837,6 +1848,85 @@
       "lateArrival": {
         "label": "Späte Anreise",
         "message": "Ab welcher Nacht sollten wir buchen, wenn wir spät abends oder nach Mitternacht anreisen? Wie erhalten wir die Schlüssel und wen können wir bei der Ankunft kontaktieren?"
+      }
+    }
+  },
+
+  "OutdoorEnquiryBuilder": {
+    "eyebrow": "WÜNSCHE FÜR DEN AUSSENBEREICH",
+    "title": "Wählen Sie Ihren Garten- und Balkonwunsch",
+    "description": "Wählen Sie einen Wunsch und eine Tageszeit, um eine Frage an das Team von Minta Hills vorzubereiten.",
+    "choiceLabel": "Was ist Ihnen wichtig?",
+    "timeLabel": "Welche Tageszeit?",
+    "factLabel": "Gut zu wissen",
+    "draftLabel": "Ihr Nachrichtenentwurf",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie die Nachricht in Ihrem bevorzugten Kontaktkanal ein und ergänzen Sie Ihre Reisedaten.",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren nicht möglich. Sie können den markierten Text manuell kopieren.",
+    "copying": "Wird kopiert…",
+    "disclaimer": "Dieses Tool sendet keine Nachricht und garantiert weder Verfügbarkeit noch eine bestimmte Villa.",
+    "contactAction": "Kontakt aufnehmen",
+    "calendarAction": "Buchungskalender",
+    "greeting": "Guten Tag, liebes Minta-Hills-Team,",
+    "thanks": "Vielen Dank.",
+    "selection": "Ihre Auswahl: {choice}, {time}.",
+    "choices": {
+      "orangeTrees": "Orangenbäume",
+      "shadeCoffee": "Kaffee im Schatten",
+      "familyDining": "Esstisch für sechs Personen",
+      "mountainView": "Bergblick",
+      "gardenAccess": "Zugang zum Garten",
+      "threeBalconies": "Lage der drei Balkone"
+    },
+    "times": {
+      "morning": "Morgens",
+      "midday": "Mittags",
+      "lateAfternoon": "Spätnachmittags"
+    },
+    "facts": {
+      "orangeTrees": "Den Orangengarten nutzen die Gäste aller acht Villen gemeinsam. Das Aussehen der Bäume ändert sich mit der Jahreszeit.",
+      "shadeCoffee": "Jede Villa hat drei Balkone. Der Schatten hängt vom Sonnenstand und von der Lage des Hauses ab.",
+      "familyDining": "Sechs Personen sind die Belegungskapazität. Tisch und Stühle im Freien müssen gesondert bestätigt werden.",
+      "mountainView": "Die Beydağları sind von verschiedenen Stellen der Anlage sichtbar. Nicht jeder Balkon bietet denselben Ausblick.",
+      "gardenAccess": "Der Wohnbereich öffnet sich zum Garten. Schwellen, Stufen und Zugänge müssen für das konkrete Haus geprüft werden.",
+      "threeBalconies": "Alle drei Villenkategorien haben drei Balkone. Zugänge aus den Zimmern und Aussicht sollten bestätigt werden."
+    },
+    "phrases": {
+      "morning": "Wir möchten den Außenbereich besonders morgens nutzen.",
+      "midday": "Wir möchten den Außenbereich besonders zur Mittagszeit nutzen.",
+      "lateAfternoon": "Wir möchten den Außenbereich besonders am späten Nachmittag nutzen."
+    },
+    "questions": {
+      "orangeTrees": {
+        "morning": "Könnten Sie uns ein morgens aufgenommenes Foto eines Balkons oder Gartenwegs mit Blick auf die Orangenbäume schicken?",
+        "midday": "Haben Sie ein aktuelles Mittagsfoto, das den Schatten und den Weg zwischen den Orangenbäumen zeigt?",
+        "lateAfternoon": "Könnten Sie uns das Licht im Garten am späten Nachmittag und den Blick auf die Bäume von einer freien Villa zeigen?"
+      },
+      "shadeCoffee": {
+        "morning": "Gibt es einen Balkon mit Sitzgelegenheiten, auf dem wir morgens im Schatten Kaffee trinken können?",
+        "midday": "Gibt es mittags einen Sitzplatz ohne direkte Sonne, an dem wir Kaffee trinken können?",
+        "lateAfternoon": "Könnten Sie uns ein Foto eines Balkons schicken, auf dem wir am späten Nachmittag im Schatten Kaffee trinken können?"
+      },
+      "familyDining": {
+        "morning": "Wir möchten zu sechst draußen frühstücken. Gibt es einen Tisch mit sechs Stühlen, und wer darf den Platz nutzen?",
+        "midday": "Gibt es mittags ausreichend Schatten und Platz zum Aufstehen an einem Tisch für sechs Personen?",
+        "lateAfternoon": "Können wir am späten Nachmittag zu sechst an einem Tisch sitzen? Fällt Sonne auf den Tisch, und wer darf den Platz nutzen?"
+      },
+      "mountainView": {
+        "morning": "Könnten Sie uns ein morgendliches Foto ohne Zoom vom Bergblick des Balkons schicken, auf dem wir sitzen würden?",
+        "midday": "Gibt es ein Mittagsfoto vom Balkon einer freien Villa, das die Berge und eventuell sichtbehindernde Bäume zeigt?",
+        "lateAfternoon": "Könnten Sie den Bergblick vom Balkon am späten Nachmittag aus Sitzhöhe fotografieren?"
+      },
+      "gardenAccess": {
+        "morning": "Gibt es für unseren Morgenspaziergang Schwellen oder Stufen vom Wohnbereich zum Gartenweg? Können Sie den Weg zeigen?",
+        "midday": "Könnten Sie uns den Bodenbelag und den Schatten auf dem Weg vom Haus in den Garten zur Mittagszeit zeigen?",
+        "lateAfternoon": "Könnten Sie uns am späten Nachmittag den Weg vom Wohnbereich zum Garten einschließlich möglicher Stufen zeigen?"
+      },
+      "threeBalconies": {
+        "morning": "Welchen Balkon können wir morgens erreichen, ohne durch ein anderes Schlafzimmer zu gehen? Können Sie alle drei auf einem Grundriss markieren?",
+        "midday": "Welche der drei Balkone liegen mittags im Schatten und von welchen Zimmern sind sie erreichbar?",
+        "lateAfternoon": "Könnten Sie Fotos vom späten Nachmittag schicken, die die Ausrichtung und Sitzbereiche aller drei Balkone zeigen?"
       }
     }
   }

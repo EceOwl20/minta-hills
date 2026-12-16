@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "gardenTerraceVilla": {
+  "title": "Kemer Villa with a Garden and Three Balconies",
+  "excerpt": "Stay in an orange grove in Kemer, Antalya. Compare garden views, see the terrace photos and ask which of our three-balcony villas suits your dates.",
+  "imageAlt": "Garden path past the orange trees between the Minta Hills villas"
+},
   "directVillaRental": {
   "title": "Kemer Villa Rental | Book Direct with Minta Hills",
   "excerpt": "Contact the Minta Hills team in Kemer. Ask which villa is available, who handles your booking and what the full stay costs for up to six guests.",
@@ -1363,6 +1368,12 @@
       "02": "Villa with a shared pool",
       "03": "Luxury villa options",
       "04": "Booking platforms and listing comparison",
+      "05": "Seasonal Villa Rental in Kemer",
+"06": "Private Villa in Kemer",
+"07": "Villa Rental Prices in Kemer",
+"08": "Holiday Villa in Kemer",
+"09": "Direct Villa Rental in Kemer",
+"10": "Villa with a Garden and Terrace in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -1836,6 +1847,85 @@
       "lateArrival": {
         "label": "Late arrival",
         "message": "If we arrive late at night or after midnight, which night should we book from, how would we receive the keys, and who should we contact on arrival?"
+      }
+    }
+  },
+
+  "OutdoorEnquiryBuilder": {
+    "eyebrow": "OUTDOOR PREFERENCES",
+    "title": "Choose your garden and balcony preferences",
+    "description": "Choose an outdoor preference and a time of day to prepare a question for the Minta Hills team.",
+    "choiceLabel": "What matters to you?",
+    "timeLabel": "Which time of day?",
+    "factLabel": "Good to know",
+    "draftLabel": "Your message draft",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the message into your preferred contact channel and add your travel dates.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying failed. You can copy the selected text manually.",
+    "copying": "Copying…",
+    "disclaimer": "This tool does not send a message or guarantee availability or a particular villa.",
+    "contactAction": "Contact us",
+    "calendarAction": "Reservation calendar",
+    "greeting": "Hello Minta Hills team,",
+    "thanks": "Thank you.",
+    "selection": "Your selection: {choice}, {time}.",
+    "choices": {
+      "orangeTrees": "Orange trees",
+      "shadeCoffee": "Coffee in the shade",
+      "familyDining": "Dining for six",
+      "mountainView": "Mountain view",
+      "gardenAccess": "Garden access",
+      "threeBalconies": "Location of the three balconies"
+    },
+    "times": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "lateAfternoon": "Late afternoon"
+    },
+    "facts": {
+      "orangeTrees": "The orange grove is shared by eight villas. The appearance of the trees changes with the seasons.",
+      "shadeCoffee": "Each villa has three balconies. Shade depends on the position of the sun and the house.",
+      "familyDining": "Six is the sleeping capacity; outdoor table and chair arrangements must be confirmed separately.",
+      "mountainView": "The Beydağları mountains are visible from different parts of the grounds. The same view is not guaranteed from every balcony.",
+      "gardenAccess": "The living area opens onto the garden. Thresholds, steps and access conditions must be checked for the particular house.",
+      "threeBalconies": "All three villa categories have three balconies. Room access and outlook should be confirmed."
+    },
+    "phrases": {
+      "morning": "We would particularly like to use the outdoor space in the morning.",
+      "midday": "We would particularly like to use the outdoor space around midday.",
+      "lateAfternoon": "We would particularly like to use the outdoor space in the late afternoon."
+    },
+    "questions": {
+      "orangeTrees": {
+        "morning": "Could you share a morning photo of a balcony or garden path with a view of the orange trees?",
+        "midday": "Could we see a recent midday photo showing shade and the path among the orange trees?",
+        "lateAfternoon": "Could you show the light in the grove in the late afternoon and the view of the trees from an available villa?"
+      },
+      "shadeCoffee": {
+        "morning": "Is there a balcony with seating where we could enjoy our morning coffee in the shade?",
+        "midday": "Is there a seating area out of direct sunlight where we could have coffee at midday?",
+        "lateAfternoon": "Could you share a late-afternoon photo of a balcony suitable for coffee in the shade?"
+      },
+      "familyDining": {
+        "morning": "We would like breakfast outside for six. Is there a table with six chairs, and who can use the space?",
+        "midday": "Is there enough shade and room to move around a table for six at lunchtime?",
+        "lateAfternoon": "Could six of us sit at one table in the late afternoon? Does the sun reach the table, and who can use the space?"
+      },
+      "mountainView": {
+        "morning": "Could you share an unzoomed morning photo of the mountain view from the balcony where we would sit?",
+        "midday": "Could we see a midday photo from an available balcony showing the mountains and any trees that limit the view?",
+        "lateAfternoon": "Could you send a recent late-afternoon balcony photo of the mountain view taken at seated eye level?"
+      },
+      "gardenAccess": {
+        "morning": "Are there thresholds or steps from the living area to the garden path for our morning walk? Could you show the route?",
+        "midday": "Could you show the path surface and shade on the route from the house to the garden at midday?",
+        "lateAfternoon": "Could you show the route from the living area to the garden in the late afternoon, including any steps?"
+      },
+      "threeBalconies": {
+        "morning": "Which balcony can we reach in the morning without walking through another bedroom? Could you mark the three balcony locations on a plan?",
+        "midday": "Which of the three balconies are shaded at midday, and which rooms lead to them?",
+        "lateAfternoon": "Could you share late-afternoon photos showing the orientation and seating areas of all three balconies?"
       }
     }
   }

@@ -1,4 +1,6 @@
 import { Fragment, type ReactNode } from "react";
+import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 
 import ReservationWidget from "@/components/home/ReservationWidget";
 import Ota2 from "@/components/sections/Ota2";
@@ -24,8 +26,10 @@ import {
 } from "@/data/commercialBlogConfig";
 
 import type { CommercialLandingGroup } from "@/data/commercialBlogTracking";
+import { getCommercialBlogSectionPhotos } from "@/data/commercialBlogGallery";
 import HolidayPlanner from "@/components/blog/HolidayPlanner";
 import VillaEnquiryBuilder from "@/components/blog/VillaEnquiryBuilder";
+import OutdoorEnquiryBuilder from "@/components/blog/OutdoorEnquiryBuilder";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -191,6 +195,60 @@ function InlineContent({
       </ArticleLink>
     );
   });
+}
+
+async function ArticleSectionPhotos({
+  postId,
+  locale,
+  sectionId,
+}: Props & {
+  sectionId?: string;
+}) {
+  if (!sectionId) return null;
+
+  const photos = getCommercialBlogSectionPhotos(postId, sectionId);
+
+  if (photos.length === 0) return null;
+
+  const tCaptions = await getTranslations({
+    locale,
+    namespace: "GalleryPage.captions",
+  });
+
+  return (
+    <div
+      className={`my-7 grid gap-4 md:my-9 ${
+        photos.length > 1 ? "sm:grid-cols-2" : "grid-cols-1"
+      }`}
+    >
+      {photos.map((photo) => (
+        <figure key={photo.id} className="min-w-0 overflow-hidden">
+          <div
+            className={`relative overflow-hidden bg-brand-paper ${
+              photos.length > 1 ? "aspect-[4/3]" : "aspect-[16/9]"
+            }`}
+          >
+            <Image
+              src={photo.src}
+              alt={tCaptions(photo.captionKey)}
+              fill
+              loading="lazy"
+              sizes={
+                photos.length > 1
+                  ? "(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 50vw, 40vw"
+                  : "(max-width: 1023px) calc(100vw - 40px), 75vw"
+              }
+              className="object-contain"
+            />
+          </div>
+
+          <figcaption className="mt-2 text-xs leading-relaxed text-text-label md:text-[13px]">
+            {tCaptions(photo.captionKey)}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
 }
 
 function ArticleBlock({
@@ -399,6 +457,11 @@ function renderArticleWidget(
         <VillaEnquiryBuilder locale={locale} landingGroup={landingGroup} />
       );
 
+    case "outdoorEnquiryBuilder":
+      return (
+        <OutdoorEnquiryBuilder locale={locale} landingGroup={landingGroup} />
+      );
+
     default: {
       const exhaustive: never = widget;
       return exhaustive;
@@ -454,6 +517,14 @@ function CommercialArticle({ postId, locale }: Props) {
                 locale={locale}
                 sectionId={sectionIds?.[index]}
               />
+
+              {block.type === "h2" && (
+                <ArticleSectionPhotos
+                  postId={postId}
+                  locale={locale}
+                  sectionId={sectionIds?.[index]}
+                />
+              )}
 
               {index === widgetAfterIndex &&
                 widgets.map((widget, widgetIndex) => (

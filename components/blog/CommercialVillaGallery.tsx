@@ -8,12 +8,10 @@ import GalleryLightbox from "@/components/gallery/GalleryLightbox";
 import {
   commercialBlogGalleryCategories,
   commercialBlogGalleryCopy,
+  getCommercialBlogShowcaseEntries,
   type CommercialGalleryCategoryId,
 } from "@/data/commercialBlogGallery";
-import type {
-  BlogLocale,
-  CommercialBlogPostId,
-} from "@/data/blog";
+import type { BlogLocale, CommercialBlogPostId } from "@/data/blog";
 import { Link } from "@/i18n/navigation";
 import { formatBlogDate } from "@/lib/formatDate";
 import type { BlogPostSummary } from "@/lib/blog";
@@ -34,31 +32,30 @@ type Props = {
 export default function CommercialVillaGallery({
   locale,
   post,
+  postId,
   intro,
 }: Props) {
   const copy = commercialBlogGalleryCopy[locale];
   const tCaptions = useTranslations("GalleryPage.captions");
   const tBlog = useTranslations("BlogPage");
   const tDetail = useTranslations("BlogDetailPage");
-  const [activeGallery, setActiveGallery] =
-    useState<ActiveGallery | null>(null);
+  const [activeGallery, setActiveGallery] = useState<ActiveGallery | null>(
+    null,
+  );
 
   const activeCategory = activeGallery
     ? commercialBlogGalleryCategories.find(
-        (category) => category.id === activeGallery.categoryId
+        (category) => category.id === activeGallery.categoryId,
       )
     : undefined;
   const activePhoto = activeCategory
     ? activeCategory.photos[activeGallery?.photoIndex ?? 0]
     : undefined;
-  const generalCategory = commercialBlogGalleryCategories.find(
-    (category) => category.id === "general"
-  );
-  const showcasePhotos = generalCategory?.photos.slice(0, 3) ?? [];
+  const showcaseEntries = getCommercialBlogShowcaseEntries(postId);
 
   function openGallery(
     categoryId: CommercialGalleryCategoryId,
-    photoIndex = 0
+    photoIndex = 0,
   ) {
     setActiveGallery({ categoryId, photoIndex });
   }
@@ -79,8 +76,7 @@ export default function CommercialVillaGallery({
 
     setActiveGallery({
       ...activeGallery,
-      photoIndex:
-        (activeGallery.photoIndex + 1) % activeCategory.photos.length,
+      photoIndex: (activeGallery.photoIndex + 1) % activeCategory.photos.length,
     });
   }
 
@@ -144,19 +140,19 @@ export default function CommercialVillaGallery({
                 {post.title}
               </h1>
               <div className="mt-7 max-w-[720px] text-[14px] font-light leading-[1.85] text-text-body md:text-[15px]">
-               {intro}
+                {intro}
               </div>
             </div>
           </div>
         </div>
 
         <div className="grid gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:grid-rows-2 lg:gap-4">
-          {showcasePhotos.slice(1, 3).map((photo, index) => (
+          {showcaseEntries.map(({ photo, categoryId, photoIndex }) => (
             <button
               key={photo.id}
               type="button"
-              aria-label={copy.openCategory(copy.categories.general)}
-              onClick={() => openGallery("general", index + 1)}
+              aria-label={copy.openCategory(copy.categories[categoryId])}
+              onClick={() => openGallery(categoryId, photoIndex)}
               className="group relative min-h-[320px] overflow-hidden bg-brand-mist text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand-dark lg:min-h-0"
             >
               <Image

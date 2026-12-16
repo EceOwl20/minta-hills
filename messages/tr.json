@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "gardenTerraceVilla": {
+  "title": "Kemer Villa Rehberi | Bahçeli ve Teraslı Villa Seçimi",
+  "excerpt": "Kemer’de portakal bahçesi içindeki üç balkonlu Minta Hills villalarını inceleyin. Bahçe manzarasını, teras düzenini ve tarihinize uygun evi sorun.",
+  "imageAlt": "Minta Hills villaları arasında portakal ağaçlarının yanından geçen bahçe yolu"
+},
   "directVillaRental": {
   "title": "Kemer Villa Kiralama | Sahibinden mi, Tesisten mi?",
   "excerpt": "Kemer’de sahibinden villa arıyorsanız Minta Hills ekibine doğrudan ulaşın. Uygun evi, teklifi kimin verdiğini ve toplam konaklama bedelini öğrenin.",
@@ -1363,6 +1368,12 @@
       "02": "Ortak havuzlu villa",
       "03": "Lüks villa seçenekleri",
       "04": "Rezervasyon platformları ve ilan karşılaştırması",
+      "05": "Kemer Sezonluk Kiralık Villa",
+"06": "Kemer Özel Villa",
+"07": "Kemer Villa Kiralama Fiyatları",
+"08": "Kemer Tatil Villası",
+"09": "Kemer Sahibinden Kiralık Villa",
+"10": "Kemer Bahçeli ve Teraslı Villa",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -1837,6 +1848,85 @@
       "lateArrival": {
         "label": "Geç giriş",
         "message": "Geç saatte veya gece yarısından sonra varmamız halinde hangi geceden itibaren rezervasyon yapmamız gerektiğini, anahtar teslimini ve varışta kiminle iletişim kuracağımızı açıklayabilir misiniz?"
+      }
+    }
+  },
+
+  "OutdoorEnquiryBuilder": {
+    "eyebrow": "AÇIK ALAN TERCİHLERİ",
+    "title": "Bahçe ve balkon tercihinizi belirleyin",
+    "description": "Bir açık alan tercihi ve günün saatini seçin. Tesis ekibine iletebileceğiniz bir soru hazırlayın.",
+    "choiceLabel": "Sizin için ne önemli?",
+    "timeLabel": "Günün hangi saati?",
+    "factLabel": "Bilmeniz gerekenler",
+    "draftLabel": "Mesaj taslağınız",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Mesajı tercih ettiğiniz iletişim kanalına yapıştırıp seyahat tarihlerinizi ekleyin.",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Seçili metni elle kopyalayabilirsiniz.",
+    "copying": "Kopyalanıyor…",
+    "disclaimer": "Bu araç mesaj göndermez, müsaitlik veya belirli bir villa garantisi vermez.",
+    "contactAction": "İletişime geç",
+    "calendarAction": "Rezervasyon takvimi",
+    "greeting": "Merhaba Minta Hills ekibi,",
+    "thanks": "Teşekkür ederiz.",
+    "selection": "Seçiminiz: {choice}, {time}.",
+    "choices": {
+      "orangeTrees": "Portakal ağaçları",
+      "shadeCoffee": "Gölgede kahve",
+      "familyDining": "Altı kişilik sofra",
+      "mountainView": "Dağ manzarası",
+      "gardenAccess": "Bahçeye çıkış",
+      "threeBalconies": "Üç balkonun konumu"
+    },
+    "times": {
+      "morning": "Sabah",
+      "midday": "Öğle saatleri",
+      "lateAfternoon": "Akşamüstü"
+    },
+    "facts": {
+      "orangeTrees": "Portakal bahçesi sekiz villanın ortak kullanımındadır. Ağaçların görünümü mevsime göre değişir.",
+      "shadeCoffee": "Her villada üç balkon bulunur. Gölge, güneşin konumuna ve villanın cephesine bağlıdır.",
+      "familyDining": "Altı kişi konaklama kapasitesidir; açık alandaki masa ve sandalye düzeni ayrıca doğrulanmalıdır.",
+      "mountainView": "Beydağları tesisin farklı noktalarından görülebilir. Her balkondan aynı manzara garanti edilmez.",
+      "gardenAccess": "Salon bahçeye açılır; eşikler, basamaklar ve geçiş koşulları seçilen ev için kontrol edilmelidir.",
+      "threeBalconies": "Üç villa kategorisinde de üç balkon vardır. Hangi odadan hangi balkona çıkıldığı ve görüş açısı doğrulanmalıdır."
+    },
+    "phrases": {
+      "morning": "Açık alanı özellikle sabah saatlerinde kullanmak istiyoruz.",
+      "midday": "Açık alanı özellikle öğle saatlerinde kullanmak istiyoruz.",
+      "lateAfternoon": "Açık alanı özellikle akşamüstü kullanmak istiyoruz."
+    },
+    "questions": {
+      "orangeTrees": {
+        "morning": "Sabah portakal ağaçlarının görüldüğü bir balkon veya bahçe yolu fotoğrafı paylaşabilir misiniz?",
+        "midday": "Öğle saatlerinde portakal ağaçlarının çevresindeki gölgeyi ve yürüyüş yolunu gösteren güncel bir fotoğraf var mı?",
+        "lateAfternoon": "Akşamüstü bahçedeki ışığı ve uygun villadan ağaçlara doğru görünümü gösteren bir fotoğraf paylaşabilir misiniz?"
+      },
+      "shadeCoffee": {
+        "morning": "Sabah kahvemizi gölgede içebileceğimiz bir balkon ve oturma düzeni var mı?",
+        "midday": "Öğle saatlerinde doğrudan güneş almayan, kahve içebileceğimiz bir oturma alanı bulunuyor mu?",
+        "lateAfternoon": "Akşamüstü gölgede kahve içmek için uygun balkonun o saatteki fotoğrafını paylaşabilir misiniz?"
+      },
+      "familyDining": {
+        "morning": "Altı kişi dışarıda kahvaltı etmek istiyoruz. Uygun evde masa ve altı sandalye bulunuyor mu, alan kimlere ait?",
+        "midday": "Öğle yemeğinde altı kişilik masa için gölge ve yeterli geçiş alanı var mı?",
+        "lateAfternoon": "Altı kişi akşamüstü aynı masada oturabilir miyiz? Masaya güneş geliyor mu ve alanı kimler kullanıyor?"
+      },
+      "mountainView": {
+        "morning": "Sabah oturacağımız balkondan dağların görünümünü yakınlaştırmadan çekilmiş bir fotoğrafla gösterebilir misiniz?",
+        "midday": "Öğle saatlerinde uygun villanın balkonundan dağları ve görüşü sınırlayan ağaçları gösteren bir kare var mı?",
+        "lateAfternoon": "Akşamüstü dağ manzarasını oturma yüksekliğinden gösteren güncel balkon fotoğrafı paylaşabilir misiniz?"
+      },
+      "gardenAccess": {
+        "morning": "Sabah salondan bahçe yoluna çıkarken eşik veya basamak var mı? Güzergâhı gösteren bir fotoğraf rica ediyoruz.",
+        "midday": "Öğle saatlerinde bahçeye çıkarken kullanacağımız yolun zeminini ve gölge durumunu gösterebilir misiniz?",
+        "lateAfternoon": "Akşamüstü salondan bahçeye geçişin, basamakların ve yürüyüş yolunun görüntüsünü paylaşabilir misiniz?"
+      },
+      "threeBalconies": {
+        "morning": "Sabah diğer odalardan geçmeden hangi balkona çıkabiliriz? Üç balkonun yerini planda gösterebilir misiniz?",
+        "midday": "Öğle saatlerinde üç balkondan hangileri gölgede kalıyor? Oda bağlantılarını da öğrenebilir miyiz?",
+        "lateAfternoon": "Akşamüstü üç balkonun baktığı yönleri ve oturma alanlarını gösteren güncel fotoğraflar paylaşabilir misiniz?"
       }
     }
   }

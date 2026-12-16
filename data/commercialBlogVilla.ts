@@ -38,10 +38,11 @@ export type VillaBlogContent = {
   primaryAction: CommercialBlogAction;
   blocks: readonly CommercialBlogBlock[];
   faqTitle: string;
-  faqs: readonly {
-    question: string;
-    answer: string;
-  }[];
+faqs: readonly {
+  question: string;
+  answer: string;
+  answerSegments?: readonly CommercialBlogInline[];
+}[];
   closingTitle: string;
   closingParagraphs: readonly string[];
   closingLinks?: readonly CommercialBlogAction[];

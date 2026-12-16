@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "gardenTerraceVilla"
   | "directVillaRental"
   | "holidayVilla"
   | "villaRentalPrices"
@@ -26,6 +27,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "gardenTerraceVilla"
   | "directVillaRental"
   | "holidayVilla"
   | "villaRentalPrices"
@@ -52,6 +54,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "gardenTerraceVilla",
+  slugs: {
+    tr: "kemer-bahceli-terasli-villa",
+    en: "kemer-villa-garden-balconies-terrace",
+    de: "villa-mit-garten-und-balkonen-in-kemer",
+    ru: "villa-s-sadom-i-balkonami-v-kemere",
+  },
+  image: "/images/exteriors/new/genel6.jpg",
+  publishedAt: "2026-12-16",
+  status: "published",
+},
   {
   id: "directVillaRental",
   slugs: {

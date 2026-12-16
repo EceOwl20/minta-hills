@@ -27,6 +27,7 @@ import { commercialVillaRentalPrices } from "@/data/commercialVillaRentalPrices"
 import { commercialBlogTracking } from "@/data/commercialBlogTracking";
 import { commercialHolidayVilla } from "@/data/commercialHolidayVilla";
 import { commercialDirectVillaRental } from "@/data/commercialDirectVillaRental";
+import { commercialGardenTerraceVilla } from "@/data/commercialGardenTerraceVilla";
 
 /* --------------------------------------------------
    Shared content types
@@ -44,7 +45,8 @@ export type CommercialBlogWidget =
   | "privateVillaAreaSelector"
   | "villaBudgetCalculator"
   | "holidayPlanner"
-  | "villaEnquiryBuilder";
+  | "villaEnquiryBuilder"
+  | "outdoorEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -92,6 +94,70 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [10] Garden and Terrace Villa
+gardenTerraceVilla: {
+  content: commercialGardenTerraceVilla,
+  faqId: "garden-terrace-villa-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "outdoorEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        garden: "Kemer’de bahçeli villa seçerken hangi alanı nasıl kullanabilirsiniz?",
+        grove: "Kemer’de portakal bahçesinde villa kiralamak nasıl bir tatil sunar?",
+        balcony: "Kemer’de balkonlu kiralık villa arayanlar için günün en güzel saati",
+        three: "Üç balkonlu villada gün nasıl paylaşılır?",
+        terrace: "Kemer’de teraslı villa arıyorsanız önce sofranızı tarif edin",
+        view: "Bahçe manzaralı villa için Köşe, Standart ve Promo seçenekleri",
+        mountains: "Balkondan Beydağları görünür mü?",
+        family: "Balkonlu aile villasında üç kuşak birlikte",
+        week: "Kemer’de bahçeli haftalık villa kiralama planı",
+      },
+
+      en: {
+        garden: "A villa with a garden in Kemer — what comes with the house?",
+        grove: "Staying in an orange grove in Kemer, Antalya",
+        balcony: "Choosing a villa with a balcony in Kemer",
+        three: "What would you do with three balconies?",
+        terrace: "A garden, a balcony or a terrace for your stay?",
+        view: "Which villa has the garden view you’d like?",
+        mountains: "Can you see the mountains from the balcony?",
+        family: "A family villa with a garden in Kemer",
+        week: "A week in a Kemer villa with a garden",
+      },
+
+      de: {
+        garden: "Eine Villa mit Garten in Kemer mieten",
+        grove: "Ihre Villa im Orangengarten in Kemer",
+        balcony: "Eine Villa mit Balkon in Kemer mieten",
+        three: "Wie Sie eine Villa mit drei Balkonen in Kemer nutzen können",
+        view: "Eine Villa mit Gartenblick in Kemer mieten",
+        terrace: "Villa mit Garten und Balkon oder doch lieber eine Terrasse?",
+        mountains: "Der Blick vom Balkon in Richtung Beydağları",
+        family: "Familienurlaub zwischen Garten, Haus und Pool",
+        week: "Eine Villa mit Balkon für eine Woche in Kemer",
+      },
+
+      ru: {
+        garden: "Как выбрать виллу с садом и балконом в Кемере",
+        grove: "Вилла в апельсиновом саду в Кемере",
+        balcony: "Аренда виллы с балконом в Кемере",
+        three: "Чем удобна вилла с тремя балконами в Кемере",
+        view: "Как снять виллу с видом на сад в Кемере",
+        terrace: "Если нужна вилла с садом и террасой",
+        mountains: "Откуда видны горы Бейдаглары",
+        family: "Семейная вилла с садом в Кемере",
+        week: "Снять виллу с садом на неделю в Кемере",
+      },
+    },
+  },
+},
 
   // [09] Direct Villa Rental
 directVillaRental: {

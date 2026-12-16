@@ -1,4 +1,7 @@
-import type { BlogLocale } from "@/data/blog";
+import type {
+  BlogLocale,
+  CommercialBlogPostId,
+} from "@/data/blog";
 import {
   galleryPhotos,
   type GalleryCategory,
@@ -14,6 +17,19 @@ export type CommercialGalleryCategoryId =
 export type CommercialGalleryCategory = {
   id: CommercialGalleryCategoryId;
   photos: readonly GalleryPhoto[];
+};
+
+type CommercialBlogImageConfig = {
+  showcasePhotoIds?: readonly string[];
+  sectionPhotoIds?: Readonly<
+    Record<string, readonly string[]>
+  >;
+};
+
+export type CommercialGalleryPhotoEntry = {
+  categoryId: CommercialGalleryCategoryId;
+  photoIndex: number;
+  photo: GalleryPhoto;
 };
 
 type CommercialGalleryCopy = {
@@ -104,6 +120,110 @@ export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory
           : categoryPhotos,
     };
   });
+
+  export const commercialBlogImageConfig: Partial<
+  Record<CommercialBlogPostId, CommercialBlogImageConfig>
+> = {
+  gardenTerraceVilla: {
+    showcasePhotoIds: [
+      "new-exteriors-garden1",
+      "new-exteriors-gardengate",
+    ],
+
+    sectionPhotoIds: {
+      grove: [
+        "new-exteriors-garden2",
+        "walking01",
+      ],
+
+      three: [
+        "villaExterior01",
+      ],
+
+      terrace: [
+        "villaExterior02",
+        "villaExterior04",
+      ],
+
+      view: [
+        "new-exteriors-poolgarden4",
+      ],
+    },
+  },
+};
+
+function findCommercialGalleryPhoto(
+  photoId: string,
+): CommercialGalleryPhotoEntry | undefined {
+  for (const category of commercialBlogGalleryCategories) {
+    const photoIndex = category.photos.findIndex(
+      (photo) => photo.id === photoId,
+    );
+
+    if (photoIndex !== -1) {
+      return {
+        categoryId: category.id,
+        photoIndex,
+        photo: category.photos[photoIndex],
+      };
+    }
+  }
+
+  return undefined;
+}
+
+export function getCommercialBlogShowcaseEntries(
+  postId: CommercialBlogPostId,
+): readonly CommercialGalleryPhotoEntry[] {
+  const customPhotoIds =
+    commercialBlogImageConfig[postId]?.showcasePhotoIds;
+
+  if (customPhotoIds?.length) {
+    const customPhotos = customPhotoIds
+      .map(findCommercialGalleryPhoto)
+      .filter(
+        (entry): entry is CommercialGalleryPhotoEntry =>
+          entry !== undefined,
+      );
+
+    if (customPhotos.length === 2) {
+      return customPhotos;
+    }
+  }
+
+  const generalCategory =
+    commercialBlogGalleryCategories.find(
+      (category) => category.id === "general",
+    );
+
+  return (
+    generalCategory?.photos
+      .slice(1, 3)
+      .map((photo, index) => ({
+        categoryId: generalCategory.id,
+        photoIndex: index + 1,
+        photo,
+      })) ?? []
+  );
+}
+
+export function getCommercialBlogSectionPhotos(
+  postId: CommercialBlogPostId,
+  sectionId: string,
+): readonly GalleryPhoto[] {
+  const photoIds =
+    commercialBlogImageConfig[postId]
+      ?.sectionPhotoIds?.[sectionId] ?? [];
+
+  return photoIds
+    .map((photoId) =>
+      galleryPhotos.find((photo) => photo.id === photoId),
+    )
+    .filter(
+      (photo): photo is GalleryPhoto =>
+        photo !== undefined,
+    );
+}
 
 export const commercialBlogGalleryCopy: Record<
   BlogLocale,
