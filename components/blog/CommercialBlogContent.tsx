@@ -30,6 +30,7 @@ import { getCommercialBlogSectionPhotos } from "@/data/commercialBlogGallery";
 import HolidayPlanner from "@/components/blog/HolidayPlanner";
 import VillaEnquiryBuilder from "@/components/blog/VillaEnquiryBuilder";
 import OutdoorEnquiryBuilder from "@/components/blog/OutdoorEnquiryBuilder";
+import WeeklyVillaEnquiryBuilder from "@/components/blog/WeeklyVillaEnquiryBuilder";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -461,6 +462,14 @@ function renderArticleWidget(
       return (
         <OutdoorEnquiryBuilder locale={locale} landingGroup={landingGroup} />
       );
+
+      case "weeklyVillaEnquiryBuilder":
+  return (
+    <WeeklyVillaEnquiryBuilder
+      locale={locale}
+      landingGroup={landingGroup}
+    />
+  );
 
     default: {
       const exhaustive: never = widget;

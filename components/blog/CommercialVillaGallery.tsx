@@ -147,7 +147,7 @@ export default function CommercialVillaGallery({
         </div>
 
         <div className="grid gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:grid-rows-2 lg:gap-4">
-          {showcaseEntries.map(({ photo, categoryId, photoIndex }) => (
+          {showcaseEntries.map(({ photo, categoryId, photoIndex }, index) => (
             <button
               key={photo.id}
               type="button"
@@ -159,6 +159,11 @@ export default function CommercialVillaGallery({
                 src={photo.src}
                 alt={tCaptions(photo.captionKey)}
                 fill
+                loading={
+                  postId === "weeklyVillaRental" && index === 0
+                    ? "eager"
+                    : "lazy"
+                }
                 sizes="(max-width: 1023px) calc(100vw - 40px), 42vw"
                 className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />

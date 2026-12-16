@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "weeklyVillaRental": {
+  "title": "Kemer Villa Rental for a Week | Seven Nights at Minta Hills",
+  "excerpt": "Plan seven nights in a three-bedroom villa in Kemer for up to six guests. Work out your departure date and ask Minta Hills for a quote for the whole week.",
+  "imageAlt": "Open kitchen and dining table in the living area of a Minta Hills villa"
+},
   "gardenTerraceVilla": {
   "title": "Kemer Villa with a Garden and Three Balconies",
   "excerpt": "Stay in an orange grove in Kemer, Antalya. Compare garden views, see the terrace photos and ask which of our three-balcony villas suits your dates.",
@@ -1374,6 +1379,7 @@
 "08": "Holiday Villa in Kemer",
 "09": "Direct Villa Rental in Kemer",
 "10": "Villa with a Garden and Terrace in Kemer",
+"11": "Weekly Villa Rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -1927,6 +1933,55 @@
         "midday": "Which of the three balconies are shaded at midday, and which rooms lead to them?",
         "lateAfternoon": "Could you share late-afternoon photos showing the orientation and seating areas of all three balconies?"
       }
+    }
+  },
+
+  "WeeklyVillaEnquiryBuilder": {
+    "eyebrow": "WEEKLY STAY",
+    "title": "Plan your week",
+    "description": "Choose your arrival date and length of stay. Work out your departure date and prepare a request for a quote for the whole stay.",
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "dateHelp": "Dates are checked using the local date in Türkiye.",
+    "durationLabel": "Length of stay",
+    "requiredDate": "Choose your arrival date to calculate your stay.",
+    "invalidDate": "Choose a valid arrival date.",
+    "pastDate": "Your arrival date cannot be in the past.",
+    "fullDaysHelp": "Full days are the days between arrival and departure. Departure day does not count as another night.",
+    "guestsLabel": "Guests",
+    "guestsHelp": "Each villa accommodates up to six guests, including children. Contact our team for larger groups.",
+    "adults": "Adults",
+    "children": "Children",
+    "invalidGuests": "Enter whole numbers: at least one adult and zero or more children.",
+    "capacityExceeded": "Each villa accommodates a maximum of six guests.",
+    "draftLabel": "Your enquiry draft",
+    "draftPlaceholder": "Enter valid dates and guest details.",
+    "childAgesNote": "After pasting your message, add the children's ages at the time of travel.",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the draft into your preferred contact channel.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying was unavailable. Copy the selected text manually (Ctrl/Cmd+C or your phone's copy menu).",
+    "copying": "Copying…",
+    "disclaimer": "This tool calculates dates and prepares a message in your browser only. It does not send a message or reserve a villa. The property must confirm prices and availability. Details are not passed automatically to the booking calendar.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "durations": {
+      "7": "7 nights",
+      "6": "7 calendar days"
+    },
+    "counts": {
+      "7": "7 nights · 8 calendar dates · 6 full days",
+      "6": "6 nights · 7 calendar dates · 5 full days"
+    },
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Arrival: {checkIn}. Departure: {checkOut}.",
+      "duration": "Length of stay: {duration} ({count} nights).",
+      "guests": "Guests: {adults}, {children}.",
+      "request": "Could you confirm which villas are available for the entire stay without moving house, the total price, currency, included services and conditions for changing the booking?",
+      "adults": "{count, plural, one {# adult} other {# adults}}",
+      "children": "{count, plural, one {# child} other {# children}}",
+      "thanks": "Thank you."
     }
   }
 

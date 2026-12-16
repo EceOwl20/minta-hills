@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "weeklyVillaRental": {
+  "title": "Kemer Villa Kiralama | Minta Hills’te Bir Haftalık Tatil",
+  "excerpt": "Kemer’de altı kişiye kadar mutfaklı bir villada bir hafta planlayın. Çıkış gününüzü hesaplayın, yedi gecelik müsaitliği ve toplam fiyatı sorun.",
+  "imageAlt": "Minta Hills villasında açık mutfak ve salondaki yemek masası"
+},
   "gardenTerraceVilla": {
   "title": "Kemer Villa Rehberi | Bahçeli ve Teraslı Villa Seçimi",
   "excerpt": "Kemer’de portakal bahçesi içindeki üç balkonlu Minta Hills villalarını inceleyin. Bahçe manzarasını, teras düzenini ve tarihinize uygun evi sorun.",
@@ -1374,6 +1379,7 @@
 "08": "Kemer Tatil Villası",
 "09": "Kemer Sahibinden Kiralık Villa",
 "10": "Kemer Bahçeli ve Teraslı Villa",
+"11": "Kemer Haftalık Kiralık Villa",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -1928,6 +1934,55 @@
         "midday": "Öğle saatlerinde üç balkondan hangileri gölgede kalıyor? Oda bağlantılarını da öğrenebilir miyiz?",
         "lateAfternoon": "Akşamüstü üç balkonun baktığı yönleri ve oturma alanlarını gösteren güncel fotoğraflar paylaşabilir misiniz?"
       }
+    }
+  },
+
+  "WeeklyVillaEnquiryBuilder": {
+    "eyebrow": "HAFTALIK KONAKLAMA",
+    "title": "Haftanızı planlayın",
+    "description": "Giriş tarihinizi ve sürenizi seçin. Çıkış gününü hesaplayın ve haftanın tamamı için fiyat talebinizi hazırlayın.",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "dateHelp": "Tarih kontrolü Türkiye saatine göre yapılır.",
+    "durationLabel": "Konaklama süresi",
+    "requiredDate": "Hesaplamak için giriş tarihinizi seçin.",
+    "invalidDate": "Geçerli bir giriş tarihi seçin.",
+    "pastDate": "Giriş tarihi bugünden önce olamaz.",
+    "fullDaysHelp": "Tam günler giriş ve çıkış arasında kalan günlerdir. Çıkış günü yeni bir gece değildir.",
+    "guestsLabel": "Misafir sayısı",
+    "guestsHelp": "Çocuklar dahil bir villada en fazla 6 misafir kalabilir. Daha büyük gruplar için ekiple iletişime geçin.",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "invalidGuests": "En az bir yetişkin ve sıfır veya daha fazla çocuk için tam sayı girin.",
+    "capacityExceeded": "Bir villanın kapasitesi en fazla 6 misafirdir.",
+    "draftLabel": "Teklif mesajı taslağınız",
+    "draftPlaceholder": "Geçerli tarih ve misafir bilgilerini girin.",
+    "childAgesNote": "Mesajı yapıştırdıktan sonra çocukların seyahat sırasındaki yaşlarını ekleyin.",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Taslağı seçtiğiniz iletişim kanalına yapıştırın.",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Seçili metni elle kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "copying": "Kopyalanıyor…",
+    "disclaimer": "Bu araç yalnızca tarayıcınızda hesaplama ve mesaj hazırlama işlemi yapar. Mesaj göndermez, villa ayırmaz. Fiyat ve müsaitlik tesis tarafından teyit edilir. Takvime bilgiler otomatik aktarılmaz.",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "durations": {
+      "7": "7 gece",
+      "6": "7 takvim günü"
+    },
+    "counts": {
+      "7": "7 gece · 8 takvim tarihi · 6 tam gün",
+      "6": "6 gece · 7 takvim tarihi · 5 tam gün"
+    },
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "dates": "Giriş: {checkIn}. Çıkış: {checkOut}.",
+      "duration": "Süre: {duration} ({count} gece).",
+      "guests": "Misafirler: {adults}, {children}.",
+      "request": "Tüm tarihler boyunca aynı villada kalabileceğimiz seçenekleri, konaklamanın toplam bedelini, para birimini, fiyata dahil hizmetleri ve değişiklik koşullarını paylaşabilir misiniz?",
+      "adults": "{count} yetişkin",
+      "children": "{count} çocuk",
+      "thanks": "Teşekkür ederiz."
     }
   }
 }

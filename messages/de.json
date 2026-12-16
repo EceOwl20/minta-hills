@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "weeklyVillaRental": {
+  "title": "Eine Villa für eine Woche in Kemer mieten",
+  "excerpt": "Planen Sie sieben Nächte in Kemer für bis zu sechs Personen. Berechnen Sie das Abreisedatum und fragen Sie den Wochenpreis für Ihre Villa mit Küche an.",
+  "imageAlt": "Offene Küche und Esstisch im Wohnbereich einer Villa bei Minta Hills"
+},
   "gardenTerraceVilla": {
   "title": "Villa mit Garten und drei Balkonen in Kemer",
   "excerpt": "Entdecken Sie die Villen im Orangengarten von Minta Hills in Kemer. Vergleichen Sie die Aussicht und fragen Sie nach Terrasse und freien Reiseterminen.",
@@ -1374,6 +1379,7 @@
 "08": "Ferienvilla in Kemer",
 "09": "Villa in Kemer direkt buchen",
 "10": "Villa mit Garten und Terrasse in Kemer",
+"11": "Villa für eine Woche in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -1928,6 +1934,55 @@
         "midday": "Welche der drei Balkone liegen mittags im Schatten und von welchen Zimmern sind sie erreichbar?",
         "lateAfternoon": "Könnten Sie Fotos vom späten Nachmittag schicken, die die Ausrichtung und Sitzbereiche aller drei Balkone zeigen?"
       }
+    }
+  },
+
+  "WeeklyVillaEnquiryBuilder": {
+    "eyebrow": "WOCHENAUFENTHALT",
+    "title": "Planen Sie Ihre Urlaubswoche",
+    "description": "Wählen Sie Anreisedatum und Aufenthaltsdauer. Berechnen Sie den Abreisetag und erstellen Sie eine Preisanfrage für den gesamten Aufenthalt.",
+    "checkIn": "Anreisedatum",
+    "checkOut": "Abreisedatum",
+    "dateHelp": "Für die Datumsprüfung gilt das aktuelle Datum in der Türkei.",
+    "durationLabel": "Aufenthaltsdauer",
+    "requiredDate": "Wählen Sie das Anreisedatum für die Berechnung.",
+    "invalidDate": "Wählen Sie ein gültiges Anreisedatum.",
+    "pastDate": "Das Anreisedatum darf nicht in der Vergangenheit liegen.",
+    "fullDaysHelp": "Volle Tage liegen zwischen Anreise und Abreise. Der Abreisetag zählt nicht als weitere Übernachtung.",
+    "guestsLabel": "Gäste",
+    "guestsHelp": "Pro Villa sind höchstens sechs Gäste einschließlich Kindern möglich. Fragen Sie bei größeren Gruppen unser Team.",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "invalidGuests": "Geben Sie ganze Zahlen ein: mindestens einen Erwachsenen und null oder mehr Kinder.",
+    "capacityExceeded": "Eine Villa bietet Platz für höchstens sechs Gäste.",
+    "draftLabel": "Ihr Anfrageentwurf",
+    "draftPlaceholder": "Geben Sie gültige Reise- und Gästeangaben ein.",
+    "childAgesNote": "Ergänzen Sie nach dem Einfügen das Alter der Kinder zum Reisezeitpunkt.",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie den Entwurf in den gewünschten Kontaktkanal ein.",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Kopieren Sie den markierten Text manuell (Strg/Cmd+C oder über das Kopiermenü Ihres Smartphones).",
+    "copying": "Wird kopiert…",
+    "disclaimer": "Dieses Werkzeug berechnet Daten und erstellt einen Entwurf nur in Ihrem Browser. Es sendet keine Nachricht und reserviert keine Villa. Preis und Verfügbarkeit müssen bestätigt werden. Daten werden nicht automatisch an den Buchungskalender übertragen.",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "durations": {
+      "7": "7 Nächte",
+      "6": "7 Kalendertage"
+    },
+    "counts": {
+      "7": "7 Nächte · 8 Kalenderdaten · 6 volle Tage",
+      "6": "6 Nächte · 7 Kalenderdaten · 5 volle Tage"
+    },
+    "draft": {
+      "greeting": "Guten Tag, liebes Minta-Hills-Team,",
+      "dates": "Anreise: {checkIn}. Abreise: {checkOut}.",
+      "duration": "Aufenthalt: {duration} ({count} Nächte).",
+      "guests": "Gäste: {adults}, {children}.",
+      "request": "Welche Villen sind für den gesamten Zeitraum ohne Hauswechsel verfügbar? Bitte teilen Sie uns den Gesamtpreis, die Währung, die enthaltenen Leistungen und die Umbuchungsbedingungen mit.",
+      "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+      "children": "{count, plural, one {# Kind} other {# Kinder}}",
+      "thanks": "Vielen Dank."
     }
   }
 }

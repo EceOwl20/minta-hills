@@ -28,6 +28,7 @@ import { commercialBlogTracking } from "@/data/commercialBlogTracking";
 import { commercialHolidayVilla } from "@/data/commercialHolidayVilla";
 import { commercialDirectVillaRental } from "@/data/commercialDirectVillaRental";
 import { commercialGardenTerraceVilla } from "@/data/commercialGardenTerraceVilla";
+import { commercialWeeklyVillaRental } from "@/data/commercialWeeklyVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -46,7 +47,8 @@ export type CommercialBlogWidget =
   | "villaBudgetCalculator"
   | "holidayPlanner"
   | "villaEnquiryBuilder"
-  | "outdoorEnquiryBuilder";
+  | "outdoorEnquiryBuilder"
+  | "weeklyVillaEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -94,6 +96,58 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [11] Weekly Villa Rental
+weeklyVillaRental: {
+  content: commercialWeeklyVillaRental,
+  faqId: "weekly-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "weeklyVillaEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        week: "Kemer’de haftalık villa kiralarken hangi tarihleri seçmelisiniz?",
+        nights: "Kemer’de 7 gecelik villa kiralama nasıl hesaplanır?",
+        days: "Yedi günlük villa tatiliyle yedi gece arasındaki fark",
+        family: "Kemer’de haftalık aile villası kimler için uygun?",
+        kitchen: "Kemer’de haftalık mutfaklı villa kiralama ve ilk alışveriş",
+        plan: "Kemer’de bir hafta için örnek tatil planı",
+      },
+
+      en: {
+        week: "Weekly villa rental in Kemer at a glance",
+        nights: "Choosing a villa for seven nights in Kemer",
+        days: "How many nights are there in a seven-day holiday?",
+        family: "A family villa for a week in Kemer",
+        kitchen: "Self-catering for a week in your villa",
+        plan: "One way to spend a week in Kemer",
+      },
+
+      de: {
+        week: "Eine Villa wochenweise in Kemer mieten",
+        nights: "Eine Villa für sieben Nächte in Kemer",
+        days: "Eine Villa für 7 Tage in Kemer mieten oder sieben Nächte bleiben?",
+        family: "Eine Familienvilla für eine Woche in Kemer",
+        kitchen: "Sieben Nächte mit eigener Küche",
+        plan: "Ihre Woche in Kemer mit sechs ganzen Urlaubstagen",
+      },
+
+      ru: {
+        week: "Как выбрать виллу на одну неделю в Кемере",
+        nights: "Вилла на 7 ночей в Кемере с заездом в удобный день",
+        days: "Вилла на 7 дней в Кемере и даты выезда",
+        family: "Вилла для семьи на неделю в Кемере",
+        kitchen: "Неделя на вилле с кухней",
+        plan: "Чем заняться в Кемере за неделю",
+      },
+    },
+  },
+},
 
   // [10] Garden and Terrace Villa
 gardenTerraceVilla: {
