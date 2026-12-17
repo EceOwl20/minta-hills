@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "monthlyVillaRental": {
+  "title": "Kemer Villa Rental for a Month | Minta Hills",
+  "excerpt": "Plan a month in a furnished villa in Kemer for up to six guests. Compare dates, check the number of nights and ask for a quote for one home throughout.",
+  "imageAlt": "Kitchen opening onto the dining and living areas in a Minta Hills villa"
+},
   "weeklyVillaRental": {
   "title": "Kemer Villa Rental for a Week | Seven Nights at Minta Hills",
   "excerpt": "Plan seven nights in a three-bedroom villa in Kemer for up to six guests. Work out your departure date and ask Minta Hills for a quote for the whole week.",
@@ -1380,6 +1385,7 @@
 "09": "Direct Villa Rental in Kemer",
 "10": "Villa with a Garden and Terrace in Kemer",
 "11": "Weekly Villa Rental in Kemer",
+"12": "Monthly Villa Rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -1983,6 +1989,57 @@
       "children": "{count, plural, one {# child} other {# children}}",
       "thanks": "Thank you."
     }
+  },
+
+   "MonthlyVillaEnquiryBuilder": {
+    "eyebrow": "MONTHLY STAY",
+    "title": "Plan your month",
+    "description": "Choose your arrival date and length of stay. Compare one month, 30 nights and 30 calendar days, and prepare an enquiry for the entire stay.",
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "dateHelp": "Dates are checked using the local date in Türkiye.",
+    "durationLabel": "Length of stay",
+    "requiredDate": "Choose your arrival date to calculate your stay.",
+    "invalidDate": "Choose a valid arrival date.",
+    "pastDate": "Your arrival date cannot be in the past.",
+    "fullDaysHelp": "Full days are the days between arrival and departure. Departure day does not count as another night.",
+    "guestsLabel": "Guests",
+    "guestsHelp": "Each villa accommodates up to six guests, including children. Contact our team for larger groups.",
+    "adults": "Adults",
+    "children": "Children",
+    "invalidGuests": "Enter whole numbers: at least one adult and zero or more children.",
+    "capacityExceeded": "Each villa accommodates a maximum of six guests.",
+    "draftLabel": "Your enquiry draft",
+    "draftPlaceholder": "Enter valid dates and guest details.",
+    "childAgesNote": "After pasting your message, add the children's ages at the time of travel.",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the draft into your preferred contact channel.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying was unavailable. Copy the selected text manually (Ctrl/Cmd+C or your phone's copy menu).",
+    "copying": "Copying…",
+    "disclaimer": "This tool calculates dates and prepares a message in your browser only. It does not send a message or reserve a villa. The property must confirm prices and availability. Details are not passed automatically to the booking calendar.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "durations": {
+      "month": "1 month",
+      "30": "30 nights",
+      "29": "30 calendar days"
+    },
+    "counts": {
+      "summary": "{nights} nights · {dates} calendar dates · {fullDays} full days"
+    },
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Arrival: {checkIn}. Departure: {checkOut}.",
+      "duration": "Length of stay: {duration} ({count} nights).",
+      "guests": "Guests: {adults}, {children}.",
+      "request": "Could you confirm which furnished villas are available throughout the stay without moving house, the total price and currency, electricity and water charges, cleaning and linen/towel changes, and conditions for changing the booking?",
+      "adults": "{count, plural, one {# adult} other {# adults}}",
+      "children": "{count, plural, one {# child} other {# children}}",
+      "thanks": "Thank you.",
+      "confirmClampedDate": "Could you confirm the suggested departure date of {checkOut}?"
+    },
+    "monthEndWarning": "The same day does not exist in the following month. The suggested departure is {checkOut}, the last day of that month. Please confirm this date with the property."
   }
 
 }

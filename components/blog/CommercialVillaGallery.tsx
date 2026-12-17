@@ -160,7 +160,9 @@ export default function CommercialVillaGallery({
                 alt={tCaptions(photo.captionKey)}
                 fill
                 loading={
-                  postId === "weeklyVillaRental" && index === 0
+                  (postId === "weeklyVillaRental" ||
+                    postId === "monthlyVillaRental") &&
+                  index === 0
                     ? "eager"
                     : "lazy"
                 }

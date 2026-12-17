@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "monthlyVillaRental": {
+  "title": "Eine Villa für einen Monat in Kemer mieten | Minta Hills",
+  "excerpt": "Planen Sie einen Monat in einer möblierten Villa in Kemer für bis zu sechs Gäste. Berechnen Sie Ihre Aufenthaltsdauer und fragen Sie den Gesamtpreis an.",
+  "imageAlt": "Küche mit offenem Ess- und Wohnbereich in einer Villa bei Minta Hills"
+},
   "weeklyVillaRental": {
   "title": "Eine Villa für eine Woche in Kemer mieten",
   "excerpt": "Planen Sie sieben Nächte in Kemer für bis zu sechs Personen. Berechnen Sie das Abreisedatum und fragen Sie den Wochenpreis für Ihre Villa mit Küche an.",
@@ -1380,6 +1385,7 @@
 "09": "Villa in Kemer direkt buchen",
 "10": "Villa mit Garten und Terrasse in Kemer",
 "11": "Villa für eine Woche in Kemer",
+"12": "Villa für einen Monat in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -1984,5 +1990,56 @@
       "children": "{count, plural, one {# Kind} other {# Kinder}}",
       "thanks": "Vielen Dank."
     }
+  },
+
+   "MonthlyVillaEnquiryBuilder": {
+    "eyebrow": "MONATSAUFENTHALT",
+    "title": "Planen Sie Ihren Monat",
+    "description": "Wählen Sie Anreisedatum und Aufenthaltsdauer. Vergleichen Sie einen Monat, 30 Nächte und 30 Kalendertage und erstellen Sie eine Anfrage für den gesamten Aufenthalt.",
+    "checkIn": "Anreisedatum",
+    "checkOut": "Abreisedatum",
+    "dateHelp": "Für die Datumsprüfung gilt das aktuelle Datum in der Türkei.",
+    "durationLabel": "Aufenthaltsdauer",
+    "requiredDate": "Wählen Sie das Anreisedatum für die Berechnung.",
+    "invalidDate": "Wählen Sie ein gültiges Anreisedatum.",
+    "pastDate": "Das Anreisedatum darf nicht in der Vergangenheit liegen.",
+    "fullDaysHelp": "Volle Tage liegen zwischen Anreise und Abreise. Der Abreisetag zählt nicht als weitere Übernachtung.",
+    "guestsLabel": "Gäste",
+    "guestsHelp": "Pro Villa sind höchstens sechs Gäste einschließlich Kindern möglich. Fragen Sie bei größeren Gruppen unser Team.",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "invalidGuests": "Geben Sie ganze Zahlen ein: mindestens einen Erwachsenen und null oder mehr Kinder.",
+    "capacityExceeded": "Eine Villa bietet Platz für höchstens sechs Gäste.",
+    "draftLabel": "Ihr Anfrageentwurf",
+    "draftPlaceholder": "Geben Sie gültige Reise- und Gästeangaben ein.",
+    "childAgesNote": "Ergänzen Sie nach dem Einfügen das Alter der Kinder zum Reisezeitpunkt.",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie den Entwurf in den gewünschten Kontaktkanal ein.",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Kopieren Sie den markierten Text manuell (Strg/Cmd+C oder über das Kopiermenü Ihres Smartphones).",
+    "copying": "Wird kopiert…",
+    "disclaimer": "Dieses Werkzeug berechnet Daten und erstellt einen Entwurf nur in Ihrem Browser. Es sendet keine Nachricht und reserviert keine Villa. Preis und Verfügbarkeit müssen bestätigt werden. Daten werden nicht automatisch an den Buchungskalender übertragen.",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "durations": {
+      "month": "1 Monat",
+      "30": "30 Nächte",
+      "29": "30 Kalendertage"
+    },
+    "counts": {
+      "summary": "{nights} Nächte · {dates} Kalendertage · {fullDays} volle Tage"
+    },
+    "draft": {
+      "greeting": "Guten Tag, liebes Minta-Hills-Team,",
+      "dates": "Anreise: {checkIn}. Abreise: {checkOut}.",
+      "duration": "Aufenthalt: {duration} ({count} Nächte).",
+      "guests": "Gäste: {adults}, {children}.",
+      "request": "Welche möblierten Villen sind für den gesamten Zeitraum ohne Hauswechsel verfügbar? Bitte nennen Sie uns den Gesamtpreis, die Währung, die Strom- und Wasserkosten, die Regelung für Reinigung und Wäschewechsel sowie die Umbuchungsbedingungen.",
+      "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+      "children": "{count, plural, one {# Kind} other {# Kinder}}",
+      "thanks": "Vielen Dank.",
+      "confirmClampedDate": "Können Sie uns das vorgeschlagene Abreisedatum {checkOut} bestätigen?"
+    },
+    "monthEndWarning": "Im Folgemonat gibt es diesen Kalendertag nicht. Als Abreise wird {checkOut}, der letzte Tag des Monats, vorgeschlagen. Bitte lassen Sie sich dieses Datum bestätigen."
   }
 }

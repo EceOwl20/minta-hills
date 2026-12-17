@@ -29,6 +29,7 @@ import { commercialHolidayVilla } from "@/data/commercialHolidayVilla";
 import { commercialDirectVillaRental } from "@/data/commercialDirectVillaRental";
 import { commercialGardenTerraceVilla } from "@/data/commercialGardenTerraceVilla";
 import { commercialWeeklyVillaRental } from "@/data/commercialWeeklyVillaRental";
+import { commercialMonthlyVillaRental } from "@/data/commercialMonthlyVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -48,7 +49,8 @@ export type CommercialBlogWidget =
   | "holidayPlanner"
   | "villaEnquiryBuilder"
   | "outdoorEnquiryBuilder"
-  | "weeklyVillaEnquiryBuilder";
+  | "weeklyVillaEnquiryBuilder"
+  | "monthlyVillaEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -96,6 +98,58 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [12] Monthly Villa Rental
+monthlyVillaRental: {
+  content: commercialMonthlyVillaRental,
+  faqId: "monthly-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "monthlyVillaEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        month: "Kemer’de aylık villa kiralarken hangi tarihleri seçmelisiniz?",
+        nights: "Kemer’de 30 gecelik villa kiralama nasıl planlanır?",
+        days: "30 günlük kiralık villa arıyorsanız günleri nasıl saymalısınız?",
+        furnished: "Kemer’de aylık eşyalı villa kiralama seçeneğinde evde neler var?",
+        family: "Kemer’de bir aylık aile villası seçerken oda düzeni",
+        plan: "Kemer’de bir aylığına villa kiralayanlar için örnek bir ay",
+      },
+
+      en: {
+        month: "Monthly villa rental in Kemer at a glance",
+        nights: "Booking a villa for 30 nights in Kemer",
+        days: "A villa to rent for 30 days in Kemer or thirty nights?",
+        furnished: "What comes with a furnished villa for a month in Kemer?",
+        family: "Choosing a family villa for a month in Kemer",
+        plan: "A month in Kemer, from the first shop to a favourite day out",
+      },
+
+      de: {
+        month: "Eine Villa monatsweise in Kemer mieten",
+        nights: "Eine Villa für 30 Nächte in Kemer",
+        days: "Eine Villa für 30 Tage in Kemer mieten",
+        furnished: "Eine möblierte Villa für einen Monat in Kemer",
+        family: "Mit der Familie einen Monat in einer Villa in Kemer verbringen",
+        plan: "Ein Monat in Kemer zwischen Bergen, Garten und Meer",
+      },
+
+      ru: {
+        month: "Помесячная аренда виллы в Кемере — как выбрать даты",
+        nights: "Вилла на 30 ночей в Кемере без переезда в середине отдыха",
+        days: "Вилла на 30 дней в Кемере — какие дни останутся для отдыха",
+        furnished: "Аренда меблированной виллы на месяц в Кемере",
+        family: "Вилла на месяц для семьи в Кемере",
+        plan: "Чем заняться в Кемере за месяц",
+      },
+    },
+  },
+},
 
   // [11] Weekly Villa Rental
 weeklyVillaRental: {

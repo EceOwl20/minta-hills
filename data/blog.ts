@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "monthlyVillaRental"
   | "weeklyVillaRental"
   | "gardenTerraceVilla"
   | "directVillaRental"
@@ -28,6 +29,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "monthlyVillaRental"
   | "weeklyVillaRental"
   | "gardenTerraceVilla"
   | "directVillaRental"
@@ -56,6 +58,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "monthlyVillaRental",
+  slugs: {
+    tr: "kemer-aylik-kiralik-villa",
+    en: "monthly-villa-rental-in-kemer",
+    de: "villa-fuer-einen-monat-in-kemer",
+    ru: "snyat-villu-na-mesyats-v-kemere",
+  },
+  image: "/images/interiors/new/kitchen2.jpg",
+  publishedAt: "2026-12-17",
+  status: "published",
+},
   {
   id: "weeklyVillaRental",
   slugs: {
