@@ -161,7 +161,8 @@ export default function CommercialVillaGallery({
                 fill
                 loading={
                   (postId === "weeklyVillaRental" ||
-                    postId === "monthlyVillaRental") &&
+                    postId === "monthlyVillaRental" ||
+                    postId === "entireVillaRental") &&
                   index === 0
                     ? "eager"
                     : "lazy"

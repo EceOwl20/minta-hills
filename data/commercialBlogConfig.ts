@@ -30,6 +30,7 @@ import { commercialDirectVillaRental } from "@/data/commercialDirectVillaRental"
 import { commercialGardenTerraceVilla } from "@/data/commercialGardenTerraceVilla";
 import { commercialWeeklyVillaRental } from "@/data/commercialWeeklyVillaRental";
 import { commercialMonthlyVillaRental } from "@/data/commercialMonthlyVillaRental";
+import { commercialEntireVillaRental } from "@/data/commercialEntireVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -50,7 +51,8 @@ export type CommercialBlogWidget =
   | "villaEnquiryBuilder"
   | "outdoorEnquiryBuilder"
   | "weeklyVillaEnquiryBuilder"
-  | "monthlyVillaEnquiryBuilder";
+  | "monthlyVillaEnquiryBuilder"
+  | "villaScopeSelector";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -98,6 +100,50 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [13] Entire Villa Rental
+entireVillaRental: {
+  content: commercialEntireVillaRental,
+  faqId: "entire-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "villaScopeSelector",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        whole: "Kemer’de villanın tamamını kiralayınca hangi alanlar size kalır?",
+        layout: "Müstakil villa ararken evin yerleşimini nasıl anlarsınız?",
+        family: "Aile için bütün villa kiralamak ne zaman iyi bir seçim olur?",
+        booking: "Kemer’de bir villanın tümünü nasıl rezerve edebilirsiniz?",
+      },
+
+      en: {
+        whole: "What do you get when you rent the entire villa in Kemer?",
+        layout: "Will we have neighbours at Minta Hills?",
+        family: "Choosing a whole villa for a family in Kemer",
+        booking: "How to book an entire villa in Kemer",
+      },
+
+      de: {
+        whole: "Welche Bereiche der Villa haben Sie ganz für sich?",
+        layout: "Eine Villa in Kemer als Ganzes mieten – was heißt das für die Lage?",
+        family: "Eine ganze Villa für eine Familie in Kemer",
+        booking: "So buchen Sie die gesamte Villa in Kemer bei Minta Hills",
+      },
+
+      ru: {
+        whole: "Что вы получаете, когда снимаете виллу целиком в Кемере",
+        layout: "Как расположены виллы и что видно из соседних домов",
+        family: "Вилла целиком для семьи в Кемере",
+        booking: "Как забронировать целую виллу в Кемере",
+      },
+    },
+  },
+},
 
   // [12] Monthly Villa Rental
 monthlyVillaRental: {

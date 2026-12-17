@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "entireVillaRental": {
+  "title": "Kemer Villa Kiralama | Minta Hills’te Villanın Tamamı Size Ait",
+  "excerpt": "Kemer’de bir villanın tamamını kiralayın. Üç odalı ev altı kişiye kadar grubunuza ayrılır. Ortak bahçe ve havuzu inceleyin, konum ve fiyat sorun.",
+  "imageAlt": "Minta Hills villalarının ortak havuza ve bahçeye göre konumu"
+},
   "monthlyVillaRental": {
   "title": "Kemer Villa Kiralama | Minta Hills’te Bir Aylık Konaklama",
   "excerpt": "Kemer’de üç yatak odalı eşyalı villada bir ay planlayın. Çıkış gününüzü hesaplayın, aynı evde kesintisiz konaklama için müsaitlik ve toplam fiyat sorun.",
@@ -1386,6 +1391,7 @@
 "10": "Kemer Bahçeli ve Teraslı Villa",
 "11": "Kemer Haftalık Kiralık Villa",
 "12": "Kemer Aylık Kiralık Villa",
+"13": "Kemer Müstakil Villa",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -2041,5 +2047,63 @@
       "confirmClampedDate": "Önerilen {checkOut} çıkış tarihini teyit edebilir misiniz?"
     },
     "monthEndWarning": "Sonraki ayda aynı gün bulunmadığından {checkOut} (ayın son günü) önerildi. Bu çıkış tarihini tesis ile teyit edin."
+  },
+
+   "VillaScopeSelector": {
+    "eyebrow": "VİLLA TERCİHLERİ",
+    "title": "Hangi alanlar size ait?",
+    "description": "Konaklama beklentilerinizi seçin. Birden fazla tercih işaretleyebilir, yanıtları inceleyip teklif mesajınızı düzenleyebilirsiniz.",
+    "choiceLabel": "Sizin için hangi özellikler önemli?",
+    "resultLabel": "Tercihlerinize göre bilmeniz gerekenler",
+    "noSelection": "Yanıtları görmek için en az bir tercih seçin.",
+    "draftLabel": "Teklif mesajı taslağınız",
+    "draftPlaceholder": "Tercihlerinizi seçin veya kendi mesajınızı yazın.",
+    "editHelp": "Taslağı düzenleyebilirsiniz.",
+    "editedHelp": "Düzenlediğiniz metin seçimler değişse de korunur. Yeni taslak oluşturmayı seçerseniz mevcut metniniz değiştirilir.",
+    "copyAction": "Mesajı kopyala",
+    "regenerateAction": "Yeni taslak oluştur",
+    "copyHelp": "Mesajı istediğiniz iletişim kanalına yapıştırın. Seyahat tarihlerinizi, misafir sayısını ve varsa çocukların yaşlarını ekleyin.",
+    "copied": "Mesaj kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Seçili metni elle kopyalayabilirsiniz.",
+    "copying": "Kopyalanıyor…",
+    "disclaimer": "Bu araç mesaj göndermez, fiyat veya müsaitlik sorgulamaz ve rezervasyon oluşturmaz.",
+    "contactAction": "İletişime geç",
+    "calendarAction": "Rezervasyon takvimi",
+    "choices": {
+      "whole": "Villanın tamamı",
+      "pool": "Özel havuz",
+      "garden": "Özel bahçe",
+      "walls": "Komşu villayla ortak duvar olmasın",
+      "corner": "Bir yanında komşu villa olmasın",
+      "nearby": "Birbirine yakın iki villa"
+    },
+    "results": {
+      "whole_villa": "Grubunuza ayrılır",
+      "shared_facilities": "Koşul karşılanmaz: ortak kullanım",
+      "confirmation_required": "Tesis teyidi gerekir",
+      "availability_required": "Müsaitlik sorulmalı"
+    },
+    "facts": {
+      "whole": "145 m² villanın üç yatak odası, salonu, açık mutfağı, banyoları ve üç balkonu yalnızca kayıtlı grubunuzun kullanımındadır. Bir evde en fazla altı kişi kalabilir.",
+      "pool": "Açık havuz sekiz villanın ortak kullanımındadır. Köşe Villa veya birden fazla ev kiralamak özel havuz sağlamaz.",
+      "garden": "Portakal bahçesi tüm tesis misafirlerinin ortak kullanımındadır. Bir villaya ayrılmış özel bahçe bulunmaz.",
+      "walls": "Ortak duvar bulunmaması garanti edilmez. İlgilendiğiniz villanın yapı planını ve komşu yapılarla bağlantısını tesisten teyit edin.",
+      "corner": "Köşe Villa’nın bir yanında komşu villa bulunmaz. Belirli evin konumunu ve müsaitliğini sorun; bu bilgi tamamen bağımsız yapı garantisi değildir.",
+      "nearby": "Aynı tarihlerde birbirine yakın iki villa için müsaitlik ve yerleşim teyidi isteyin. Her villada en fazla altı misafir kalabilir."
+    },
+    "questions": {
+      "whole": "Bir villanın tamamını grubumuza ayırabileceğiniz seçenekleri öğrenmek istiyoruz.",
+      "pool": "Özel havuz tercihimiz var. Açık havuzun ortak kullanıldığını anlıyoruz; kullanım koşullarını açıklayabilir misiniz?",
+      "garden": "Özel bahçe tercihimiz var. Bahçenin ortak kullanıldığını anlıyoruz; dış alanların kullanımını açıklayabilir misiniz?",
+      "walls": "Komşu evle ortak duvar bulunmaması bizim için önemli. Uygun villanın yapı planını ve duvar bağlantılarını teyit edebilir misiniz?",
+      "corner": "Bir yanında komşu ev bulunmayan Köşe Villa’nın müsaitliğini ve konumunu gösteren fotoğrafı paylaşabilir misiniz?",
+      "nearby": "Birbirine yakın iki villa arıyoruz. Her evde en fazla altı kişi kalabildiğini biliyoruz. Aynı tarihlerde uygun evlerin konumlarını ve ayrı fiyatlarını iletebilir misiniz?"
+    },
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "intro": "Villa konaklaması için aşağıdaki tercihlerimiz hakkında bilgi almak istiyoruz.",
+      "request": "Uygun villa seçeneklerini, konumlarını, müsaitliği ve toplam fiyatı paylaşabilir misiniz?",
+      "thanks": "Teşekkür ederiz."
+    }
   }
 }

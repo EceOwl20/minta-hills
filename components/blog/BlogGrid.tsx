@@ -20,13 +20,10 @@ export default async function BlogGrid({
         mx-auto
         w-[calc(100%_-_40px)]
         max-w-[1620px]
-
-        py-16
-
+        py-8
         md:w-[86%]
-        md:py-20
-
-        xl:py-[120px]
+        md:py-10
+        xl:py-[70px]
       "
     >
       {posts.length === 0 ? (

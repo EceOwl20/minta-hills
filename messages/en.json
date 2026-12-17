@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "entireVillaRental": {
+  "title": "Kemer Villa Rental | Book the Entire Villa at Minta Hills",
+  "excerpt": "Book a whole three-bedroom villa in Kemer for up to six guests. See which spaces are yours, explore the shared garden and pool, and ask about dates.",
+  "imageAlt": "Minta Hills villas around the shared garden and pool"
+},
   "monthlyVillaRental": {
   "title": "Kemer Villa Rental for a Month | Minta Hills",
   "excerpt": "Plan a month in a furnished villa in Kemer for up to six guests. Compare dates, check the number of nights and ask for a quote for one home throughout.",
@@ -1386,6 +1391,7 @@
 "10": "Villa with a Garden and Terrace in Kemer",
 "11": "Weekly Villa Rental in Kemer",
 "12": "Monthly Villa Rental in Kemer",
+"13": "Entire Villa Rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2040,6 +2046,64 @@
       "confirmClampedDate": "Could you confirm the suggested departure date of {checkOut}?"
     },
     "monthEndWarning": "The same day does not exist in the following month. The suggested departure is {checkOut}, the last day of that month. Please confirm this date with the property."
+  },
+
+  "VillaScopeSelector": {
+    "eyebrow": "VILLA PREFERENCES",
+    "title": "Which spaces are yours?",
+    "description": "Select your preferences. You can choose more than one, review the answers and edit your enquiry message.",
+    "choiceLabel": "Which features matter to you?",
+    "resultLabel": "What to know about your choices",
+    "noSelection": "Select at least one preference to see the answers.",
+    "draftLabel": "Your enquiry draft",
+    "draftPlaceholder": "Select preferences or write your own message.",
+    "editHelp": "You can edit this draft.",
+    "editedHelp": "Your edits are kept when preferences change. Creating a new draft replaces your current message.",
+    "copyAction": "Copy message",
+    "regenerateAction": "Create a new draft",
+    "copyHelp": "Paste the message into your chosen contact channel. Add your travel dates, guest numbers and children’s ages if applicable.",
+    "copied": "Message copied.",
+    "manualCopy": "Automatic copying was unavailable. You can copy the selected text manually.",
+    "copying": "Copying…",
+    "disclaimer": "This tool does not send messages, check prices or availability, or make reservations.",
+    "contactAction": "Contact us",
+    "calendarAction": "Reservation calendar",
+    "choices": {
+      "whole": "The entire villa",
+      "pool": "A private pool",
+      "garden": "A private garden",
+      "walls": "No adjoining wall with another villa",
+      "corner": "No neighbouring villa on one side",
+      "nearby": "Two villas close together"
+    },
+    "results": {
+      "whole_villa": "Reserved for your party",
+      "shared_facilities": "Not available: shared use",
+      "confirmation_required": "Confirmation required",
+      "availability_required": "Ask about availability"
+    },
+    "facts": {
+      "whole": "The three bedrooms, living room, open kitchen, bathrooms and three balconies of the 145 m² villa are reserved for your registered party of up to six.",
+      "pool": "The outdoor pool is shared by all eight villas. Booking a Corner Villa or multiple houses does not provide a private pool.",
+      "garden": "The orange grove is shared by all guests. No part of the garden is reserved exclusively for one villa.",
+      "walls": "A house without adjoining walls is not guaranteed. Ask the property to confirm the construction and layout of the specific villa.",
+      "corner": "A Corner Villa has no neighbouring villa on one side. Ask about its position and availability; this does not guarantee a fully detached house.",
+      "nearby": "Ask about the location and simultaneous availability of two nearby villas. Each villa accommodates up to six guests."
+    },
+    "questions": {
+      "whole": "We would like to rent an entire villa for our party.",
+      "pool": "We prefer a private pool. We understand the outdoor pool is shared; could you explain the arrangements for using it?",
+      "garden": "We prefer a private garden. We understand the garden is shared; could you explain how the outdoor areas are used?",
+      "walls": "Having no adjoining wall is important to us. Could you confirm the construction and layout of the available house?",
+      "corner": "Could you check availability for a Corner Villa with no neighbour on one side and send a photograph showing its position?",
+      "nearby": "We are looking for two nearby villas. We understand each sleeps up to six. Could you show their locations and quote separately for the same dates?"
+    },
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "intro": "We would like to enquire about a villa stay with the following preferences.",
+      "request": "Could you share the suitable villa options, their locations, availability and the total price?",
+      "thanks": "Thank you."
+    }
   }
 
 }

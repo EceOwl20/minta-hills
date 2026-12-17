@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "entireVillaRental"
   | "monthlyVillaRental"
   | "weeklyVillaRental"
   | "gardenTerraceVilla"
@@ -29,6 +30,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "entireVillaRental"
   | "monthlyVillaRental"
   | "weeklyVillaRental"
   | "gardenTerraceVilla"
@@ -59,6 +61,18 @@ export type BlogPostConfig = {
 
 export const blogPosts = [
   {
+  id: "entireVillaRental",
+  slugs: {
+    tr: "kemer-mustakil-villa",
+    en: "rent-an-entire-villa-in-kemer",
+    de: "ganze-villa-in-kemer-mieten",
+    ru: "snyat-villu-tselikom-v-kemere",
+  },
+  image: "/images/exteriors/new/poolgarden4.jpg",
+  publishedAt: "2026-12-17",
+  status: "published",
+},
+  {
   id: "monthlyVillaRental",
   slugs: {
     tr: "kemer-aylik-kiralik-villa",
@@ -66,7 +80,7 @@ export const blogPosts = [
     de: "villa-fuer-einen-monat-in-kemer",
     ru: "snyat-villu-na-mesyats-v-kemere",
   },
-  image: "/images/interiors/new/kitchen2.jpg",
+  image: "/images/interiors/new/saloon4.jpg",
   publishedAt: "2026-12-17",
   status: "published",
 },
@@ -78,7 +92,7 @@ export const blogPosts = [
     de: "villa-fuer-eine-woche-in-kemer",
     ru: "snyat-villu-na-nedelyu-v-kemere",
   },
-  image: "/images/interiors/new/kitchen1.jpg",
+  image: "/images/interiors/new/doublebedroom1.jpg",
   publishedAt: "2026-12-16",
   status: "published",
 },

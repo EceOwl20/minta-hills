@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "entireVillaRental": {
+  "title": "Eine ganze Villa in Kemer mieten | Minta Hills",
+  "excerpt": "Mieten Sie ein ganzes Haus mit drei Schlafzimmern für bis zu sechs Gäste in Kemer. Garten und Pool sind gemeinschaftlich. Fragen Sie Ihren Wunschtermin an.",
+  "imageAlt": "Lage der Villen von Minta Hills am gemeinsamen Garten und Pool"
+},
   "monthlyVillaRental": {
   "title": "Eine Villa für einen Monat in Kemer mieten | Minta Hills",
   "excerpt": "Planen Sie einen Monat in einer möblierten Villa in Kemer für bis zu sechs Gäste. Berechnen Sie Ihre Aufenthaltsdauer und fragen Sie den Gesamtpreis an.",
@@ -1386,6 +1391,7 @@
 "10": "Villa mit Garten und Terrasse in Kemer",
 "11": "Villa für eine Woche in Kemer",
 "12": "Villa für einen Monat in Kemer",
+"13": "Eine ganze Villa in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2041,5 +2047,63 @@
       "confirmClampedDate": "Können Sie uns das vorgeschlagene Abreisedatum {checkOut} bestätigen?"
     },
     "monthEndWarning": "Im Folgemonat gibt es diesen Kalendertag nicht. Als Abreise wird {checkOut}, der letzte Tag des Monats, vorgeschlagen. Bitte lassen Sie sich dieses Datum bestätigen."
+  },
+
+  "VillaScopeSelector": {
+    "eyebrow": "IHRE VILLENWÜNSCHE",
+    "title": "Welche Bereiche gehören zu Ihrer Villa?",
+    "description": "Wählen Sie Ihre Wünsche aus. Sie können mehrere Optionen markieren, die Antworten lesen und Ihre Anfrage bearbeiten.",
+    "choiceLabel": "Welche Merkmale sind Ihnen wichtig?",
+    "resultLabel": "Das sollten Sie zu Ihrer Auswahl wissen",
+    "noSelection": "Wählen Sie mindestens einen Wunsch aus, um die Antworten zu sehen.",
+    "draftLabel": "Ihr Anfrageentwurf",
+    "draftPlaceholder": "Wählen Sie Wünsche aus oder schreiben Sie Ihre eigene Nachricht.",
+    "editHelp": "Sie können diesen Entwurf bearbeiten.",
+    "editedHelp": "Ihre Änderungen bleiben bei einer neuen Auswahl erhalten. Wenn Sie einen neuen Entwurf erstellen, wird der bisherige Text ersetzt.",
+    "copyAction": "Nachricht kopieren",
+    "regenerateAction": "Neuen Entwurf erstellen",
+    "copyHelp": "Fügen Sie die Nachricht in den gewünschten Kontaktkanal ein. Ergänzen Sie Reisedaten, Gästezahl und gegebenenfalls das Alter der Kinder.",
+    "copied": "Nachricht kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Sie können den markierten Text manuell kopieren.",
+    "copying": "Wird kopiert…",
+    "disclaimer": "Dieses Tool sendet keine Nachrichten, prüft keine Preise oder Verfügbarkeiten und nimmt keine Buchungen vor.",
+    "contactAction": "Kontakt aufnehmen",
+    "calendarAction": "Reservierungskalender",
+    "choices": {
+      "whole": "Die ganze Villa",
+      "pool": "Ein privater Pool",
+      "garden": "Ein privater Garten",
+      "walls": "Keine gemeinsame Wand mit einer Nachbarvilla",
+      "corner": "Auf einer Seite keine Nachbarvilla",
+      "nearby": "Zwei Villen nahe beieinander"
+    },
+    "results": {
+      "whole_villa": "Für Ihre Reisegruppe reserviert",
+      "shared_facilities": "Nicht verfügbar: gemeinsame Nutzung",
+      "confirmation_required": "Bestätigung erforderlich",
+      "availability_required": "Verfügbarkeit anfragen"
+    },
+    "facts": {
+      "whole": "Die drei Schlafzimmer, das Wohnzimmer mit offener Küche, die Bäder und drei Balkone der 145 m² großen Villa stehen nur Ihrer angemeldeten Reisegruppe von bis zu sechs Personen zur Verfügung.",
+      "pool": "Der Außenpool wird von den Gästen aller acht Villen gemeinsam genutzt. Auch eine Eckvilla oder mehrere Häuser bieten keinen privaten Pool.",
+      "garden": "Der Orangengarten steht allen Gästen gemeinsam zur Verfügung. Ein privater Gartenbereich ist keiner Villa zugeordnet.",
+      "walls": "Ein Haus ohne gemeinsame Wand wird nicht garantiert. Lassen Sie Bauweise und Lage der konkreten Villa vom Betrieb bestätigen.",
+      "corner": "Auf einer Seite der Eckvilla steht keine Nachbarvilla. Fragen Sie nach Lage und Verfügbarkeit; dies garantiert kein rundum freistehendes Gebäude.",
+      "nearby": "Fragen Sie nach der Lage und gleichzeitigen Verfügbarkeit zweier nahe beieinanderliegender Villen. Jede bietet Platz für höchstens sechs Gäste."
+    },
+    "questions": {
+      "whole": "Wir möchten eine ganze Villa für unsere Reisegruppe mieten.",
+      "pool": "Wir bevorzugen einen privaten Pool. Uns ist bekannt, dass der Außenpool gemeinsam genutzt wird. Können Sie uns die Nutzungsbedingungen erläutern?",
+      "garden": "Wir bevorzugen einen privaten Garten. Uns ist bekannt, dass der Garten gemeinsam genutzt wird. Können Sie die Nutzung der Außenbereiche erläutern?",
+      "walls": "Eine Villa ohne gemeinsame Wand ist uns wichtig. Können Sie die Bauweise und den Grundriss des verfügbaren Hauses bestätigen?",
+      "corner": "Können Sie die Verfügbarkeit einer Eckvilla ohne Nachbarvilla auf einer Seite prüfen und ein Foto ihrer Lage schicken?",
+      "nearby": "Wir suchen zwei nahe beieinanderliegende Villen. Uns ist bekannt, dass jede höchstens sechs Gäste aufnimmt. Können Sie die Lage und den jeweiligen Preis für dieselben Termine nennen?"
+    },
+    "draft": {
+      "greeting": "Guten Tag, liebes Minta Hills Team,",
+      "intro": "Wir möchten einen Villenaufenthalt mit folgenden Wünschen anfragen.",
+      "request": "Können Sie uns die passenden Villen, ihre Lage, die Verfügbarkeit und den Gesamtpreis mitteilen?",
+      "thanks": "Vielen Dank."
+    }
   }
 }

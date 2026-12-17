@@ -16,13 +16,13 @@ export default async function BlogHero() {
           w-[calc(100%-40px)]
           max-w-[1620px]
 
-          pt-40 pb-16
+          pt-28 pb-6
 
           md:w-[86%]
-          md:pt-52 md:pb-20
+          md:pt-36 md:pb-8
 
-          xl:pt-[280px]
-          xl:pb-28
+          xl:pt-[200px]
+          xl:pb-10
         "
       >
         {/* Eyebrow */}
