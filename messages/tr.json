@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "fifteenDayVillaRental": {
+  "title": "Kemer Villa Kiralama | 15 Günlük Tatil ve 15 Gece Seçeneği",
+  "excerpt": "Kemer’de 15 günlük tatiliniz için 14 ve 15 gecenin çıkış tarihlerini karşılaştırın. Minta Hills’te altı kişiye kadar üç yatak odalı villa için teklif alın.",
+  "imageAlt": "Minta Hills villalarının bahçeye bakan balkonları ve ortak havuz"
+},
   "entireVillaRental": {
   "title": "Kemer Villa Kiralama | Minta Hills’te Villanın Tamamı Size Ait",
   "excerpt": "Kemer’de bir villanın tamamını kiralayın. Üç odalı ev altı kişiye kadar grubunuza ayrılır. Ortak bahçe ve havuzu inceleyin, konum ve fiyat sorun.",
@@ -1392,6 +1397,7 @@
 "11": "Kemer Haftalık Kiralık Villa",
 "12": "Kemer Aylık Kiralık Villa",
 "13": "Kemer Müstakil Villa",
+"14": "Kemer 15 Günlük Kiralık Villa",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -2105,5 +2111,59 @@
       "request": "Uygun villa seçeneklerini, konumlarını, müsaitliği ve toplam fiyatı paylaşabilir misiniz?",
       "thanks": "Teşekkür ederiz."
     }
+  },
+
+  "FifteenDayVillaEnquiryBuilder": {
+    "eyebrow": "15 GÜNLÜK KONAKLAMA",
+    "title": "15 gün mü, 15 gece mi?",
+    "description": "Giriş tarihinizi seçin. İki çıkış tarihini karşılaştırın ve teklif mesajınızı hazırlayın.",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "dateHelp": "Tarih kontrolü Türkiye saatine göre yapılır.",
+    "durationLabel": "Konaklama süresi",
+    "requiredDate": "Hesaplamak için giriş tarihinizi seçin.",
+    "invalidDate": "Geçerli bir giriş tarihi seçin.",
+    "pastDate": "Giriş tarihi bugünden önce olamaz.",
+    "fullDaysHelp": "Tam günler giriş ve çıkış arasında kalan günlerdir. Çıkış günü yeni bir gece değildir.",
+    "guestsLabel": "Misafir sayısı",
+    "guestsHelp": "Çocuklar dahil bir villada en fazla 6 misafir kalabilir. Daha büyük gruplar için ekiple iletişime geçin.",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "invalidGuests": "En az bir yetişkin ve sıfır veya daha fazla çocuk için tam sayı girin.",
+    "capacityExceeded": "Bir villanın kapasitesi en fazla 6 misafirdir.",
+    "draftLabel": "Teklif mesajı taslağınız",
+    "draftPlaceholder": "Geçerli tarih ve misafir bilgilerini girin.",
+    "childAgesNote": "Mesajı yapıştırdıktan sonra çocukların seyahat sırasındaki yaşlarını ekleyin.",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Taslağı seçtiğiniz iletişim kanalına yapıştırın.",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Seçili metni elle kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "copying": "Kopyalanıyor…",
+    "disclaimer": "Bu araç yalnızca tarayıcınızda hesaplama ve mesaj hazırlama işlemi yapar. Mesaj göndermez, villa ayırmaz. Fiyat ve müsaitlik tesis tarafından teyit edilir. Takvime bilgiler otomatik aktarılmaz.",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "durations": {
+      "14": "15 gün / 14 gece",
+      "15": "16 gün / 15 gece"
+    },
+    "counts": {
+      "14": "14 gece · 15 takvim günü · 13 tam gün",
+      "15": "15 gece · 16 takvim günü · 14 tam gün"
+    },
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "dates": "Giriş: {checkIn}. Çıkış: {checkOut}.",
+      "duration": "Seçilen süre: {duration}.",
+      "guests": "Misafirler: {adults}, {children}.",
+      "request": "Her iki süre için aynı villada kesintisiz konaklama imkânını, toplam fiyatları, para birimini, ara temizlik ve değişiklik koşullarını paylaşabilir misiniz?",
+      "adults": "{count} yetişkin",
+      "children": "{count} çocuk",
+      "thanks": "Teşekkür ederiz.",
+      "alternatives": "Alternatif çıkışlar: 14 gece için {end14}; 15 gece için {end15}."
+    },
+    "selectedStay": "Seçilen konaklama",
+    "editHelp": "Taslağı düzenleyebilirsiniz.",
+    "staleDraft": "Seçimleriniz değişti. Düzenlediğiniz mesaj korunuyor. Kopyalamak için eski seçimlerinize dönün veya yeni taslak oluşturun.",
+    "regenerateAction": "Yeni taslak oluştur"
   }
 }

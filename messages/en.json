@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "fifteenDayVillaRental": {
+  "title": "Kemer Villa Rental for 15 Days or 15 Nights | Minta Hills",
+  "excerpt": "Compare 14 and 15 nights in a three-bedroom villa for up to six in Kemer. Check your departure date, plan family outings and ask Minta Hills for a quote.",
+  "imageAlt": "Balconies overlooking the garden and shared pool at Minta Hills"
+},
   "entireVillaRental": {
   "title": "Kemer Villa Rental | Book the Entire Villa at Minta Hills",
   "excerpt": "Book a whole three-bedroom villa in Kemer for up to six guests. See which spaces are yours, explore the shared garden and pool, and ask about dates.",
@@ -1392,6 +1397,7 @@
 "11": "Weekly Villa Rental in Kemer",
 "12": "Monthly Villa Rental in Kemer",
 "13": "Entire Villa Rental in Kemer",
+"14": "15-Day Villa Rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2104,6 +2110,60 @@
       "request": "Could you share the suitable villa options, their locations, availability and the total price?",
       "thanks": "Thank you."
     }
+  },
+
+  "FifteenDayVillaEnquiryBuilder": {
+    "eyebrow": "15-DAY STAY",
+    "title": "15 days or 15 nights?",
+    "description": "Choose your arrival date. Compare both departure dates and prepare your enquiry.",
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "dateHelp": "Dates are checked using the local date in Türkiye.",
+    "durationLabel": "Length of stay",
+    "requiredDate": "Choose your arrival date to calculate your stay.",
+    "invalidDate": "Choose a valid arrival date.",
+    "pastDate": "Your arrival date cannot be in the past.",
+    "fullDaysHelp": "Full days are the days between arrival and departure. Departure day does not count as another night.",
+    "guestsLabel": "Guests",
+    "guestsHelp": "Each villa accommodates up to six guests, including children. Contact our team for larger groups.",
+    "adults": "Adults",
+    "children": "Children",
+    "invalidGuests": "Enter whole numbers: at least one adult and zero or more children.",
+    "capacityExceeded": "Each villa accommodates a maximum of six guests.",
+    "draftLabel": "Your enquiry draft",
+    "draftPlaceholder": "Enter valid dates and guest details.",
+    "childAgesNote": "After pasting your message, add the children's ages at the time of travel.",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the draft into your preferred contact channel.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying was unavailable. Copy the selected text manually (Ctrl/Cmd+C or your phone's copy menu).",
+    "copying": "Copying…",
+    "disclaimer": "This tool calculates dates and prepares a message in your browser only. It does not send a message or reserve a villa. The property must confirm prices and availability. Details are not passed automatically to the booking calendar.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "durations": {
+      "14": "15 days / 14 nights",
+      "15": "16 days / 15 nights"
+    },
+    "counts": {
+      "14": "14 nights · 15 calendar days · 13 full days",
+      "15": "15 nights · 16 calendar days · 14 full days"
+    },
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Arrival: {checkIn}. Departure: {checkOut}.",
+      "duration": "Selected stay: {duration}.",
+      "guests": "Guests: {adults}, {children}.",
+      "request": "Could you confirm availability in the same villa throughout both possible stays, both total prices, the currency, mid-stay cleaning and booking change conditions?",
+      "adults": "{count, plural, one {# adult} other {# adults}}",
+      "children": "{count, plural, one {# child} other {# children}}",
+      "thanks": "Thank you.",
+      "alternatives": "Departure options: {end14} for 14 nights; {end15} for 15 nights."
+    },
+    "selectedStay": "Selected stay",
+    "editHelp": "You can edit the draft.",
+    "staleDraft": "Your selections have changed. Your edited message is preserved. To copy it, return to your previous selections or generate a new draft.",
+    "regenerateAction": "Generate a new draft"
   }
 
 }

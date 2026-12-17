@@ -343,7 +343,7 @@ useEffect(() => {
           title={copy.backToAssistant}
           onClick={openAssistant}
           className="
-            fixed bottom-4 right-[10px] z-[70]
+            fixed bottom-4 right-[10px] z-[100]
             inline-flex size-[52px] items-center
             justify-center rounded-full
             border border-white/70

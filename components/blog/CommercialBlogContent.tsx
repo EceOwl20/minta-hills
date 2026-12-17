@@ -31,6 +31,9 @@ import HolidayPlanner from "@/components/blog/HolidayPlanner";
 import VillaEnquiryBuilder from "@/components/blog/VillaEnquiryBuilder";
 import OutdoorEnquiryBuilder from "@/components/blog/OutdoorEnquiryBuilder";
 import WeeklyVillaEnquiryBuilder from "@/components/blog/WeeklyVillaEnquiryBuilder";
+import MonthlyVillaEnquiryBuilder from "@/components/blog/MonthlyVillaEnquiryBuilder";
+import VillaScopeSelector from "@/components/blog/VillaScopeSelector";
+import FifteenDayVillaEnquiryBuilder from "@/components/blog/FifteenDayVillaEnquiryBuilder";
 import {
   villaLocations,
   type VillaLocationContent,
@@ -470,13 +473,37 @@ function renderArticleWidget(
         <OutdoorEnquiryBuilder locale={locale} landingGroup={landingGroup} />
       );
 
-      case "weeklyVillaEnquiryBuilder":
-  return (
-    <WeeklyVillaEnquiryBuilder
-      locale={locale}
-      landingGroup={landingGroup}
-    />
-  );
+    case "weeklyVillaEnquiryBuilder":
+      return (
+        <WeeklyVillaEnquiryBuilder
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
+    case "monthlyVillaEnquiryBuilder":
+      return (
+        <MonthlyVillaEnquiryBuilder
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
+    case "villaScopeSelector":
+      return (
+        <VillaScopeSelector
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
+    case "fifteenDayVillaEnquiryBuilder":
+      return (
+        <FifteenDayVillaEnquiryBuilder
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
 
     default: {
       const exhaustive: never = widget;

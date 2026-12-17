@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "fifteenDayVillaRental"
   | "entireVillaRental"
   | "monthlyVillaRental"
   | "weeklyVillaRental"
@@ -30,6 +31,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "fifteenDayVillaRental"
   | "entireVillaRental"
   | "monthlyVillaRental"
   | "weeklyVillaRental"
@@ -60,6 +62,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "fifteenDayVillaRental",
+  slugs: {
+    tr: "kemer-15-gunluk-kiralik-villa",
+    en: "15-day-villa-rental-in-kemer",
+    de: "villa-fuer-15-tage-in-kemer-mieten",
+    ru: "snyat-villu-na-15-dney-v-kemere",
+  },
+  image: "/images/exteriors/new/poolgarden3.jpg",
+  publishedAt: "2026-12-17",
+  status: "published",
+},
   {
   id: "entireVillaRental",
   slugs: {

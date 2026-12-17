@@ -18,6 +18,9 @@ Türkçe temel sayfalar, tesis bilgileri ve Kemer gezi rehberleri.
 - [Galeri](tr/galeri): Villalar, bahçe, havuz ve ortak alanların fotoğrafları.
 - [Journal](tr/blog): Kemer gezi rehberleri ve villa tatili yazıları.
 - [İletişim](tr/iletisim): Adres, telefon, WhatsApp, e-posta ve konum bilgileri.
+- [Kemer'de 15 günlük kiralık villa](tr/blog/kemer-15-gunluk-kiralik-villa): 14 ve 15 gecelik konaklama için çıkış tarihi karşılaştırması, aile tatili planı, eşyalı villalar ve toplam fiyat talebi.
+- [Kemer'de müstakil villa](tr/blog/kemer-mustakil-villa): Villanın tamamının gruba özel kullanımı, ortak havuz ve bahçe, villa yerleşimi, konaklama tercihleri ve teklif mesajı hazırlama.
+- [Kemer'de aylık kiralık villa](tr/blog/kemer-aylik-kiralik-villa): Bir takvim ayı ile 29 ve 30 gecelik konaklama seçenekleri, çıkış tarihi hesaplama, eşyalı aile villaları ve toplam fiyat talebi.
 - [Kemer'de haftalık kiralık villa](tr/blog/kemer-haftalik-kiralik-villa): Yedi gecelik villa konaklaması, giriş ve çıkış tarihi hesaplama, altı kişilik mutfaklı villalar, haftalık tatil planı ve toplam fiyat talebi.
 - [Kemer'de bahçeli ve teraslı villa](tr/blog/kemer-bahceli-terasli-villa): Portakal bahçesindeki üç balkonlu villalar, bahçe manzarası, teras düzeni ve açık alan tercihleri.
 - [Kemer'de sahibinden villa kiralama](tr/blog/kemer-sahibinden-kiralik-villa): Minta Hills ekibiyle doğrudan iletişim, müsait villa seçimi, rezervasyonu yürüten işletme ve toplam konaklama bedeli.
@@ -52,6 +55,9 @@ English pages covering the property, its facilities and Kemer travel guides.
 - [Gallery](en/gallery): Photos of the villas, garden, pool and shared areas.
 - [Journal](en/blog): Kemer travel guides and villa holiday articles.
 - [Contact](en/contact): Address, phone, WhatsApp, email and location details.
+- [15-day villa rental in Kemer](en/blog/15-day-villa-rental-in-kemer): Departure date comparison for 14- and 15-night stays, family holiday planning, furnished villas and total price enquiries.
+- [Rent an entire villa in Kemer](en/blog/rent-an-entire-villa-in-kemer): Exclusive use of the whole villa, shared pool and garden, villa layout, accommodation preferences and enquiry message builder.
+- [Monthly villa rental in Kemer](en/blog/monthly-villa-rental-in-kemer): Calendar-month, 29-night and 30-night stay options, departure date calculator, furnished family villas and total price enquiries.
 - [Weekly villa rental in Kemer](en/blog/weekly-villa-rental-in-kemer): Seven-night villa stays, arrival and departure date calculator, self-catering villas for up to six guests, weekly holiday planning and total price enquiries.
 - [Kemer villa with a garden and three balconies](en/blog/kemer-villa-garden-balconies-terrace): Villas in an orange grove, garden views, terrace arrangements and outdoor space preferences.
 - [Book a villa direct in Kemer](en/blog/book-a-villa-direct-in-kemer): Direct enquiries to the Minta Hills team, villa availability, booking arrangements and total accommodation costs.
@@ -86,6 +92,9 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Galerie](de/galerie): Fotos der Villen, des Gartens, des Pools und der Gemeinschaftsbereiche.
 - [Journal](de/blog): Reiseführer für Kemer und Beiträge zum Villenurlaub.
 - [Kontakt](de/kontakt): Adresse, Telefon, WhatsApp, E-Mail und Standortinformationen.
+- [Villa für 15 Tage in Kemer mieten](de/blog/villa-fuer-15-tage-in-kemer-mieten): Vergleich der Abreisetermine für 14 und 15 Nächte, Familienurlaubsplanung, möblierte Villen und Gesamtpreisanfragen.
+- [Eine ganze Villa in Kemer mieten](de/blog/ganze-villa-in-kemer-mieten): Alleinige Nutzung der gesamten Villa, Gemeinschaftspool und -garten, Lage der Villen, Unterkunftswünsche und Erstellung einer Angebotsanfrage.
+- [Villa für einen Monat in Kemer mieten](de/blog/villa-fuer-einen-monat-in-kemer): Aufenthalte für einen Kalendermonat, 29 oder 30 Nächte, Berechnung des Abreisedatums, möblierte Familienvillen und Gesamtpreisanfragen.
 - [Villa für eine Woche in Kemer mieten](de/blog/villa-fuer-eine-woche-in-kemer): Sieben Übernachtungen, Berechnung der An- und Abreisedaten, Villen mit eigener Küche für bis zu sechs Gäste, Wochenplanung und Gesamtpreisanfragen.
 - [Villa mit Garten und drei Balkonen in Kemer](de/blog/villa-mit-garten-und-balkonen-in-kemer): Villen im Orangengarten, Gartenblick, Terrassenausstattung und Wünsche zur Nutzung der Außenbereiche.
 - [Villa in Kemer direkt buchen](de/blog/villa-in-kemer-direkt-buchen): Direkte Anfragen bei Minta Hills, verfügbare Villen, Buchungsabwicklung und Gesamtkosten des Aufenthalts.
@@ -120,6 +129,9 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Галерея](ru/galereya): Фотографии вилл, сада, бассейна и общих зон.
 - [Журнал](ru/blog): Путеводители по Кемеру и статьи об отдыхе на вилле.
 - [Контакты](ru/kontakty): Адрес, телефон, WhatsApp, электронная почта и местоположение.
+- [Снять виллу на 15 дней в Кемере](ru/blog/snyat-villu-na-15-dney-v-kemere): Сравнение дат выезда при проживании на 14 и 15 ночей, планирование семейного отдыха, меблированные виллы и запрос полной стоимости.
+- [Снять виллу целиком в Кемере](ru/blog/snyat-villu-tselikom-v-kemere): Вся вилла в распоряжении одной семьи или компании, общий бассейн и сад, расположение домов, выбор предпочтений и подготовка запроса стоимости.
+- [Аренда виллы на месяц в Кемере](ru/blog/snyat-villu-na-mesyats-v-kemere): Проживание на календарный месяц, 29 или 30 ночей, расчёт даты выезда, меблированные семейные виллы и запрос полной стоимости.
 - [Аренда виллы на неделю в Кемере](ru/blog/snyat-villu-na-nedelyu-v-kemere): Проживание на семь ночей, расчёт дат заезда и выезда, виллы с кухней для шести гостей, планирование недельного отдыха и запрос полной стоимости.
 - [Вилла с садом и тремя балконами в Кемере](ru/blog/villa-s-sadom-i-balkonami-v-kemere): Виллы в апельсиновом саду, виды на сад, обустройство террас и пожелания по использованию открытых пространств.
 - [Снять виллу напрямую в Кемере](ru/blog/snyat-villu-napryamuyu-v-kemere): Прямое обращение к команде Minta Hills, выбор свободной виллы, оформление бронирования и полная стоимость проживания.

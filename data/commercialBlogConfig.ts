@@ -31,6 +31,7 @@ import { commercialGardenTerraceVilla } from "@/data/commercialGardenTerraceVill
 import { commercialWeeklyVillaRental } from "@/data/commercialWeeklyVillaRental";
 import { commercialMonthlyVillaRental } from "@/data/commercialMonthlyVillaRental";
 import { commercialEntireVillaRental } from "@/data/commercialEntireVillaRental";
+import { commercialFifteenDayVillaRental } from "@/data/commercialFifteenDayVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -52,7 +53,8 @@ export type CommercialBlogWidget =
   | "outdoorEnquiryBuilder"
   | "weeklyVillaEnquiryBuilder"
   | "monthlyVillaEnquiryBuilder"
-  | "villaScopeSelector";
+  | "villaScopeSelector"
+  | "fifteenDayVillaEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -100,6 +102,50 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [14] Fifteen Day Villa Rental
+fifteenDayVillaRental: {
+  content: commercialFifteenDayVillaRental,
+  faqId: "fifteen-day-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "fifteenDayVillaEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        days: "Kemer’de 15 gün villa kiralamak için hangi tarihleri seçmelisiniz?",
+        nights: "Kemer’de 15 gecelik kiralık villa seçerseniz ne değişir?",
+        family: "Kemer’de on beş günlük aile tatili için nasıl bir ev seçmeli?",
+        furnished: "Eşyalı villada 15 gün için valize ne koymalı?",
+      },
+
+      en: {
+        days: "Which dates should I choose for a 15-day villa rental in Kemer?",
+        nights: "What would you do with a villa for 15 nights in Kemer?",
+        family: "Choosing a family villa for 15 days in Kemer",
+        furnished: "What to pack for a fortnight in a furnished villa",
+      },
+
+      de: {
+        days: "Welche Daten wähle ich für 15 Tage in Kemer?",
+        nights: "Wann lohnt sich eine Villa für 15 Nächte in Kemer?",
+        family: "Eine Familienvilla für 15 Tage in Kemer",
+        furnished: "Was bietet eine möblierte Villa für 15 Tage in Kemer?",
+      },
+
+      ru: {
+        days: "Аренда виллы на пятнадцать дней в Кемере с примерами дат",
+        nights: "Чем удобна вилла на 15 ночей в Кемере",
+        family: "Семейная вилла на 15 дней в Кемере",
+        furnished: "Что взять с собой на меблированную виллу на две недели",
+      },
+    },
+  },
+},
 
   // [13] Entire Villa Rental
 entireVillaRental: {

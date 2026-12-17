@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "fifteenDayVillaRental": {
+  "title": "Eine Villa für 15 Tage in Kemer mieten | Minta Hills",
+  "excerpt": "Planen Sie 15 Tage in Kemer in einer Villa für bis zu sechs Gäste. Vergleichen Sie die Abreisetermine für 14 und 15 Nächte und fragen Sie den Gesamtpreis an.",
+  "imageAlt": "Balkone der Villen mit Blick auf den Garten und den Gemeinschaftspool"
+},
   "entireVillaRental": {
   "title": "Eine ganze Villa in Kemer mieten | Minta Hills",
   "excerpt": "Mieten Sie ein ganzes Haus mit drei Schlafzimmern für bis zu sechs Gäste in Kemer. Garten und Pool sind gemeinschaftlich. Fragen Sie Ihren Wunschtermin an.",
@@ -1392,6 +1397,7 @@
 "11": "Villa für eine Woche in Kemer",
 "12": "Villa für einen Monat in Kemer",
 "13": "Eine ganze Villa in Kemer",
+"14": "Villa für 15 Tage in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2105,5 +2111,59 @@
       "request": "Können Sie uns die passenden Villen, ihre Lage, die Verfügbarkeit und den Gesamtpreis mitteilen?",
       "thanks": "Vielen Dank."
     }
+  },
+
+  "FifteenDayVillaEnquiryBuilder": {
+    "eyebrow": "15-TÄGIGER AUFENTHALT",
+    "title": "15 Tage oder 15 Nächte?",
+    "description": "Wählen Sie Ihr Anreisedatum. Vergleichen Sie beide Abreisetermine und erstellen Sie Ihre Anfrage.",
+    "checkIn": "Anreisedatum",
+    "checkOut": "Abreisedatum",
+    "dateHelp": "Für die Datumsprüfung gilt das aktuelle Datum in der Türkei.",
+    "durationLabel": "Aufenthaltsdauer",
+    "requiredDate": "Wählen Sie das Anreisedatum für die Berechnung.",
+    "invalidDate": "Wählen Sie ein gültiges Anreisedatum.",
+    "pastDate": "Das Anreisedatum darf nicht in der Vergangenheit liegen.",
+    "fullDaysHelp": "Volle Tage liegen zwischen Anreise und Abreise. Der Abreisetag zählt nicht als weitere Übernachtung.",
+    "guestsLabel": "Gäste",
+    "guestsHelp": "Pro Villa sind höchstens sechs Gäste einschließlich Kindern möglich. Fragen Sie bei größeren Gruppen unser Team.",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "invalidGuests": "Geben Sie ganze Zahlen ein: mindestens einen Erwachsenen und null oder mehr Kinder.",
+    "capacityExceeded": "Eine Villa bietet Platz für höchstens sechs Gäste.",
+    "draftLabel": "Ihr Anfrageentwurf",
+    "draftPlaceholder": "Geben Sie gültige Reise- und Gästeangaben ein.",
+    "childAgesNote": "Ergänzen Sie nach dem Einfügen das Alter der Kinder zum Reisezeitpunkt.",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie den Entwurf in den gewünschten Kontaktkanal ein.",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Kopieren Sie den markierten Text manuell (Strg/Cmd+C oder über das Kopiermenü Ihres Smartphones).",
+    "copying": "Wird kopiert…",
+    "disclaimer": "Dieses Werkzeug berechnet Daten und erstellt einen Entwurf nur in Ihrem Browser. Es sendet keine Nachricht und reserviert keine Villa. Preis und Verfügbarkeit müssen bestätigt werden. Daten werden nicht automatisch an den Buchungskalender übertragen.",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "durations": {
+      "14": "15 Tage / 14 Nächte",
+      "15": "16 Tage / 15 Nächte"
+    },
+    "counts": {
+      "14": "14 Nächte · 15 Kalendertage · 13 volle Tage",
+      "15": "15 Nächte · 16 Kalendertage · 14 volle Tage"
+    },
+    "draft": {
+      "greeting": "Guten Tag, liebes Minta-Hills-Team,",
+      "dates": "Anreise: {checkIn}. Abreise: {checkOut}.",
+      "duration": "Gewählter Aufenthalt: {duration}.",
+      "guests": "Gäste: {adults}, {children}.",
+      "request": "Bitte bestätigen Sie die Verfügbarkeit derselben Villa für beide Zeiträume und nennen Sie uns beide Gesamtpreise, die Währung, die Zwischenreinigung und die Umbuchungsbedingungen.",
+      "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+      "children": "{count, plural, one {# Kind} other {# Kinder}}",
+      "thanks": "Vielen Dank.",
+      "alternatives": "Mögliche Abreisen: {end14} bei 14 Nächten; {end15} bei 15 Nächten."
+    },
+    "selectedStay": "Gewählter Aufenthalt",
+    "editHelp": "Sie können den Entwurf bearbeiten.",
+    "staleDraft": "Ihre Auswahl hat sich geändert. Ihr bearbeiteter Text bleibt erhalten. Kehren Sie zum Kopieren zur vorherigen Auswahl zurück oder erstellen Sie einen neuen Entwurf.",
+    "regenerateAction": "Neuen Entwurf erstellen"
   }
 }
