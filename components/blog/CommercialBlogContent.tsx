@@ -31,6 +31,13 @@ import HolidayPlanner from "@/components/blog/HolidayPlanner";
 import VillaEnquiryBuilder from "@/components/blog/VillaEnquiryBuilder";
 import OutdoorEnquiryBuilder from "@/components/blog/OutdoorEnquiryBuilder";
 import WeeklyVillaEnquiryBuilder from "@/components/blog/WeeklyVillaEnquiryBuilder";
+import {
+  villaLocations,
+  type VillaLocationContent,
+} from "@/data/villaLocations";
+
+import VillaLocationMap from "@/components/villas/VillaLocationMap";
+
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -607,12 +614,47 @@ function CommercialArticle({ postId, locale }: Props) {
 
 export { isCommercialBlogPostId } from "@/data/commercialBlogConfig";
 
-export default function CommercialBlogContent({ postId, locale }: Props) {
+export default async function CommercialBlogContent({
+  postId,
+  locale,
+}: Props) {
   const config = getCommercialBlogConfig(postId);
 
   const contactHref = config.useContact
     ? config.content[locale].primaryAction.href
     : undefined;
+
+  // Villa map translations
+  const [t, tRoom] = await Promise.all([
+    getTranslations({
+      locale,
+      namespace: "VillaLocationSection",
+    }),
+    getTranslations({
+      locale,
+      namespace: "RoomDetail",
+    }),
+  ]);
+
+  const viewDetails = tRoom("common.viewRoom");
+
+  // Localized villa map data
+  const locations: VillaLocationContent[] =
+    villaLocations.map((location) => ({
+      ...location,
+
+      slug: location.slugs[locale],
+
+      title: tRoom(`${location.key}.title`),
+
+      description: tRoom(
+        `${location.key}.viewDescription`
+      ),
+
+      highlight: t(
+        `locations.${location.key}.highlight`
+      ),
+    }));
 
   return (
     <>
@@ -623,7 +665,43 @@ export default function CommercialBlogContent({ postId, locale }: Props) {
 
       <Ota2 landingGroup={config.landingGroup} />
 
-      <CommercialArticle postId={postId} locale={locale} />
+      <section
+        aria-labelledby="commercial-blog-villa-map-heading"
+        className="bg-brand-paper px-5 pb-16 md:pb-24 lg:px-[7%]"
+      >
+        <div className="mx-auto max-w-[1600px]">
+          <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-text-label">
+              {t("eyebrow")}
+            </p>
+
+            <h2
+              id="commercial-blog-villa-map-heading"
+              className="mt-4 font-serif text-[clamp(38px,5vw,64px)] font-normal leading-[1.05] tracking-[-0.03em] text-brand-dark"
+            >
+              {t("title")}
+              <span className="block italic">{t("subtitle")}</span>
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-2xl text-sm font-light leading-[1.9] text-text-body md:text-[15px]">
+              {t("description")}
+            </p>
+          </div>
+
+          <VillaLocationMap
+            locations={locations}
+            imageAlt={t("imageAlt")}
+            mapLabel={t("mapLabel")}
+            mapHint={t("mapHint")}
+            viewDetails={viewDetails}
+          />
+        </div>
+      </section>
+
+      <CommercialArticle
+        postId={postId}
+        locale={locale}
+      />
     </>
   );
 }
