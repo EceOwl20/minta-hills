@@ -207,9 +207,23 @@ html body #web-messenger-container {
 
 /* Minta Hills assistant and live support visibility */
 
-body:has(
-  #minta-hills-chat[data-live-support="false"]
-) #web-messenger-container {
+html body #web-messenger-container[data-connexease-managed="true"] {
+  z-index: 90 !important;
+}
+
+html body #web-messenger-container[data-connexease-collapsed="true"] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html body #web-messenger-container[data-connexease-closing="true"] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html body #web-messenger-container[data-connexease-active="false"] {
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;

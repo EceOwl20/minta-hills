@@ -28,6 +28,31 @@ const WEB_MESSENGER_SRC =
 
 const COLLAPSED_MESSENGER_MAX_WIDTH = 120;
 const COLLAPSED_MESSENGER_MAX_HEIGHT = 130;
+const MESSENGER_RESIZE_DIRECTION_THRESHOLD = 4;
+
+function getPixelValue(value: string): number | null {
+  const match = /^([0-9]+(?:\.[0-9]+)?)px$/i.exec(value.trim());
+
+  if (!match) return null;
+
+  const parsed = Number(match[1]);
+
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function hasCollapsedTargetSize(frame: HTMLIFrameElement): boolean {
+  const width = getPixelValue(frame.style.width);
+  const height = getPixelValue(frame.style.height);
+
+  return (
+    width !== null &&
+    height !== null &&
+    width > 0 &&
+    height > 0 &&
+    width <= COLLAPSED_MESSENGER_MAX_WIDTH &&
+    height <= COLLAPSED_MESSENGER_MAX_HEIGHT
+  );
+}
 
 const connexeaseLocales: Record<Locale, string> = {
   tr: "tr-TR",
@@ -162,6 +187,7 @@ export default function ConnexeaseLiveChat({
 
   const initializationRef =
     useRef<Promise<void> | null>(null);
+  const activeRef = useRef(active);
 
   // Watch for consent withdrawal after the script is allowed.
   useEffect(() => {
@@ -179,22 +205,19 @@ export default function ConnexeaseLiveChat({
 
     let observedFrame: HTMLIFrameElement | null = null;
     let resizeObserver: ResizeObserver | null = null;
+    let frameMutationObserver: MutationObserver | null = null;
+    let previousWidth = 0;
+    let previousHeight = 0;
 
-    function updateFrameState(frame: HTMLIFrameElement) {
-      const { width, height } =
-        frame.getBoundingClientRect();
+    function setFrameHidden(
+      frame: HTMLIFrameElement,
+      hidden: boolean
+    ) {
+      const isForcedHidden =
+        frame.dataset.connexeaseForcedHidden === "true";
 
-      const isCollapsed =
-        width > 0 &&
-        height > 0 &&
-        width <= COLLAPSED_MESSENGER_MAX_WIDTH &&
-        height <= COLLAPSED_MESSENGER_MAX_HEIGHT;
-
-      frame.dataset.connexeaseCollapsed = String(
-        isCollapsed
-      );
-
-      if (isCollapsed) {
+      if (hidden && !isForcedHidden) {
+        frame.dataset.connexeaseForcedHidden = "true";
         frame.style.setProperty(
           "visibility",
           "hidden",
@@ -213,9 +236,73 @@ export default function ConnexeaseLiveChat({
         return;
       }
 
-      frame.style.removeProperty("visibility");
-      frame.style.removeProperty("opacity");
-      frame.style.removeProperty("pointer-events");
+      if (!hidden && isForcedHidden) {
+        delete frame.dataset.connexeaseForcedHidden;
+        frame.style.removeProperty("visibility");
+        frame.style.removeProperty("opacity");
+        frame.style.removeProperty("pointer-events");
+      }
+    }
+
+    function updateFrameState(frame: HTMLIFrameElement) {
+      const { width, height } =
+        frame.getBoundingClientRect();
+
+      const isCollapsed =
+        hasCollapsedTargetSize(frame) ||
+        (
+          width > 0 &&
+          height > 0 &&
+          width <= COLLAPSED_MESSENGER_MAX_WIDTH &&
+          height <= COLLAPSED_MESSENGER_MAX_HEIGHT
+        );
+
+      const wasExpanded =
+        previousWidth > COLLAPSED_MESSENGER_MAX_WIDTH ||
+        previousHeight > COLLAPSED_MESSENGER_MAX_HEIGHT;
+
+      const isGrowing =
+        width >
+          previousWidth +
+            MESSENGER_RESIZE_DIRECTION_THRESHOLD ||
+        height >
+          previousHeight +
+            MESSENGER_RESIZE_DIRECTION_THRESHOLD;
+
+      const isStartingToClose =
+        wasExpanded &&
+        !isCollapsed &&
+        (
+          width <
+            previousWidth -
+              MESSENGER_RESIZE_DIRECTION_THRESHOLD ||
+          height <
+            previousHeight -
+              MESSENGER_RESIZE_DIRECTION_THRESHOLD
+        );
+
+      if (isGrowing) {
+        frame.dataset.connexeaseClosing = "false";
+      } else if (isStartingToClose) {
+        frame.dataset.connexeaseClosing = "true";
+      }
+
+      const shouldHideFrame =
+        isCollapsed ||
+        frame.dataset.connexeaseClosing === "true" ||
+        !activeRef.current;
+
+      setFrameHidden(frame, shouldHideFrame);
+
+      frame.dataset.connexeaseCollapsed = String(
+        isCollapsed
+      );
+      frame.dataset.connexeaseActive = String(
+        activeRef.current
+      );
+
+      previousWidth = width;
+      previousHeight = height;
     }
 
     function observeMessengerFrame() {
@@ -227,19 +314,28 @@ export default function ConnexeaseLiveChat({
       if (!frame || frame === observedFrame) return;
 
       resizeObserver?.disconnect();
+      frameMutationObserver?.disconnect();
       observedFrame?.removeAttribute(
         "data-connexease-collapsed"
       );
-      observedFrame?.style.removeProperty("visibility");
-      observedFrame?.style.removeProperty("opacity");
-      observedFrame?.style.removeProperty("pointer-events");
 
       observedFrame = frame;
+      previousWidth = 0;
+      previousHeight = 0;
+      frame.dataset.connexeaseManaged = "true";
+      frame.dataset.connexeaseClosing = "false";
       resizeObserver = new ResizeObserver(() => {
+        updateFrameState(frame);
+      });
+      frameMutationObserver = new MutationObserver(() => {
         updateFrameState(frame);
       });
 
       resizeObserver.observe(frame);
+      frameMutationObserver.observe(frame, {
+        attributes: true,
+        attributeFilter: ["class", "height", "style", "width"],
+      });
       updateFrameState(frame);
     }
 
@@ -257,14 +353,46 @@ export default function ConnexeaseLiveChat({
     return () => {
       mutationObserver.disconnect();
       resizeObserver?.disconnect();
+      frameMutationObserver?.disconnect();
       observedFrame?.removeAttribute(
         "data-connexease-collapsed"
       );
-      observedFrame?.style.removeProperty("visibility");
-      observedFrame?.style.removeProperty("opacity");
-      observedFrame?.style.removeProperty("pointer-events");
+      observedFrame?.removeAttribute(
+        "data-connexease-active"
+      );
+      observedFrame?.removeAttribute(
+        "data-connexease-managed"
+      );
+      observedFrame?.removeAttribute(
+        "data-connexease-closing"
+      );
+
+      if (
+        observedFrame?.dataset.connexeaseForcedHidden ===
+        "true"
+      ) {
+        delete observedFrame.dataset.connexeaseForcedHidden;
+        observedFrame.style.removeProperty("visibility");
+        observedFrame.style.removeProperty("opacity");
+        observedFrame.style.removeProperty("pointer-events");
+      }
     };
   }, [functionalAllowed]);
+
+  useEffect(() => {
+    activeRef.current = active;
+
+    if (!functionalAllowed) return;
+
+    const frame =
+      document.querySelector<HTMLIFrameElement>(
+        "#web-messenger-container"
+      );
+
+    if (frame) {
+      frame.dataset.connexeaseActive = String(active);
+    }
+  }, [active, functionalAllowed]);
 
   const initializeChat = useCallback(async () => {
     // Do not initialize without functional consent.

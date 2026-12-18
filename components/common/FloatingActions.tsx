@@ -62,7 +62,7 @@ export default function FloatingActions() {
   return (
     <div
       className={`
-        fixed right-4 z-[90]
+        fixed right-4 z-[30]
         flex flex-col items-center gap-3
 
         transition-[bottom] duration-300 ease-out

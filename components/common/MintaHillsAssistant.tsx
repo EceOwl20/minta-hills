@@ -343,7 +343,7 @@ useEffect(() => {
           title={copy.backToAssistant}
           onClick={openAssistant}
           className="
-            fixed bottom-4 right-[10px] z-[100]
+            fixed bottom-6 right-[10px] z-[100]
             inline-flex size-[52px] items-center
             justify-center rounded-full
             border border-white/70
@@ -363,7 +363,7 @@ useEffect(() => {
         <section
           aria-label={copy.title}
           className="
-            fixed inset-x-3 bottom-4 z-[70]
+            fixed inset-x-3 bottom-4 z-[100]
             flex h-[min(42rem,calc(100dvh-2rem))]
             flex-col overflow-hidden
             border border-[#232323]/15
