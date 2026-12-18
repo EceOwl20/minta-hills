@@ -937,6 +937,16 @@
 },
 
 "BlogPosts": {
+  "villaReviewsComparison": {
+  "title": "Kemer Villa Reviews and Comparisons | Minta Hills",
+  "excerpt": "Read guest reviews of Minta Hills in Kemer, Antalya. Compare three villa options, bedroom layouts, shared spaces and the total cost of a family stay.",
+  "imageAlt": "The eight Minta Hills villas around the shared pool"
+},
+  "honeymoonVilla": {
+  "title": "Kemer Villa Rental for Your Honeymoon",
+  "excerpt": "Plan your honeymoon at Minta Hills in Kemer. Enjoy a whole villa for two, three balconies and a shared garden and pool. Ask about your dates.",
+  "imageAlt": "Side view of a Corner Villa and its balconies from the garden"
+},
   "affordableVillaRental": {
   "title": "Kemer Villa Rental on a Budget",
   "excerpt": "Looking for a villa in Kemer on a budget? Compare costs for up to six guests, see what’s included and ask Minta Hills for a quote for your dates.",
@@ -1416,6 +1426,8 @@
 "15": "Short stay and weekend villa rental in Kemer",
 "16": "Summer villa rental in Kemer",
 "17": "Affordable villa rental in Kemer",
+"18": "Honeymoon villa in Kemer",
+"19": "Kemer villa reviews and comparisons",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2367,6 +2379,142 @@
     "noScript": "Enable JavaScript to use the calculator, or contact our team using the links below.",
     "contactAction": "Contact Minta Hills",
     "calendarAction": "Open reservation calendar"
+  },
+
+  "HoneymoonPlanner": {
+    "datesLabel": "Stay dates",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "dateHelp": "Dates are checked using Türkiye time. The booking calendar lists a minimum stay of 2 nights; confirm the conditions for your dates.",
+    "requiredDate": "Choose check-in and check-out dates to calculate your stay.",
+    "invalidDate": "Choose valid check-in and check-out dates.",
+    "pastDate": "Check-in cannot be before today.",
+    "invalidOrder": "Check-out must be after check-in.",
+    "minimumStay": "You have selected one night. The booking calendar lists a minimum stay of 2 nights.",
+    "suggestedDate": "Suggested check-out: {date}",
+    "useSuggestedDate": "Use suggested check-out",
+    "draftLabel": "Your enquiry draft",
+    "draftPlaceholder": "Select valid check-in and check-out dates.",
+    "editHelp": "You can edit the draft to suit your needs.",
+    "staleDraft": "Your selections have changed. Your edited text is preserved. Generate a new draft or restore your previous selections before copying.",
+    "regenerateAction": "Generate new draft",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the draft into your chosen contact channel yourself.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying was unavailable. Select and copy the text manually (Ctrl/Cmd+C or your phone's copy menu).",
+    "copying": "Copying…",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open the booking calendar",
+    "title": "Plan the first full day of your honeymoon",
+    "description": "Choose your dates, day plan and villa preference for two adults. See ideas for your first full day and prepare an editable enquiry.",
+    "propertyInfo": "The entire villa is for the two of you; the outdoor pool and garden are shared. The property is not beachfront, so arrange your own travel to the coast.",
+    "twoAdults": "2 adults",
+    "poolLabel": "Your pool preference",
+    "poolPreferences": {
+      "shared": "A shared pool suits us",
+      "private": "A private pool is essential"
+    },
+    "privatePoolWarning": "Minta Hills does not have villas with private pools. The outdoor pool and garden are shared. The plan, enquiry draft and calendar link have been hidden. Change your preference if a shared pool works for you, or contact our team.",
+    "dayPlanLabel": "How would you like to spend your first full day?",
+    "villaPreferenceLabel": "What matters most in your villa?",
+    "firstDay": "Your first full day: {date}",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "villaTip": "Villa selection tip",
+    "planNote": "These are self-guided suggestions, not an organised honeymoon package. Check transport arrangements, opening hours and access conditions separately.",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "dayPlans": {
+      "slow": {
+        "label": "A leisurely day",
+        "morning": "Prepare breakfast in your own kitchen and enjoy an unhurried morning on the balcony.",
+        "afternoon": "Swim in the shared outdoor pool during its opening hours or spend time in the garden.",
+        "question": "Could you share the opening hours of the shared pool for our dates?"
+      },
+      "sea": {
+        "label": "Sea and coast",
+        "morning": "Have breakfast at home, then choose a beach and make your travel arrangements.",
+        "afternoon": "Take a leisurely walk on the Kemer coast and plan the journey back in advance.",
+        "question": "Could you tell us about travel options from the property to the beaches?"
+      },
+      "culture": {
+        "label": "Culture and Phaselis",
+        "morning": "After breakfast, check visiting hours, entry arrangements and transport to Phaselis.",
+        "afternoon": "Explore the ancient city independently, then return to relax at your villa.",
+        "question": "What transport options could we consider for an independent visit to Phaselis?"
+      }
+    },
+    "villaPreferences": {
+      "balcony": {
+        "label": "Balcony view",
+        "evening": "Enjoy coffee together on the balcony or spend a quiet evening at home.",
+        "tip": "Ask for current balcony photos and the orientation of the villa; views can vary.",
+        "question": "Could you compare balcony orientations and current view photos of the available villas?"
+      },
+      "corner": {
+        "label": "Corner Villa",
+        "evening": "Have dinner together in your villa and unwind, or explore the shared garden.",
+        "tip": "A Corner Villa has no neighbouring villa on one side. This does not guarantee seclusion from outside views or silence.",
+        "question": "Could you share the available Corner Villa options, their location and balcony photos?"
+      },
+      "kitchen": {
+        "label": "Our own kitchen",
+        "evening": "Shop together and prepare dinner in your own kitchen.",
+        "tip": "Confirm in advance that the kitchen equipment you need is available.",
+        "question": "Could you describe the kitchen equipment and availability of any additional items we may need?"
+      }
+    },
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Our honeymoon dates are check-in {checkIn} and check-out {checkOut}.",
+      "duration": "Our stay: {duration}.",
+      "guests": "We would like to rent the entire villa for two adults.",
+      "pool": "We understand that the outdoor pool and garden are shared.",
+      "request": "Could you share available villa categories for these dates, the total price including all compulsory charges, the currency and booking conditions?",
+      "thanks": "Thank you."
+    },
+    "disclaimer": "This tool does not check live prices or availability, send messages or make reservations. It does not guarantee decorations, special services or discounts. Details are not passed to the calendar automatically. Confirm conditions with the property.",
+    "noScript": "Enable JavaScript to create your honeymoon plan, or contact the team using the links below."
+  },
+
+  "VillaReviewComparisonCalculator": {
+    "title": "Compare villa guest ratings",
+    "description": "Enter the actual guest rating, rating scale and number of reviews for two accommodation options. Convert the ratings to the same scale before assessing them.",
+    "optionA": "Option A",
+    "optionB": "Option B",
+    "ratingScale": "Rating scale",
+    "chooseScale": "Choose a scale",
+    "scaleFive": "Out of 5",
+    "scaleTen": "Out of 10",
+    "rating": "Guest rating",
+    "reviewCount": "Number of reviews",
+    "ratingHelp": "Enter a rating between 0 and the maximum of the selected scale. Use a decimal point or comma.",
+    "reviewsHelp": "Enter a whole number of at least 1, without thousands separators.",
+    "requirementsLabel": "Essential features for your stay",
+    "privatePool": "A private pool is essential",
+    "beachfront": "A beachfront location is essential",
+    "mismatchTitle": "Minta Hills does not meet these requirements",
+    "privatePoolWarning": "The outdoor pool at Minta Hills is shared by eight villas; there is no pool for the exclusive use of one villa.",
+    "beachfrontWarning": "Minta Hills is not beachfront. Plan how you will get to the beach separately.",
+    "otherVillasHelp": "Confirm these features directly with any other property you are considering.",
+    "invalidForm": "Please check the highlighted fields.",
+    "compareAction": "Compare ratings",
+    "resetAction": "Reset",
+    "changed": "Your inputs have changed. Compare again to see the result.",
+    "resultsTitle": "Comparison results",
+    "normalizedRating": "Converted rating out of 10",
+    "scoreResult": "{score} / 10",
+    "resultsHelp": "A rating out of 5 is doubled; a rating out of 10 stays unchanged. Long decimals may be rounded for display. Review counts remain separate and averages are not combined. Even on the same scale, guest groups and assessment criteria can differ.",
+    "disclaimer": "This tool calculates only from your entries. It does not retrieve live ratings, save or transmit results, or select a winner. Review current guest comments, conditions and the total price before booking.",
+    "noScript": "Enable JavaScript to use the comparison tool. The article, table, review sources and links below remain accessible.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open the reservation calendar",
+    "errors": {
+      "required": "Complete this field.",
+      "invalidRating": "Enter a valid number using a decimal point or comma.",
+      "ratingRange": "Enter a rating between 0 and the maximum of the selected scale.",
+      "invalidReviews": "Enter a valid whole number of at least 1."
+    }
   }
 
 }

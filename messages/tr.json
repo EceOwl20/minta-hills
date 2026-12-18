@@ -936,6 +936,16 @@
 },
 
 "BlogPosts": {
+  "villaReviewsComparison": {
+  "title": "Kemer Villa Yorumları ve Kiralık Villa Karşılaştırması",
+  "excerpt": "Kemer’de villa kiralayanların yorumlarını okuyun. Minta Hills’te üç villa tipini, balkon manzarasını, ortak havuzu ve teklif koşullarını karşılaştırın.",
+  "imageAlt": "Minta Hills’te sekiz villanın ortak havuza göre konumu"
+},
+  "honeymoonVilla": {
+  "title": "Kemer Villa Tatili | İki Kişilik Balayı Villası",
+  "excerpt": "Kemer’de balayı için villanın tamamını iki kişi kiralayın. Minta Hills’te balkonları, ortak havuzu ve bahçeyi inceleyin. Tarihleriniz için teklif alın.",
+  "imageAlt": "Köşe Villa’nın bahçeye bakan yan cephesi ve balkonları"
+},
   "affordableVillaRental": {
   "title": "Kemer Villa Tatili | Uygun Fiyatlı Villa Kiralama",
   "excerpt": "Kemer’de bütçenize uygun kiralık villa arayın. Minta Hills’te altı kişiye kadar konaklama için teklif alın, ulaşım ve yemek dahil toplam gideri karşılaştırın.",
@@ -1416,6 +1426,8 @@
 "15": "Kemer günlük kiralık villa ve hafta sonu konaklaması",
 "16": "Kemer yazlık villa kiralama",
 "17": "Kemer uygun fiyatlı villa kiralama",
+"18": "Kemer balayı villası",
+"19": "Kemer villa yorumları ve karşılaştırma",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -2366,6 +2378,141 @@
     "noScript": "Hesaplayıcıyı kullanmak için JavaScript’i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın.",
     "contactAction": "Minta Hills ile iletişime geç",
     "calendarAction": "Rezervasyon takvimini aç"
+  },
+
+  "HoneymoonPlanner": {
+    "datesLabel": "Konaklama tarihleri",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "dateHelp": "Tarihler Türkiye saatine göre değerlendirilir. Rezervasyon takviminde belirtilen minimum süre 2 gecedir; tarihinize özel koşulları teyit edin.",
+    "requiredDate": "Gece sayısını hesaplamak için giriş ve çıkış tarihlerini seçin.",
+    "invalidDate": "Geçerli giriş ve çıkış tarihleri seçin.",
+    "pastDate": "Giriş tarihi bugünden önce olamaz.",
+    "invalidOrder": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+    "minimumStay": "Seçtiğiniz aralık 1 gece. Rezervasyon takviminde gösterilen minimum süre 2 gecedir.",
+    "suggestedDate": "Önerilen çıkış: {date}",
+    "useSuggestedDate": "Önerilen çıkışı seç",
+    "draftLabel": "Teklif mesajı taslağınız",
+    "draftPlaceholder": "Geçerli giriş ve çıkış tarihlerini seçin.",
+    "editHelp": "Taslağı kendi ihtiyaçlarınıza göre düzenleyebilirsiniz.",
+    "staleDraft": "Seçimleriniz değişti. Düzenlediğiniz mesaj korunuyor. Kopyalamak için yeni taslak oluşturun veya eski seçimlerinize dönün.",
+    "regenerateAction": "Yeni taslak oluştur",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Taslağı seçtiğiniz iletişim kanalına kendiniz yapıştırın.",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Metni elle seçip kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "copying": "Kopyalanıyor…",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "title": "Balayınızın ilk tam gününü planlayın",
+    "description": "İki yetişkin için tarihlerinizi, gün planınızı ve villa tercihlerinizi seçin. İlk tam gününüzü görün ve düzenlenebilir bir teklif mesajı hazırlayın.",
+    "propertyInfo": "Villanın tamamı iki kişiye ayrılır; açık havuz ve bahçe ortak kullanımlıdır. Tesis denize sıfır değildir, plaj ulaşımını ayrıca planlayın.",
+    "twoAdults": "2 yetişkin",
+    "poolLabel": "Havuz tercihiniz",
+    "poolPreferences": {
+      "shared": "Ortak havuz bizim için uygun",
+      "private": "Özel havuz şart"
+    },
+    "privatePoolWarning": "Minta Hills’te özel havuzlu villa bulunmaz. Açık havuz ve bahçe ortak kullanımlıdır. Bu nedenle plan, teklif taslağı ve takvim bağlantısı gizlendi. Ortak havuz sizin için uygunsa tercihinizi değiştirebilir veya ekibe danışabilirsiniz.",
+    "dayPlanLabel": "İlk tam gününüz nasıl geçsin?",
+    "villaPreferenceLabel": "Villada önceliğiniz nedir?",
+    "firstDay": "İlk tam gün: {date}",
+    "morning": "Sabah",
+    "afternoon": "Öğleden sonra",
+    "evening": "Akşam",
+    "villaTip": "Villa seçimi için ipucu",
+    "planNote": "Bunlar kendi başınıza uygulayabileceğiniz önerilerdir; tesis tarafından düzenlenen bir balayı paketi değildir. Ulaşımı, ziyaret saatlerini ve koşulları ayrıca kontrol edin.",
+    "nights": "{count} gece",
+    "dayPlans": {
+      "slow": {
+        "label": "Sakin bir gün",
+        "morning": "Acele etmeden kendi mutfağınızda kahvaltı hazırlayın ve balkonda oturun.",
+        "afternoon": "Kullanım saatleri uygunsa ortak açık havuzda yüzün veya bahçede vakit geçirin.",
+        "question": "Tarihlerimizde ortak havuzun kullanım saatlerini paylaşabilir misiniz?"
+      },
+      "sea": {
+        "label": "Deniz ve kıyı",
+        "morning": "Evde kahvaltı yaptıktan sonra gitmek istediğiniz plajı ve ulaşımı belirleyin.",
+        "afternoon": "Kemer kıyısında kendi temponuzda yürüyün ve dönüş yolunu önceden planlayın.",
+        "question": "Tesisten plajlara ulaşım seçenekleri hakkında bilgi verebilir misiniz?"
+      },
+      "culture": {
+        "label": "Kültür ve Phaselis",
+        "morning": "Kahvaltıdan sonra Phaselis için ziyaret saatlerini, giriş koşullarını ve ulaşımı kontrol edin.",
+        "afternoon": "Kendi planınızla antik kenti keşfedin; dönüşte villanızda dinlenin.",
+        "question": "Phaselis’e kendi başımıza ulaşım için hangi seçenekleri değerlendirebiliriz?"
+      }
+    },
+    "villaPreferences": {
+      "balcony": {
+        "label": "Balkon manzarası",
+        "evening": "Balkonda birlikte kahve içmek veya evde sakin bir akşam geçirmek için zaman ayırın.",
+        "tip": "Seçtiğiniz villanın güncel balkon fotoğraflarını ve yönünü isteyin; manzara kategoriden kategoriye değişebilir.",
+        "question": "Müsait villaların balkon yönlerini ve güncel manzara fotoğraflarını karşılaştırabilir misiniz?"
+      },
+      "corner": {
+        "label": "Köşe Villa",
+        "evening": "Villanızda birlikte yemek yiyip gününüzü değerlendirin; bahçeyi ortak kullanım koşullarına göre keşfedin.",
+        "tip": "Köşe Villa’nın bir yanında komşu villa yoktur. Bu özellik dışarıdan görünmeme veya sessizlik garantisi değildir.",
+        "question": "Müsait Köşe Villa seçeneklerini, konumunu ve balkon fotoğraflarını paylaşabilir misiniz?"
+      },
+      "kitchen": {
+        "label": "Kendi mutfağımız",
+        "evening": "Birlikte alışveriş yapıp kendi mutfağınızda akşam yemeği hazırlayın.",
+        "tip": "Kullanmak istediğiniz mutfak ekipmanının mevcut olduğunu önceden teyit edin.",
+        "question": "Mutfak ekipmanlarını ve ihtiyaç duyabileceğimiz ek donanımların durumunu açıklayabilir misiniz?"
+      }
+    },
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "dates": "Balayı tatilimiz için giriş: {checkIn}. Çıkış: {checkOut}.",
+      "duration": "Konaklama süremiz: {duration}.",
+      "guests": "İki yetişkin olarak villanın tamamında konaklamak istiyoruz.",
+      "pool": "Açık havuzun ve bahçenin ortak kullanıldığını biliyoruz.",
+      "request": "Bu tarihlerde müsait villa kategorilerini, tüm zorunlu ücretler dahil toplam fiyatı, para birimini ve rezervasyon koşullarını paylaşabilir misiniz?",
+      "thanks": "Teşekkür ederiz."
+    },
+    "disclaimer": "Bu araç fiyat, müsaitlik veya rezervasyon sorgulamaz, mesaj göndermez ve villa ayırmaz. Süsleme, özel hizmet veya indirim garantisi vermez. Bilgileri takvime otomatik aktarmaz; güncel koşulları tesisle teyit edin.",
+    "noScript": "Balayı planını oluşturmak için JavaScript’i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın."
+  },
+  "VillaReviewComparisonCalculator": {
+    "title": "Villa misafir puanlarını karşılaştırın",
+    "description": "İki farklı konaklama seçeneğinin gerçek misafir puanını, puan ölçeğini ve yorum adedini girin. Puanları aynı ölçeğe dönüştürerek değerlendirin.",
+    "optionA": "Seçenek A",
+    "optionB": "Seçenek B",
+    "ratingScale": "Puan ölçeği",
+    "chooseScale": "Ölçek seçin",
+    "scaleFive": "5 üzerinden",
+    "scaleTen": "10 üzerinden",
+    "rating": "Misafir puanı",
+    "reviewCount": "Yorum adedi",
+    "ratingHelp": "Puan 0 ile seçtiğiniz üst sınır arasında olmalıdır. Ondalık değerlerde virgül veya nokta kullanabilirsiniz.",
+    "reviewsHelp": "Yorum adedini en az 1 olacak şekilde, binlik ayırıcı kullanmadan tam sayı olarak girin.",
+    "requirementsLabel": "Konaklamanız için vazgeçilmez olan özellikler",
+    "privatePool": "Özel havuz şart",
+    "beachfront": "Denize sıfır konum şart",
+    "mismatchTitle": "Minta Hills bu beklentilerinizi karşılamıyor",
+    "privatePoolWarning": "Minta Hills’te açık havuz sekiz villanın ortak kullanımındadır; villaya özel havuz bulunmaz.",
+    "beachfrontWarning": "Minta Hills denize sıfır değildir. Plaja ulaşımı ayrıca planlayın.",
+    "otherVillasHelp": "Diğer konaklama seçeneklerinde bu özelliklerin bulunduğunu ilgili tesisten doğrulayın.",
+    "invalidForm": "Lütfen işaretlenen alanları kontrol edin.",
+    "compareAction": "Puanları karşılaştır",
+    "resetAction": "Sıfırla",
+    "changed": "Girdiler değişti. Sonucu görmek için yeniden karşılaştırın.",
+    "resultsTitle": "Karşılaştırma sonucu",
+    "normalizedRating": "10 üzerinden dönüştürülmüş puan",
+    "scoreResult": "{score} / 10",
+    "resultsHelp": "5 üzerinden girilen puan ikiyle çarpılır; 10 üzerinden girilen puan değişmez. Çok uzun ondalık değerler görüntülemede yuvarlanabilir. Yorum adetleri ayrı tutulur, ortalamalar birleştirilmez. Puan ölçeği aynı olsa bile konuk grupları ve değerlendirme ölçütleri farklı olabilir.",
+    "disclaimer": "Bu araç yalnızca sizin girdiğiniz değerleri hesaplar; canlı puan çekmez, sonuçları kaydetmez veya göndermez ve kazanan belirlemez. Konaklama kararınız için güncel yorumları, koşulları ve toplam fiyatı inceleyin.",
+    "noScript": "Karşılaştırma aracını kullanmak için JavaScript’i etkinleştirin. Yazı, tablo, yorum kaynakları ve aşağıdaki bağlantılar erişilebilir durumdadır.",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "errors": {
+      "required": "Bu alanı doldurun.",
+      "invalidRating": "Virgül veya nokta ile geçerli bir sayı girin.",
+      "ratingRange": "Puan 0 ile seçtiğiniz ölçeğin üst sınırı arasında olmalıdır.",
+      "invalidReviews": "En az 1 olan geçerli bir tam sayı girin."
+    }
   }
 
 }

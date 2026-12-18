@@ -35,6 +35,8 @@ import { commercialFifteenDayVillaRental } from "@/data/commercialFifteenDayVill
 import { commercialShortStayVillaRental } from "@/data/commercialShortStayVillaRental";
 import { commercialSummerVillaRental } from "@/data/commercialSummerVillaRental";
 import { commercialAffordableVillaRental } from "@/data/commercialAffordableVillaRental";
+import { commercialHoneymoonVilla } from "@/data/commercialHoneymoonVilla";
+import { commercialVillaReviewsComparison } from "@/data/commercialVillaReviewsComparison";
 
 /* --------------------------------------------------
    Shared content types
@@ -60,7 +62,9 @@ export type CommercialBlogWidget =
   | "villaScopeSelector"
   | "fifteenDayVillaEnquiryBuilder"
   | "shortStayVillaEnquiryBuilder"
-  | "affordableVillaBudgetCalculator";
+  | "affordableVillaBudgetCalculator"
+  | "honeymoonPlanner"
+  | "villaReviewComparisonCalculator";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -89,9 +93,15 @@ export type CommercialBlogConfig = {
 
   useContact: boolean;
 
+  contactAction?: "primary" | "closing";
+
   useIntroSegments?: boolean;
 
   widgetsAfterFirstTable?: readonly CommercialBlogWidget[];
+
+  widgetsAfterSection?: Readonly<
+    Partial<Record<string, readonly CommercialBlogWidget[]>>
+  >;
 
   sectionAnchors?: CommercialSectionAnchors;
 
@@ -99,7 +109,6 @@ export type CommercialBlogConfig = {
 
   showInVillaGuides?: boolean;
 };
-
 /* --------------------------------------------------
    Commercial blog registry
 -------------------------------------------------- */
@@ -108,6 +117,145 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [19] Villa Reviews and Comparison
+villaReviewsComparison: {
+  content: commercialVillaReviewsComparison,
+  faqId: "villa-reviews-comparison-blog-faq-heading",
+  useContact: true,
+  contactAction: "closing",
+  useClosingFallback: false,
+
+  widgetsAfterSection: {
+    ratings: [
+      "villaReviewComparisonCalculator",
+    ],
+  },
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        reviews: "Kemer’de villa kiralayanların yorumları size ne anlatır?",
+        experience: "Minta Hills’te konaklayan misafirlerin deneyimleri",
+        ratings: "Kemer’in en güzel villaları arasından nasıl seçim yapılır?",
+        concerns: "Kemer’de villa kiralama şikâyetlerini nasıl değerlendirmeli?",
+        tour: "Kemer villa turu yaparken fotoğraflarda nereye bakmalı?",
+        family: "Ailelerin villa yorumlarında aradığı oda ve yatak düzeni",
+        pool: "Ortak havuz ve bahçe hakkındaki yorumları mevsimine göre okuyun",
+        compare: "Kemer’de kiralık villa karşılaştırması yaparken hangi farklara bakmalı?",
+        prices: "İki villanın fiyatı ve konaklama koşulları nasıl karşılaştırılır?",
+        booking: "Minta Hills’ten karşılaştırılabilir bir teklif nasıl istenir?",
+      },
+
+      en: {
+        reviews: "Where can you find guest reviews of villas in Kemer?",
+        ratings: "How do you make sense of villa guest ratings in Kemer?",
+        experience: "What have guests said about staying at Minta Hills?",
+        concerns: "What if two guests describe completely different stays?",
+        tour: "A photo tour of Minta Hills, from the kitchen to the balcony",
+        family: "How to compare family villas in Kemer",
+        pool: "What can pool reviews tell you about different seasons?",
+        compare: "Corner, Standard or Promo Villa at Minta Hills?",
+        prices: "Comparing villa rental offers for the same week in Kemer",
+        booking: "What to ask Minta Hills before booking",
+      },
+
+      de: {
+        reviews: "Wo finde ich aussagekräftige Gästebewertungen für Villen in Kemer?",
+        experience: "Erfahrungen mit der Villenmiete in Kemer am Beispiel von Minta Hills",
+        ratings: "Was verraten gute Bewertungen für Mietvillen in Kemer?",
+        concerns: "Wie gehen Sie mit widersprüchlichen Bewertungen um?",
+        tour: "Ein Rundgang durch die Villa anhand von Fotos",
+        family: "Wie gut passt der Grundriss zu Ihrer Familie?",
+        pool: "Wie aussagekräftig sind Poolbewertungen aus einer anderen Jahreszeit?",
+        compare: "Mietvillen in Kemer im Vergleich – welche Lage passt zu Ihnen?",
+        prices: "So können Sie Mietvillen in Kemer vergleichen, wenn die Reisedaten feststehen",
+        booking: "So fragen Sie bei Minta Hills nach einem konkreten Angebot",
+      },
+
+      ru: {
+        reviews: "Где искать отзывы гостей о виллах в Кемере и что в них проверять",
+        experience: "Что пишут о Minta Hills туристы, которые здесь жили",
+        ratings: "Что показывает рейтинг вилл в Кемере",
+        concerns: "Как разобраться в противоречивых отзывах об аренде виллы",
+        tour: "Фототур по Minta Hills глазами будущего гостя",
+        family: "Как сравнить виллы в Кемере перед поездкой с большой семьёй",
+        pool: "Отзывы о бассейне и отдых в разные сезоны",
+        compare: "Какую виллу Minta Hills выбрать — угловую, стандартную или «Промо»?",
+        prices: "Как сравнить предложения по аренде на одни и те же даты",
+        booking: "Как запросить расчёт в Minta Hills и уточнить детали из отзывов",
+      },
+    },
+  },
+},
+
+  // [18] Honeymoon Villa
+honeymoonVilla: {
+  content: commercialHoneymoonVilla,
+  faqId: "honeymoon-villa-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "honeymoonPlanner",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        honeymoon: "Kemer’de bir balayı villasından ne bekliyorsunuz?",
+        two: "İki kişilik balayı için üç yatak odalı villa nasıl kullanılır?",
+        newlyweds: "Yeni evliler için ilk akşamı kolaylaştıran ayrıntılar",
+        privacy: "Balayında mahremiyet, bahçe ve havuz kullanımı",
+        choice: "Kemer’de balayı villaları arasında nasıl seçim yapabilirsiniz?",
+        romance: "Romantik bir balayı için evde geçireceğiniz bir akşam",
+        trips: "Kemer’de balayında birlikte nereye gidilir?",
+        plan: "Balayında üç tam günü nasıl değerlendirebilirsiniz?",
+        rental: "Kemer’de balayı villası kiralarken fiyatı nelerle birlikte değerlendirmeli?",
+        booking: "Minta Hills’te balayı villası rezervasyonu nasıl yapılır?",
+      },
+
+      en: {
+        honeymoon: "What would you love to wake up to on your honeymoon?",
+        two: "A whole villa for two people",
+        newlyweds: "Your first evening in Kemer as newlyweds",
+        privacy: "How much privacy will you have at Minta Hills?",
+        choice: "Which villa would suit your honeymoon?",
+        romance: "What makes a honeymoon feel like yours?",
+        trips: "Days out together on the Kemer coast",
+        plan: "How many days would you like in Kemer?",
+        rental: "How to compare honeymoon villa rentals in Kemer",
+        booking: "Booking your villa for two at Minta Hills",
+      },
+
+      de: {
+        honeymoon: "Wie stellen Sie sich Ihre Hochzeitsreise in einer Villa in Kemer vor?",
+        newlyweds: "Ihr erster Abend als frisch verheiratetes Paar in Kemer",
+        two: "Warum eine ganze Villa für Flitterwochen zu zweit in Kemer?",
+        privacy: "Wie viel Privatsphäre haben Sie im Haus, im Garten und am Pool?",
+        choice: "Welche der drei Villen würden Sie für Ihre Flitterwochen wählen?",
+        romance: "Ein Abend für Sie beide und eine Idee für den ersten Hochzeitstag",
+        trips: "Vom Orangenhain an die Küste von Kemer",
+        plan: "Wie viel möchten Sie in den Flitterwochen unternehmen?",
+        rental: "Eine Flitterwochenvilla in Kemer mieten und die Angebote vergleichen",
+        booking: "So fragen Sie Ihre Villa für die Hochzeitsreise an",
+      },
+
+      ru: {
+        honeymoon: "Какой вы представляете себе виллу для свадебного путешествия в Кемере?",
+        newlyweds: "Первые сутки на вилле для молодожёнов в Кемере",
+        two: "Зачем выбирать целую виллу на двоих для медового месяца в Кемере",
+        privacy: "Насколько уединённым будет отдых в Minta Hills?",
+        choice: "Как выбрать виллу по виду с балкона",
+        romance: "Свидание дома и ещё несколько идей для двоих",
+        trips: "Куда поехать вдвоём из Арсланбуджака",
+        plan: "Как провести медовый месяц на вилле в Кемере в разное время года",
+        rental: "Аренда виллы для молодожёнов в Кемере и расходы на двоих",
+        booking: "Как снять виллу молодожёнам в Кемере",
+      },
+    },
+  },
+},
 
   // [17] Affordable Villa Rental
 affordableVillaRental: {

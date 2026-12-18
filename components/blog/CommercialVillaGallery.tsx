@@ -159,18 +159,20 @@ export default function CommercialVillaGallery({
                 src={photo.src}
                 alt={tCaptions(photo.captionKey)}
                 fill
-              loading={
-  (postId === "weeklyVillaRental" ||
-    postId === "monthlyVillaRental" ||
-    postId === "entireVillaRental" ||
-    postId === "fifteenDayVillaRental" ||
-    postId === "shortStayVillaRental" ||
-    postId === "summerVillaRental" ||
-    postId === "affordableVillaRental") &&
-  index === 0
-    ? "eager"
-    : "lazy"
-}
+                loading={
+                  (postId === "weeklyVillaRental" ||
+                    postId === "monthlyVillaRental" ||
+                    postId === "entireVillaRental" ||
+                    postId === "fifteenDayVillaRental" ||
+                    postId === "shortStayVillaRental" ||
+                    postId === "summerVillaRental" ||
+                    postId === "affordableVillaRental" ||
+                    postId === "honeymoonVilla" ||
+                    postId === "villaReviewsComparison") &&
+                  index === 0
+                    ? "eager"
+                    : "lazy"
+                }
                 sizes="(max-width: 1023px) calc(100vw - 40px), 42vw"
                 className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />

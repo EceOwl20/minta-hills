@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
-import {
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
@@ -11,7 +8,9 @@ import { routing } from "@/i18n/routing";
 import ArticleHeader from "@/components/blog/ArticleHeader";
 import ArticleCover from "@/components/blog/ArticleCover";
 import ArticleContent from "@/components/blog/ArticleContent";
-import CommercialBlogContent from "@/components/blog/CommercialBlogContent";
+import CommercialBlogContent, {
+  CommercialReviewActions,
+} from "@/components/blog/CommercialBlogContent";
 import CommercialVillaGallery from "@/components/blog/CommercialVillaGallery";
 import JsonLd from "@/components/common/JsonLd";
 import ReviewCTA from "@/components/sections/ReviewCTA";
@@ -32,7 +31,6 @@ import {
   buildBlogArticleJsonLd,
 } from "@/lib/blogSeo";
 import CommercialArticleIntro from "@/components/blog/CommercialArticleIntro";
-
 
 type Props = {
   params: Promise<{
@@ -57,28 +55,20 @@ export function generateStaticParams({
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
-  const config = getBlogPostBySlug(
-    locale,
-    slug
-  );
+  const config = getBlogPostBySlug(locale, slug);
 
   if (!config) {
     notFound();
   }
 
-  const post = await getBlogPostDetail(
-    locale,
-    slug
-  );
+  const post = await getBlogPostDetail(locale, slug);
 
   if (!post) {
     notFound();
@@ -91,9 +81,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function BlogDetailPage({
-  params,
-}: Props) {
+export default async function BlogDetailPage({ params }: Props) {
   const { locale, slug } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
@@ -115,56 +103,59 @@ export default async function BlogDetailPage({
     notFound();
   }
 
-const jsonLd = buildBlogArticleJsonLd({
-  locale,
-  post,
-  homeLabel: t("breadcrumbs.home"),
-  blogLabel: t("breadcrumbs.blog"),
-  faqs: isCommercialBlogPostId(post.id)
-    ? getCommercialBlogContent(post.id, locale).faqs
-    : undefined,
-});
+  const jsonLd = buildBlogArticleJsonLd({
+    locale,
+    post,
+    homeLabel: t("breadcrumbs.home"),
+    blogLabel: t("breadcrumbs.blog"),
+    faqs: isCommercialBlogPostId(post.id)
+      ? getCommercialBlogContent(post.id, locale).faqs
+      : undefined,
+  });
 
   return (
-    <main
-      id="main"
-      className="bg-brand-paper text-brand-dark"
-    >
+    <main id="main" className="bg-brand-paper text-brand-dark">
       <JsonLd data={jsonLd} />
 
       <article>
         {isCommercialBlogPostId(post.id) ? (
           <>
             <CommercialVillaGallery
-  post={post}
-  postId={post.id}
-  locale={locale}
-  intro={
-    <CommercialArticleIntro
-      postId={post.id}
-      locale={locale}
-    />
-  }
-/>
+              post={post}
+              postId={post.id}
+              locale={locale}
+              intro={
+                <>
+                  <CommercialArticleIntro postId={post.id} locale={locale} />
+
+                  {post.id === "villaReviewsComparison" && (
+                    <div className="mt-6">
+                      <CommercialReviewActions
+                        postId={post.id}
+                        locale={locale}
+                      />
+                    </div>
+                  )}
+                </>
+              }
+            />
+
             <CommercialBlogContent
               postId={post.id}
               locale={locale}
+              showReviewActions={post.id !== "villaReviewsComparison"}
             />
           </>
         ) : (
           <>
             <ArticleHeader post={post} />
             <ArticleCover post={post} />
-            <ArticleContent
-              postId={post.id}
-              locale={locale}
-            />
+            <ArticleContent postId={post.id} locale={locale} />
           </>
         )}
       </article>
 
-      <ReviewCTA/>
-
+      <ReviewCTA />
     </main>
   );
 }

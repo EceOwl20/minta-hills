@@ -4,6 +4,8 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "villaReviewsComparison"
+  | "honeymoonVilla"
   | "affordableVillaRental"
   | "summerVillaRental"
   | "shortStayVillaRental"
@@ -34,6 +36,8 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "villaReviewsComparison"
+  | "honeymoonVilla"
   | "affordableVillaRental"
   | "summerVillaRental"
   | "shortStayVillaRental"
@@ -68,6 +72,30 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "villaReviewsComparison",
+  slugs: {
+    tr: "kemer-villa-yorumlari-ve-karsilastirma",
+    en: "kemer-villa-reviews-and-comparisons",
+    de: "villen-in-kemer-bewertungen-und-vergleich",
+    ru: "otzyvy-i-sravnenie-vill-v-kemere",
+  },
+  image: "/images/exteriors/hero-1.jpg",
+  publishedAt: "2026-12-18",
+  status: "published",
+},
+  {
+  id: "honeymoonVilla",
+  slugs: {
+    tr: "kemer-balayi-villasi",
+    en: "honeymoon-villa-in-kemer",
+    de: "villa-fuer-die-flitterwochen-in-kemer",
+    ru: "villa-dlya-medovogo-mesyatsa-v-kemere",
+  },
+  image: "/images/exteriors/new/genel4.jpg",
+  publishedAt: "2026-12-18",
+  status: "published",
+},
   {
   id: "affordableVillaRental",
   slugs: {

@@ -124,6 +124,69 @@ export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory
   export const commercialBlogImageConfig: Partial<
   Record<CommercialBlogPostId, CommercialBlogImageConfig>
 > = {
+
+  villaReviewsComparison: {
+  showcasePhotoIds: [
+    "commercialOverview01",
+    "new-interiors-saloon6",
+  ],
+
+  sectionPhotoIds: {
+    tour: [
+      "new-interiors-kitchen3",
+      "new-interiors-saloon4",
+    ],
+
+    family: [
+      "new-interiors-doublebedroom2",
+      "villaInterior08",
+    ],
+
+    pool: [
+      "new-exteriors-pool",
+      "new-exteriors-poolgarden3",
+    ],
+
+    compare: [
+      "new-exteriors-genel4",
+      "villaExterior03",
+      "villaExterior04",
+    ],
+  },
+},
+
+  honeymoonVilla: {
+  showcasePhotoIds: [
+    "new-exteriors-genel4",
+    "new-exteriors-garden2",
+  ],
+
+  sectionPhotoIds: {
+    two: [
+      "new-interiors-doublebedroom1",
+      "villaInterior08",
+    ],
+
+    newlyweds: [
+      "new-interiors-saloon3",
+    ],
+
+    privacy: [
+      "new-exteriors-poolgarden4",
+      "new-exteriors-garden1",
+    ],
+
+    choice: [
+      "villaExterior03",
+      "villaExterior04",
+    ],
+
+    romance: [
+      "new-interiors-kitchen2",
+      "new-interiors-saloon4",
+    ],
+  },
+},
   affordableVillaRental: {
   showcasePhotoIds: [
     "new-exteriors-poolgarden1",

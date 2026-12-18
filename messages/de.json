@@ -937,6 +937,16 @@
 },
 
 "BlogPosts": {
+  "villaReviewsComparison": {
+  "title": "Villen in Kemer im Vergleich | Gästebewertungen und Erfahrungen",
+  "excerpt": "Lesen Sie Gästebewertungen zu Minta Hills in Kemer. Vergleichen Sie drei Villentypen, den Blick vom Balkon und die Kosten für Ihren Familienurlaub.",
+  "imageAlt": "Lage der acht Villen von Minta Hills am Gemeinschaftspool"
+},
+  "honeymoonVilla": {
+  "title": "Villa für die Flitterwochen in Kemer mieten",
+  "excerpt": "Verbringen Sie Ihre Hochzeitsreise zu zweit in einer Villa in Kemer. Das Haus haben Sie für sich, Garten und Pool teilen Sie. Jetzt Angebot anfragen.",
+  "imageAlt": "Seitenansicht der Eckvilla mit Balkonen vom Garten aus"
+},
   "affordableVillaRental": {
   "title": "Günstige Villa in Kemer mieten | Minta Hills",
   "excerpt": "Planen Sie Ihren Urlaub in Kemer für bis zu sechs Gäste. Vergleichen Sie die Kosten für Villa, Essen und Fahrten und fragen Sie ein Angebot an.",
@@ -1416,6 +1426,8 @@
 "15": "Villenmiete für einen Kurzurlaub oder ein Wochenende in Kemer",
 "16": "Sommervilla in Kemer mieten",
 "17": "Günstige Villa in Kemer mieten",
+"18": "Villa für die Flitterwochen in Kemer",
+"19": "Villenbewertungen und Vergleich in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2368,6 +2380,142 @@
     "noScript": "Aktivieren Sie JavaScript für den Rechner oder kontaktieren Sie unser Team über die untenstehenden Links.",
     "contactAction": "Minta Hills kontaktieren",
     "calendarAction": "Buchungskalender öffnen"
+  },
+
+  "HoneymoonPlanner": {
+    "datesLabel": "Reisedaten",
+    "checkIn": "Anreise",
+    "checkOut": "Abreise",
+    "dateHelp": "Die Daten werden nach türkischer Ortszeit geprüft. Der Buchungskalender zeigt einen Mindestaufenthalt von 2 Nächten an. Bitte bestätigen Sie die Bedingungen für Ihre Daten.",
+    "requiredDate": "Wählen Sie An- und Abreise, um die Aufenthaltsdauer zu berechnen.",
+    "invalidDate": "Wählen Sie gültige An- und Abreisedaten.",
+    "pastDate": "Die Anreise darf nicht vor heute liegen.",
+    "invalidOrder": "Die Abreise muss nach der Anreise liegen.",
+    "minimumStay": "Sie haben eine Nacht gewählt. Im Buchungskalender werden mindestens 2 Nächte angegeben.",
+    "suggestedDate": "Vorgeschlagene Abreise: {date}",
+    "useSuggestedDate": "Vorgeschlagene Abreise übernehmen",
+    "draftLabel": "Entwurf Ihrer Anfrage",
+    "draftPlaceholder": "Wählen Sie gültige Anreise- und Abreisedaten.",
+    "editHelp": "Sie können den Entwurf Ihren Wünschen anpassen.",
+    "staleDraft": "Ihre Auswahl wurde geändert. Der bearbeitete Text bleibt erhalten. Erstellen Sie einen neuen Entwurf oder stellen Sie die frühere Auswahl wieder her, bevor Sie kopieren.",
+    "regenerateAction": "Neuen Entwurf erstellen",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie den Entwurf selbst in den gewählten Kontaktkanal ein.",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Markieren und kopieren Sie den Text manuell (Strg/Cmd+C oder Kopiermenü Ihres Telefons).",
+    "copying": "Wird kopiert…",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "title": "Planen Sie den ersten vollen Tag Ihrer Hochzeitsreise",
+    "description": "Wählen Sie Reisedaten, Tagesplan und Villenwunsch für zwei Erwachsene. Erhalten Sie Ideen für den ersten vollen Tag und einen bearbeitbaren Anfrageentwurf.",
+    "propertyInfo": "Die gesamte Villa steht Ihnen zu zweit zur Verfügung; Außenpool und Garten werden gemeinsam genutzt. Die Anlage liegt nicht direkt am Meer. Planen Sie die Fahrt zum Strand separat.",
+    "twoAdults": "2 Erwachsene",
+    "poolLabel": "Ihr Poolwunsch",
+    "poolPreferences": {
+      "shared": "Ein Gemeinschaftspool passt für uns",
+      "private": "Ein privater Pool ist unverzichtbar"
+    },
+    "privatePoolWarning": "Bei Minta Hills gibt es keine Villen mit privatem Pool. Außenpool und Garten werden gemeinsam genutzt. Tagesplan, Anfrageentwurf und Kalenderlink sind deshalb ausgeblendet. Ändern Sie Ihren Wunsch, wenn der Gemeinschaftspool passt, oder kontaktieren Sie unser Team.",
+    "dayPlanLabel": "Wie möchten Sie Ihren ersten vollen Tag verbringen?",
+    "villaPreferenceLabel": "Was ist Ihnen in der Villa besonders wichtig?",
+    "firstDay": "Ihr erster voller Tag: {date}",
+    "morning": "Vormittag",
+    "afternoon": "Nachmittag",
+    "evening": "Abend",
+    "villaTip": "Tipp zur Villenauswahl",
+    "planNote": "Dies sind Vorschläge für Ihre individuelle Tagesgestaltung, kein organisiertes Flitterwochenpaket. Prüfen Sie Anfahrt, Öffnungszeiten und Zutrittsbedingungen separat.",
+    "nights": "{count, plural, one {# Nacht} other {# Nächte}}",
+    "dayPlans": {
+      "slow": {
+        "label": "Ein entspannter Tag",
+        "morning": "Bereiten Sie in Ihrer eigenen Küche ein Frühstück zu und genießen Sie den Morgen ohne Eile auf dem Balkon.",
+        "afternoon": "Schwimmen Sie während der Öffnungszeiten im gemeinsamen Außenpool oder verbringen Sie Zeit im Garten.",
+        "question": "Könnten Sie uns die Öffnungszeiten des Gemeinschaftspools für unsere Reisedaten mitteilen?"
+      },
+      "sea": {
+        "label": "Meer und Küste",
+        "morning": "Frühstücken Sie zu Hause, wählen Sie einen Strand und planen Sie die Anfahrt.",
+        "afternoon": "Spazieren Sie in Ihrem Tempo an der Küste von Kemer und planen Sie rechtzeitig die Rückfahrt.",
+        "question": "Welche Möglichkeiten gibt es, von der Anlage zu den Stränden zu gelangen?"
+      },
+      "culture": {
+        "label": "Kultur und Phaselis",
+        "morning": "Prüfen Sie nach dem Frühstück die Besuchszeiten, Einlassbedingungen und die Anfahrt nach Phaselis.",
+        "afternoon": "Erkunden Sie die antike Stadt auf eigene Faust und entspannen Sie anschließend in Ihrer Villa.",
+        "question": "Welche Verkehrsmittel kommen für einen individuellen Besuch von Phaselis infrage?"
+      }
+    },
+    "villaPreferences": {
+      "balcony": {
+        "label": "Balkonaussicht",
+        "evening": "Genießen Sie gemeinsam einen Kaffee auf dem Balkon oder einen ruhigen Abend in der Villa.",
+        "tip": "Bitten Sie um aktuelle Balkonfotos und Informationen zur Ausrichtung der Villa; die Aussicht kann variieren.",
+        "question": "Könnten Sie die Balkonausrichtungen und aktuelle Aussichtsfotos der verfügbaren Villen vergleichen?"
+      },
+      "corner": {
+        "label": "Eckvilla",
+        "evening": "Essen Sie gemeinsam in Ihrer Villa, entspannen Sie oder erkunden Sie den Gemeinschaftsgarten.",
+        "tip": "Auf einer Seite der Eckvilla steht keine Nachbarvilla. Dies garantiert weder Sichtschutz von außen noch Ruhe.",
+        "question": "Könnten Sie uns die verfügbaren Eckvillen, ihre Lage und Balkonfotos zeigen?"
+      },
+      "kitchen": {
+        "label": "Eigene Küche",
+        "evening": "Kaufen Sie gemeinsam ein und bereiten Sie in Ihrer Küche das Abendessen zu.",
+        "tip": "Klären Sie vorab, ob die benötigten Küchenutensilien vorhanden sind.",
+        "question": "Welche Küchenausstattung ist vorhanden und welche zusätzlichen Utensilien können bereitgestellt werden?"
+      }
+    },
+    "draft": {
+      "greeting": "Guten Tag, liebes Minta Hills Team,",
+      "dates": "Unsere Flitterwochen: Anreise {checkIn}, Abreise {checkOut}.",
+      "duration": "Unsere Aufenthaltsdauer: {duration}.",
+      "guests": "Wir möchten die gesamte Villa für zwei Erwachsene mieten.",
+      "pool": "Uns ist bewusst, dass Außenpool und Garten gemeinsam genutzt werden.",
+      "request": "Könnten Sie uns für diese Daten die verfügbaren Villenkategorien, den Gesamtpreis inklusive aller Pflichtgebühren, die Währung und die Buchungsbedingungen mitteilen?",
+      "thanks": "Vielen Dank."
+    },
+    "disclaimer": "Dieses Tool prüft weder aktuelle Preise noch Verfügbarkeiten, versendet keine Nachrichten und nimmt keine Reservierung vor. Dekoration, besondere Leistungen oder Rabatte werden nicht garantiert. Angaben werden nicht automatisch an den Kalender übertragen. Bestätigen Sie die Bedingungen beim Anbieter.",
+    "noScript": "Aktivieren Sie JavaScript für den Flitterwochenplan oder kontaktieren Sie unser Team über die untenstehenden Links."
+  },
+
+   "VillaReviewComparisonCalculator": {
+    "title": "Gästebewertungen für Villen vergleichen",
+    "description": "Geben Sie die tatsächliche Gästebewertung, die Bewertungsskala und die Anzahl der Bewertungen für zwei Unterkünfte ein. Rechnen Sie die Bewertungen zum Vergleich auf dieselbe Skala um.",
+    "optionA": "Option A",
+    "optionB": "Option B",
+    "ratingScale": "Bewertungsskala",
+    "chooseScale": "Skala auswählen",
+    "scaleFive": "Von 5 Punkten",
+    "scaleTen": "Von 10 Punkten",
+    "rating": "Gästebewertung",
+    "reviewCount": "Anzahl der Bewertungen",
+    "ratingHelp": "Geben Sie eine Bewertung zwischen 0 und dem Höchstwert der gewählten Skala ein. Verwenden Sie ein Dezimalkomma oder einen Dezimalpunkt.",
+    "reviewsHelp": "Geben Sie eine ganze Zahl ab 1 ohne Tausendertrennzeichen ein.",
+    "requirementsLabel": "Unverzichtbare Merkmale für Ihren Aufenthalt",
+    "privatePool": "Ein privater Pool ist unverzichtbar",
+    "beachfront": "Eine direkte Strandlage ist unverzichtbar",
+    "mismatchTitle": "Minta Hills erfüllt diese Anforderungen nicht",
+    "privatePoolWarning": "Den Außenpool von Minta Hills teilen sich acht Villen. Es gibt keinen Pool zur alleinigen Nutzung durch eine Villa.",
+    "beachfrontWarning": "Minta Hills liegt nicht direkt am Strand. Planen Sie die Anfahrt zum Strand gesondert.",
+    "otherVillasHelp": "Klären Sie bei anderen Unterkünften direkt, ob die gewünschten Merkmale vorhanden sind.",
+    "invalidForm": "Bitte prüfen Sie die markierten Felder.",
+    "compareAction": "Bewertungen vergleichen",
+    "resetAction": "Zurücksetzen",
+    "changed": "Ihre Eingaben wurden geändert. Vergleichen Sie erneut, um das Ergebnis zu sehen.",
+    "resultsTitle": "Vergleichsergebnis",
+    "normalizedRating": "Umrechnung auf 10 Punkte",
+    "scoreResult": "{score} / 10",
+    "resultsHelp": "Eine Bewertung auf einer Skala von 0 bis 5 wird mit zwei multipliziert; eine Bewertung auf einer Skala von 0 bis 10 bleibt unverändert. Lange Dezimalzahlen können für die Anzeige gerundet werden. Die Anzahlen bleiben getrennt, Durchschnittswerte werden nicht zusammengefasst. Auch bei gleicher Skala können sich Gästegruppen und Bewertungskriterien unterscheiden.",
+    "disclaimer": "Dieses Werkzeug berechnet nur Ihre Eingaben. Es ruft keine aktuellen Bewertungen ab, speichert oder übermittelt keine Ergebnisse und bestimmt keinen Sieger. Prüfen Sie vor der Buchung aktuelle Gästekommentare, Konditionen und Gesamtpreis.",
+    "noScript": "Aktivieren Sie JavaScript, um das Vergleichswerkzeug zu verwenden. Artikel, Tabelle, Bewertungsquellen und die folgenden Links bleiben zugänglich.",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "errors": {
+      "required": "Füllen Sie dieses Feld aus.",
+      "invalidRating": "Geben Sie eine gültige Zahl mit Dezimalkomma oder Dezimalpunkt ein.",
+      "ratingRange": "Geben Sie einen Wert zwischen 0 und dem Höchstwert der gewählten Skala ein.",
+      "invalidReviews": "Geben Sie eine gültige ganze Zahl ab 1 ein."
+    }
   }
 
 }

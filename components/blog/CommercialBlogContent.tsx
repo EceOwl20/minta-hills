@@ -43,6 +43,11 @@ import VillaLocationMap from "@/components/villas/VillaLocationMap";
 import ShortStayVillaEnquiryBuilder from "@/components/blog/ShortStayVillaEnquiryBuilder";
 import SummerVillaEnquiryBuilder from "@/components/blog/SummerVillaEnquiryBuilder";
 import AffordableVillaBudgetCalculator from "@/components/blog/AffordableVillaBudgetCalculator";
+import HoneymoonPlanner from "@/components/blog/HoneymoonPlanner";
+import VillaReviewComparisonCalculator from "@/components/blog/VillaReviewComparisonCalculator";
+import CommercialReviewSourceLink, {
+  type ReviewPlatform,
+} from "@/components/blog/CommercialReviewSourceLink";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -168,6 +173,30 @@ function getBookingPlatformTracking(
       case "www.etstur.com":
         return { eventName: "partner_click", partner: "etstur" };
 
+      default:
+        return undefined;
+    }
+  } catch {
+    return undefined;
+  }
+}
+
+function getReviewSourcePlatform(href: string): ReviewPlatform | undefined {
+  try {
+    const url = new URL(href);
+
+    if (url.protocol !== "https:") return undefined;
+
+    switch (url.hostname) {
+      case "booking.com":
+      case "www.booking.com":
+        return "booking";
+      case "expedia.com":
+      case "www.expedia.com":
+        return "expedia";
+      case "otelpuan.com":
+      case "www.otelpuan.com":
+        return "otelpuan";
       default:
         return undefined;
     }
@@ -402,8 +431,48 @@ function ArticleLink({
   className: string;
   children: ReactNode;
 }) {
-  const { landingGroup, enhancedTracking: supportsPlatformTracking } =
-    getCommercialBlogConfig(postId);
+  const config = getCommercialBlogConfig(postId);
+  const { landingGroup, enhancedTracking: supportsPlatformTracking } = config;
+
+  // Review-source links must not be counted again as booking partner clicks.
+  const reviewPlatform =
+    postId === "villaReviewsComparison" && supportsPlatformTracking
+      ? getReviewSourcePlatform(href)
+      : undefined;
+
+  if (reviewPlatform) {
+    return (
+      <CommercialReviewSourceLink
+        href={href}
+        platform={reviewPlatform}
+        landingGroup={landingGroup}
+        locale={locale}
+        className={className}
+      >
+        {children}
+      </CommercialReviewSourceLink>
+    );
+  }
+
+  // The review article also contains an inline link to the contact page.
+  if (
+    postId === "villaReviewsComparison" &&
+    config.useContact &&
+    href === config.content[locale].closingAction.href
+  ) {
+    return (
+      <CommercialActionLink
+        href={href}
+        eventName={config.eventName}
+        landingGroup={landingGroup}
+        locale={locale}
+        ctaPosition="article_body"
+        className={className}
+      >
+        {children}
+      </CommercialActionLink>
+    );
+  }
 
   const tracking = supportsPlatformTracking
     ? getBookingPlatformTracking(href)
@@ -529,11 +598,90 @@ function renderArticleWidget(
     />
   );
 
+  case "honeymoonPlanner":
+  return (
+    <HoneymoonPlanner
+      locale={locale}
+      landingGroup={landingGroup}
+    />
+  );
+
+    case "villaReviewComparisonCalculator":
+      return (
+        <VillaReviewComparisonCalculator
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
     default: {
       const exhaustive: never = widget;
       return exhaustive;
     }
   }
+}
+
+// Return widgets keyed by the index of the final block in their H2 section.
+// The order of H2 headings can differ by locale.
+function getSectionEndWidgets(
+  blocks: readonly CommercialBlogBlock[],
+  sectionIds: Record<number, string> | undefined,
+  widgetsAfterSection: Readonly<
+    Partial<Record<string, readonly CommercialBlogWidget[]>>
+  > | undefined,
+) {
+  const widgetsByEnd = new Map<number, readonly CommercialBlogWidget[]>();
+  if (!sectionIds || !widgetsAfterSection) return widgetsByEnd;
+
+  let activeSectionId: string | undefined;
+
+  blocks.forEach((block, index) => {
+    if (block.type === "h2") {
+      activeSectionId = sectionIds[index];
+    }
+
+    const isSectionEnd =
+      index === blocks.length - 1 || blocks[index + 1]?.type === "h2";
+
+    if (!isSectionEnd || !activeSectionId) return;
+
+    const widgets = widgetsAfterSection[activeSectionId];
+    if (widgets?.length) widgetsByEnd.set(index, widgets);
+  });
+
+  return widgetsByEnd;
+}
+
+// This server-rendered action group can be passed into the gallery's intro
+// slot when the blog page's hero is wired for review articles.
+export async function CommercialReviewActions({ postId, locale }: Props) {
+  if (postId !== "villaReviewsComparison") return null;
+
+  const content = getCommercialBlogConfig(postId).content[locale];
+  const t = await getTranslations({
+    locale,
+    namespace: "VillaReviewComparisonCalculator",
+  });
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <ArticleLink
+        href={content.primaryAction.href}
+        postId={postId}
+        locale={locale}
+        className={linkClassName}
+      >
+        {content.primaryAction.text}
+        <span aria-hidden="true">↗</span>
+      </ArticleLink>
+      <a
+        href="#calculator"
+        className="inline-flex min-h-[38px] items-center justify-center border border-brand-dark px-3 py-2 text-center text-[12px] font-medium text-brand-dark transition-colors hover:bg-brand-mist focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-dark motion-reduce:transition-none"
+      >
+        {t("compareAction")}
+      </a>
+    </div>
+  );
 }
 
 function CommercialArticle({ postId, locale }: Props) {
@@ -549,6 +697,11 @@ function CommercialArticle({ postId, locale }: Props) {
       : -1;
 
   const sectionIds = getCommercialSectionIds(postId, locale);
+  const sectionEndWidgets = getSectionEndWidgets(
+    content.blocks,
+    sectionIds,
+    config.widgetsAfterSection,
+  );
 
   const fallback = commercialClosingFallbacks[locale];
 
@@ -600,10 +753,18 @@ function CommercialArticle({ postId, locale }: Props) {
 
               {index === widgetAfterIndex &&
                 widgets.map((widget, widgetIndex) => (
-                  <Fragment key={`${widget}-${widgetIndex}`}>
+                  <Fragment key={`table-${widget}-${widgetIndex}`}>
                     {renderArticleWidget(widget, locale, config.landingGroup)}
                   </Fragment>
                 ))}
+
+              {(sectionEndWidgets.get(index) ?? []).map(
+                (widget, widgetIndex) => (
+                  <Fragment key={`section-${widget}-${widgetIndex}`}>
+                    {renderArticleWidget(widget, locale, config.landingGroup)}
+                  </Fragment>
+                ),
+              )}
             </Fragment>
           ))}
         </div>
@@ -668,11 +829,17 @@ export { isCommercialBlogPostId } from "@/data/commercialBlogConfig";
 export default async function CommercialBlogContent({
   postId,
   locale,
-}: Props) {
+  showReviewActions = true,
+}: Props & {
+  showReviewActions?: boolean;
+}) {
   const config = getCommercialBlogConfig(postId);
 
+  const content = config.content[locale];
   const contactHref = config.useContact
-    ? config.content[locale].primaryAction.href
+    ? config.contactAction === "closing"
+      ? content.closingAction.href
+      : content.primaryAction.href
     : undefined;
 
   // Villa map translations
@@ -709,6 +876,12 @@ export default async function CommercialBlogContent({
 
   return (
     <>
+      {showReviewActions && postId === "villaReviewsComparison" && (
+        <div className="mx-auto w-[calc(100%_-_40px)] max-w-[1500px] pt-5 pb-3 md:pt-8">
+          <CommercialReviewActions postId={postId} locale={locale} />
+        </div>
+      )}
+
       <ReservationWidget
         landingGroup={config.landingGroup}
         contactHref={contactHref}

@@ -55,18 +55,22 @@ export default function CommercialArticleIntro({
           : content.intro}
       </span>
 
-      <br />
+      {postId !== "villaReviewsComparison" && (
+        <>
+          <br />
 
-      <CommercialActionLink
-        href={content.primaryAction.href}
-        eventName={config.eventName}
-        landingGroup={config.landingGroup}
-        locale={locale}
-        ctaPosition="primary"
-        className={actionClassName}
-      >
-        {content.primaryAction.text}
-      </CommercialActionLink>
+          <CommercialActionLink
+            href={content.primaryAction.href}
+            eventName={config.eventName}
+            landingGroup={config.landingGroup}
+            locale={locale}
+            ctaPosition="primary"
+            className={actionClassName}
+          >
+            {content.primaryAction.text}
+          </CommercialActionLink>
+        </>
+      )}
     </>
   );
 }
