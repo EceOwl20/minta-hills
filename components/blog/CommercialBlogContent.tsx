@@ -41,7 +41,8 @@ import {
 
 import VillaLocationMap from "@/components/villas/VillaLocationMap";
 import ShortStayVillaEnquiryBuilder from "@/components/blog/ShortStayVillaEnquiryBuilder";
-
+import SummerVillaEnquiryBuilder from "@/components/blog/SummerVillaEnquiryBuilder";
+import AffordableVillaBudgetCalculator from "@/components/blog/AffordableVillaBudgetCalculator";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -508,6 +509,21 @@ function renderArticleWidget(
       case "shortStayVillaEnquiryBuilder":
   return (
     <ShortStayVillaEnquiryBuilder
+      locale={locale}
+      landingGroup={landingGroup}
+    />
+  );
+  case "summerVillaEnquiryBuilder":
+      return (
+        <SummerVillaEnquiryBuilder
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
+      case "affordableVillaBudgetCalculator":
+  return (
+    <AffordableVillaBudgetCalculator
       locale={locale}
       landingGroup={landingGroup}
     />

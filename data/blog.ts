@@ -4,6 +4,8 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "affordableVillaRental"
+  | "summerVillaRental"
   | "shortStayVillaRental"
   | "fifteenDayVillaRental"
   | "entireVillaRental"
@@ -32,6 +34,8 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "affordableVillaRental"
+  | "summerVillaRental"
   | "shortStayVillaRental"
   | "fifteenDayVillaRental"
   | "entireVillaRental"
@@ -64,6 +68,30 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "affordableVillaRental",
+  slugs: {
+    tr: "kemer-uygun-fiyatli-villa-kiralama",
+    en: "affordable-villa-rental-in-kemer",
+    de: "guenstige-villa-in-kemer-mieten",
+    ru: "snyat-nedoroguyu-villu-v-kemere",
+  },
+  image: "/images/exteriors/new/poolgarden2.jpg",
+  publishedAt: "2026-12-18",
+  status: "published",
+},
+  {
+  id: "summerVillaRental",
+  slugs: {
+    tr: "kemer-yazlik-villa-kiralama",
+    en: "summer-villa-rental-in-kemer",
+    de: "sommervilla-in-kemer-mieten",
+    ru: "arenda-villy-letom-v-kemere",
+  },
+  image: "/images/exteriors/new/poolgarden1.jpg",
+  publishedAt: "2026-12-18",
+  status: "published",
+},
   {
   id: "shortStayVillaRental",
   slugs: {

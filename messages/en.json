@@ -937,6 +937,16 @@
 },
 
 "BlogPosts": {
+  "affordableVillaRental": {
+  "title": "Kemer Villa Rental on a Budget",
+  "excerpt": "Looking for a villa in Kemer on a budget? Compare costs for up to six guests, see what’s included and ask Minta Hills for a quote for your dates.",
+  "imageAlt": "Villa balconies and the shared outdoor pool at Minta Hills"
+},
+  "summerVillaRental": {
+  "title": "Kemer Villa Rental for Your Summer Holiday",
+  "excerpt": "Rent a summer villa in Kemer for up to six guests. Explore three bedrooms, your own kitchen and a shared outdoor pool. Ask for a quote for your dates.",
+  "imageAlt": "Villa balconies and the shared outdoor pool at Minta Hills"
+},
   "shortStayVillaRental": {
   "title": "Kemer Villa Rental for a Weekend or Short Stay | Minta Hills",
   "excerpt": "Rent a villa for two or three nights in Kemer. Compare weekend dates, see the bedrooms and shared pool, and ask Minta Hills for the total for your stay.",
@@ -1404,6 +1414,8 @@
 "13": "Entire Villa Rental in Kemer",
 "14": "15-Day Villa Rental in Kemer",
 "15": "Short stay and weekend villa rental in Kemer",
+"16": "Summer villa rental in Kemer",
+"17": "Affordable villa rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2228,6 +2240,133 @@
       "2": "1 full day",
       "3": "2 full days"
     }
+  },
+
+  "SummerVillaEnquiryBuilder": {
+  "title": "Prepare your summer villa enquiry",
+  "description": "Choose your travel dates, guest numbers and holiday priority. See the number of nights and prepare your own enquiry message.",
+  "datesLabel": "Stay dates",
+  "checkIn": "Check-in",
+  "checkOut": "Check-out",
+  "dateHelp": "Dates are checked using Türkiye time. The booking calendar lists a minimum stay of 2 nights; confirm the conditions for your dates.",
+  "requiredDate": "Choose check-in and check-out dates to calculate your stay.",
+  "invalidDate": "Choose valid check-in and check-out dates.",
+  "pastDate": "Check-in cannot be before today.",
+  "invalidOrder": "Check-out must be after check-in.",
+  "minimumStay": "You have selected one night. The booking calendar lists a minimum stay of 2 nights.",
+  "suggestedDate": "Suggested check-out: {date}",
+  "useSuggestedDate": "Use suggested check-out",
+  "nights": "{count, plural, one {# night} other {# nights}}",
+  "guestsLabel": "Number of guests",
+  "guestsHelp": "Each villa accommodates up to six guests, including children. Contact the team for larger groups.",
+  "adults": "Adults",
+  "children": "Children",
+  "invalidGuests": "Enter whole numbers: at least one adult and zero or more children.",
+  "capacityExceeded": "Each villa accommodates a maximum of 6 guests.",
+  "priorityLabel": "What matters most for your summer holiday?",
+  "priorities": {
+    "sea": {
+      "label": "Sea and pool",
+      "tip": "The pool and garden are shared. Minta Hills is inland, so plan your transport to the beach.",
+      "question": "Could you share the conditions for using the shared outdoor pool on our dates and the options for getting to the beach?"
+    },
+    "family": {
+      "label": "Family holiday",
+      "tip": "Three bedrooms have two double beds and two single beds in total. Consider how the rooms will suit your family.",
+      "question": "Could you explain the bedroom layout and how the rooms are arranged for our family?"
+    },
+    "kitchen": {
+      "label": "Your own kitchen",
+      "tip": "The open kitchen has a fridge, electric hob, oven, microwave and dishwasher. Confirm any specific equipment you need.",
+      "question": "Could you tell us what kitchen equipment is available and whether any additional items we need can be provided?"
+    },
+    "couple": {
+      "label": "Holiday for two",
+      "tip": "Even two guests have the whole villa. Compare the categories by location and balcony views.",
+      "question": "Could you compare villa categories, their locations and balcony views for our summer holiday for two?"
+    }
+  },
+  "draftLabel": "Your enquiry draft",
+  "draftPlaceholder": "Enter valid dates and guest numbers.",
+  "childAgesNote": "Add the children's ages at the time of travel before sending your message.",
+  "editHelp": "You can edit the draft to suit your needs.",
+  "staleDraft": "Your selections have changed. Your edited text is preserved. Generate a new draft or restore your previous selections before copying.",
+  "regenerateAction": "Generate new draft",
+  "copyAction": "Copy draft",
+  "copyHelp": "Paste the draft into your chosen contact channel yourself.",
+  "copied": "Draft copied.",
+  "manualCopy": "Automatic copying was unavailable. Select and copy the text manually (Ctrl/Cmd+C or your phone's copy menu).",
+  "copying": "Copying…",
+  "disclaimer": "This tool does not check prices or availability, send messages or reserve a villa. Details are not transferred to the booking calendar automatically. The property confirms prices and availability.",
+  "noScript": "Enable JavaScript to prepare a draft, or contact us using the links below.",
+  "contactAction": "Contact Minta Hills",
+  "calendarAction": "Open the booking calendar",
+  "draft": {
+    "greeting": "Hello Minta Hills team,",
+    "dates": "Our summer holiday: check-in {checkIn}; check-out {checkOut}.",
+    "duration": "Length of stay: {duration}.",
+    "guests": "Guests: {adults}, {children}.",
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "children": "{count, plural, one {# child} other {# children}}",
+    "request": "Could you share the available villa categories, the total price including all mandatory charges, the currency and the booking conditions for our dates?",
+    "thanks": "Thank you."
+  }
+},
+
+  "AffordableVillaBudgetCalculator": {
+    "title": "Compare villa offers against your holiday budget",
+    "description": "Enter one or two actual offers for the same dates and group. Work out the total estimated cost including accommodation, transport and food.",
+    "tripLabel": "Shared trip details",
+    "currency": "Currency",
+    "budget": "Total group budget",
+    "nights": "Number of nights",
+    "guests": "Total number of guests",
+    "currencyHelp": "Enter all amounts in the same currency. Changing the currency does not convert the figures; re-enter amounts if needed.",
+    "moneyHelp": "Enter amounts without thousands separators and with no more than two decimal places (12,50 or 12.50). Each amount must not exceed 999999999.99.",
+    "guestsHelp": "Each villa accommodates up to six guests, including children.",
+    "offerHelp": "Enter totals for the entire stay. Do not add compulsory charges, transport or food again if they are already included in the quote. Blank optional fields count as zero.",
+    "offerA": "Offer A",
+    "offerB": "Offer B",
+    "optional": "optional",
+    "compareToggle": "Compare with a second offer",
+    "fields": {
+      "accommodation": "Total accommodation price",
+      "fees": "Compulsory charges not included",
+      "transport": "Total transport costs",
+      "food": "Total food costs",
+      "deposit": "Refundable security deposit"
+    },
+    "depositHelp": "Enter only refundable security deposits in the deposit field. They are excluded from holiday costs and the remaining budget; the total including the deposit is shown separately.",
+    "calculateAction": "Calculate budget",
+    "compareAction": "Compare offers",
+    "resetAction": "Reset",
+    "errors": {
+      "required": "Complete this field.",
+      "invalidAmount": "Enter a valid non-negative amount with up to two decimal places.",
+      "invalidNights": "Enter a valid whole number of at least one night.",
+      "invalidGuests": "Enter a whole number from 1 to 6, including children."
+    },
+    "invalidForm": "Please check the highlighted fields.",
+    "changed": "Your details have changed. Calculate again to see the result.",
+    "resultsTitle": "Your budget calculation",
+    "minimumStay": "This calculation is for one night. The reservation calendar shows a two-night minimum; confirm the conditions for your dates.",
+    "results": {
+      "accommodationTotal": "Accommodation including compulsory charges",
+      "total": "Estimated total cost",
+      "remainingBudget": "Remaining budget",
+      "overBudget": "Over budget by",
+      "perNight": "Group cost per night",
+      "perGuest": "Total cost per guest",
+      "deposit": "Refundable security deposit",
+      "totalWithDeposit": "Total including deposit"
+    },
+    "equal": "Both offers have the same estimated total cost.",
+    "cheaper": "{offer} has a lower estimated total cost by {difference}.",
+    "resultsHelp": "Per-night and per-guest averages use the estimated total including transport and food. Any costs left blank are excluded.",
+    "disclaimer": "This tool calculates only from the amounts you enter. It does not check live prices, availability or exchange rates, and does not make bookings. Confirm the current total and conditions with the property.",
+    "noScript": "Enable JavaScript to use the calculator, or contact our team using the links below.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open reservation calendar"
   }
 
 }

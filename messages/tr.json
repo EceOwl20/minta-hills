@@ -936,6 +936,16 @@
 },
 
 "BlogPosts": {
+  "affordableVillaRental": {
+  "title": "Kemer Villa Tatili | Uygun Fiyatlı Villa Kiralama",
+  "excerpt": "Kemer’de bütçenize uygun kiralık villa arayın. Minta Hills’te altı kişiye kadar konaklama için teklif alın, ulaşım ve yemek dahil toplam gideri karşılaştırın.",
+  "imageAlt": "Minta Hills villalarının balkonları ve ortak açık havuz"
+},
+  "summerVillaRental": {
+  "title": "Kemer Villa Tatili | Yazlık Villa Kiralama ve Rezervasyon",
+  "excerpt": "Kemer’de yazlık villa kiralayın. Minta Hills’te altı kişiye kadar klimalı, üç yatak odalı, mutfaklı villaları ve ortak havuzu inceleyin. Tarihinize fiyat alın.",
+  "imageAlt": "Minta Hills villalarının balkonları ve ortak açık havuz"
+},
   "shortStayVillaRental": {
   "title": "Kemer Villa Kiralama | Günlük ve Hafta Sonu Konaklamaları",
   "excerpt": "Kemer’de günlük villa kiralamak için iki ve üç gecenin çıkış günlerini karşılaştırın. Minta Hills’te altı kişiye kadar hafta sonu konaklaması için fiyat alın.",
@@ -1404,6 +1414,8 @@
 "13": "Kemer Müstakil Villa",
 "14": "Kemer 15 Günlük Kiralık Villa",
 "15": "Kemer günlük kiralık villa ve hafta sonu konaklaması",
+"16": "Kemer yazlık villa kiralama",
+"17": "Kemer uygun fiyatlı villa kiralama",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -2229,5 +2241,131 @@
       "2": "1 tam gün",
       "3": "2 tam gün"
     }
+  },
+  "SummerVillaEnquiryBuilder": {
+    "title": "Yaz tatiliniz için teklif mesajı hazırlayın",
+    "description": "Tarihlerinizi, misafir sayısını ve tatil önceliğinizi seçin. Gece sayısını görün ve kendi teklif mesajınızı oluşturun.",
+    "datesLabel": "Konaklama tarihleri",
+    "checkIn": "Giriş tarihi",
+    "checkOut": "Çıkış tarihi",
+    "dateHelp": "Tarihler Türkiye saatine göre değerlendirilir. Rezervasyon takviminde belirtilen minimum süre 2 gecedir; tarihinize özel koşulları teyit edin.",
+    "requiredDate": "Gece sayısını hesaplamak için giriş ve çıkış tarihlerini seçin.",
+    "invalidDate": "Geçerli giriş ve çıkış tarihleri seçin.",
+    "pastDate": "Giriş tarihi bugünden önce olamaz.",
+    "invalidOrder": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+    "minimumStay": "Seçtiğiniz aralık 1 gece. Rezervasyon takviminde gösterilen minimum süre 2 gecedir.",
+    "suggestedDate": "Önerilen çıkış: {date}",
+    "useSuggestedDate": "Önerilen çıkışı seç",
+    "nights": "{count} gece",
+    "guestsLabel": "Misafir sayısı",
+    "guestsHelp": "Bir villada çocuklar dahil en fazla 6 misafir konaklayabilir. Daha büyük gruplar için ekibe ulaşın.",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "invalidGuests": "En az bir yetişkin ve sıfır veya daha fazla çocuk için tam sayı girin.",
+    "capacityExceeded": "Bir villanın kapasitesi en fazla 6 misafirdir.",
+    "priorityLabel": "Yaz tatilinizde önceliğiniz nedir?",
+    "priorities": {
+      "sea": {
+        "label": "Deniz ve havuz",
+        "tip": "Havuz ve bahçe ortak kullanımlıdır. Tesis denize sıfır olmadığı için plaj ulaşımını planlayın.",
+        "question": "Seçtiğimiz tarihlerde ortak açık havuzun kullanım koşullarını ve plaja ulaşım seçeneklerini paylaşabilir misiniz?"
+      },
+      "family": {
+        "label": "Aile tatili",
+        "tip": "Üç yatak odasında iki çift kişilik ve iki tek kişilik yatak bulunur. Oda dağılımını ailenizin ihtiyaçlarına göre değerlendirin.",
+        "question": "Ailemiz için yatak düzenini ve odaların birbirine göre konumunu açıklayabilir misiniz?"
+      },
+      "kitchen": {
+        "label": "Mutfak",
+        "tip": "Açık mutfakta buzdolabı, elektrikli ocak, fırın, mikrodalga ve bulaşık makinesi bulunur. İhtiyaç duyduğunuz ekipmanı teyit edin.",
+        "question": "Mutfakta mevcut ekipmanları ve ihtiyaç duyabileceğimiz ek donanımların temin durumunu paylaşabilir misiniz?"
+      },
+      "couple": {
+        "label": "İki kişilik tatil",
+        "tip": "İki kişi de villanın tamamını kullanır. Balkon manzarası ve villanın konumuna göre kategori seçeneklerini karşılaştırın.",
+        "question": "İki kişilik yaz tatilimiz için villa kategorilerini, konumlarını ve balkon manzarası seçeneklerini karşılaştırabilir misiniz?"
+      }
+    },
+    "draftLabel": "Teklif mesajı taslağınız",
+    "draftPlaceholder": "Geçerli tarih ve misafir bilgilerini girin.",
+    "childAgesNote": "Mesajı iletmeden önce çocukların seyahat sırasındaki yaşlarını ekleyin.",
+    "editHelp": "Taslağı kendi ihtiyaçlarınıza göre düzenleyebilirsiniz.",
+    "staleDraft": "Seçimleriniz değişti. Düzenlediğiniz mesaj korunuyor. Kopyalamak için yeni taslak oluşturun veya eski seçimlerinize dönün.",
+    "regenerateAction": "Yeni taslak oluştur",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Taslağı seçtiğiniz iletişim kanalına kendiniz yapıştırın.",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Metni elle seçip kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "copying": "Kopyalanıyor…",
+    "disclaimer": "Bu araç fiyat veya müsaitlik sorgulamaz, mesaj göndermez ve villa ayırmaz. Bilgiler rezervasyon takvimine otomatik aktarılmaz. Fiyat ve müsaitlik tesis tarafından teyit edilir.",
+    "noScript": "Teklif taslağını hazırlamak için JavaScript'i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın.",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "dates": "Yaz tatilimiz için giriş: {checkIn}. Çıkış: {checkOut}.",
+      "duration": "Konaklama süremiz: {duration}.",
+      "guests": "Misafirler: {adults}, {children}.",
+      "adults": "{count} yetişkin",
+      "children": "{count} çocuk",
+      "request": "Bu tarihlerde müsait villa kategorilerini, tüm zorunlu ücretler dahil toplam fiyatı, para birimini ve rezervasyon koşullarını paylaşabilir misiniz?",
+      "thanks": "Teşekkür ederiz."
+    }
+  },
+  "AffordableVillaBudgetCalculator": {
+    "title": "Villa tekliflerini bütçenize göre karşılaştırın",
+    "description": "Aynı tarihler ve misafir grubu için aldığınız bir veya iki gerçek teklifi girin. Konaklama, ulaşım ve yemek giderleri dahil toplam maliyeti hesaplayın.",
+    "tripLabel": "Ortak tatil bilgileri",
+    "currency": "Para birimi",
+    "budget": "Grubun toplam bütçesi",
+    "nights": "Gece sayısı",
+    "guests": "Toplam misafir sayısı",
+    "currencyHelp": "Tüm tutarlar aynı para biriminde olmalıdır. Para birimini değiştirmek rakamları dönüştürmez; gerektiğinde tutarları yeniden girin.",
+    "moneyHelp": "Tutarları binlik ayırıcı olmadan, en fazla iki ondalık basamakla girin (12,50 veya 12.50). Her tutar en fazla 999999999,99 olabilir.",
+    "guestsHelp": "Çocuklar dahil bir villada en fazla 6 misafir konaklayabilir.",
+    "offerHelp": "Her teklif için tüm konaklama süresinin toplamlarını girin. Teklife dahil olan zorunlu ücretleri, ulaşımı veya yemek giderlerini ikinci kez eklemeyin; boş bırakılan isteğe bağlı alanlar sıfır kabul edilir.",
+    "offerA": "A teklifi",
+    "offerB": "B teklifi",
+    "optional": "isteğe bağlı",
+    "compareToggle": "İkinci bir teklifle karşılaştır",
+    "fields": {
+      "accommodation": "Toplam konaklama bedeli",
+      "fees": "Dahil olmayan zorunlu ücretler",
+      "transport": "Toplam ulaşım gideri",
+      "food": "Toplam yemek gideri",
+      "deposit": "İade edilebilir depozito"
+    },
+    "depositHelp": "Yalnızca iade edilebilir güvence bedelini depozito alanına yazın. Konaklama giderine veya kalan bütçe hesabına dahil edilmez; depozito dahil tutar ayrı gösterilir.",
+    "calculateAction": "Bütçeyi hesapla",
+    "compareAction": "Teklifleri karşılaştır",
+    "resetAction": "Sıfırla",
+    "errors": {
+      "required": "Bu alanı doldurun.",
+      "invalidAmount": "Sıfır veya pozitif, en fazla iki ondalıklı geçerli bir tutar girin.",
+      "invalidNights": "En az 1 gece için geçerli bir tam sayı girin.",
+      "invalidGuests": "1 ile 6 arasında tam sayı girin (çocuklar dahil)."
+    },
+    "invalidForm": "Lütfen işaretli alanları kontrol edin.",
+    "changed": "Bilgiler değişti. Sonucu görmek için yeniden hesaplayın.",
+    "resultsTitle": "Bütçe hesabınız",
+    "minimumStay": "Bu hesap 1 geceliktir. Rezervasyon takviminde belirtilen minimum süre 2 gecedir; tarihinize özel koşulları teyit edin.",
+    "results": {
+      "accommodationTotal": "Zorunlu ücretler dahil konaklama",
+      "total": "Toplam tahmini gider",
+      "remainingBudget": "Kalan bütçe",
+      "overBudget": "Bütçe aşımı",
+      "perNight": "Gecelik grup gideri",
+      "perGuest": "Kişi başı toplam gider",
+      "deposit": "İade edilebilir depozito",
+      "totalWithDeposit": "Depozito dahil toplam tutar"
+    },
+    "equal": "İki teklifin tahmini toplam gideri eşit.",
+    "cheaper": "{offer}, tahmini toplam gider bakımından {difference} daha düşük.",
+    "resultsHelp": "Gecelik ve kişi başı ortalamalar ulaşım ve yemek dahil tahmini toplam gider üzerinden hesaplanır. Boş bırakılan giderler dahil edilmez.",
+    "disclaimer": "Bu araç yalnızca girdiğiniz tutarlarla hesaplama yapar. Canlı fiyat, müsaitlik veya kur sorgulamaz ve rezervasyon oluşturmaz. Güncel toplam fiyatı ve koşulları tesisle teyit edin.",
+    "noScript": "Hesaplayıcıyı kullanmak için JavaScript’i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın.",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç"
   }
+
 }

@@ -33,6 +33,8 @@ import { commercialMonthlyVillaRental } from "@/data/commercialMonthlyVillaRenta
 import { commercialEntireVillaRental } from "@/data/commercialEntireVillaRental";
 import { commercialFifteenDayVillaRental } from "@/data/commercialFifteenDayVillaRental";
 import { commercialShortStayVillaRental } from "@/data/commercialShortStayVillaRental";
+import { commercialSummerVillaRental } from "@/data/commercialSummerVillaRental";
+import { commercialAffordableVillaRental } from "@/data/commercialAffordableVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -46,6 +48,7 @@ export type CommercialArticleContent = VillaBlogContent & {
    Optional article widgets
 -------------------------------------------------- */
 export type CommercialBlogWidget =
+  | "summerVillaEnquiryBuilder"
   | "seasonalStayCalculator"
   | "privateVillaAreaSelector"
   | "villaBudgetCalculator"
@@ -56,7 +59,8 @@ export type CommercialBlogWidget =
   | "monthlyVillaEnquiryBuilder"
   | "villaScopeSelector"
   | "fifteenDayVillaEnquiryBuilder"
-  | "shortStayVillaEnquiryBuilder";
+  | "shortStayVillaEnquiryBuilder"
+  | "affordableVillaBudgetCalculator";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -104,6 +108,142 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [17] Affordable Villa Rental
+affordableVillaRental: {
+  content: commercialAffordableVillaRental,
+  faqId: "affordable-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "affordableVillaBudgetCalculator",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        value: "Kemer’de hangi villa sizin için daha hesaplı?",
+        budget: "Bütçe dostu bir villa için ne kadar ayırmalı?",
+        cheap: "Ucuz villa ararken ilanda hangi ayrıntılara bakılır?",
+        compare: "İki villa teklifini aynı bütçeyle nasıl karşılaştırırsınız?",
+        family: "Kemer’de hesaplı aile villası seçerken oda düzeni",
+        choice: "Köşe, Standart ve Promo villalar arasındaki farklar",
+        kitchen: "Mutfağı ve ortak havuzu kullanarak tatili planlamak",
+        transport: "Kemer’de konum ve ulaşım tatil masrafını nasıl etkiler?",
+        dates: "Kemer’de daha uygun bir teklif için hangi tarihleri sormalı?",
+        quote: "Minta Hills’ten bütçenize uygun teklif nasıl alırsınız?",
+      },
+
+      en: {
+        value: "What makes a villa in Kemer good value for you?",
+        budget: "How to set a budget for the holiday you want",
+        cheap: "Cheap villas in Kemer and the details worth checking",
+        family: "Is an affordable family villa in Kemer the right fit?",
+        choice: "Which villa would you choose if the quotes were close?",
+        kitchen: "What does a budget-friendly day at the villa look like?",
+        transport: "Getting around Kemer with friends on a budget",
+        compare: "How to compare two villa offers fairly",
+        dates: "Can moving your dates bring a villa within budget?",
+        quote: "How to ask Minta Hills for a villa within your budget",
+      },
+
+      de: {
+        value: "Was macht eine Villa in Kemer für Sie preiswert?",
+        budget: "Wie viel darf die Villa für Ihren Urlaub kosten?",
+        family: "Eine günstige Familienvilla in Kemer für mehrere Generationen",
+        choice: "Wo liegen die Unterschiede zwischen den drei Villenkategorien?",
+        kitchen: "Günstig wohnen und in der eigenen Küche genießen",
+        transport: "Wie viel Zeit möchten Sie in Kemer unterwegs sein?",
+        cheap: "Wann ist eine günstig angebotene Villa wirklich die richtige Wahl?",
+        dates: "Welche Reisetermine passen zu Ihrem Budget?",
+        compare: "Wie lassen sich Angebote für eine Villa fair vergleichen?",
+        quote: "So fragen Sie Ihre Villa bei Minta Hills an",
+      },
+
+      ru: {
+        value: "Когда аренда недорогой виллы в Кемере оправдывает себя?",
+        budget: "Бюджетная вилла в аренду в Кемере для пары или компании",
+        family: "Недорогая семейная вилла в Кемере для отдыха с детьми",
+        cheap: "Как понять, получится ли снять виллу недорого в Кемере",
+        choice: "Что меняется при выборе категории виллы?",
+        kitchen: "На чём можно сэкономить за время отдыха в доме?",
+        transport: "Сколько оставить на поездки по Кемеру и окрестностям?",
+        dates: "Как подобрать даты, чтобы уложиться в бюджет?",
+        compare: "Как сравнить два предложения за одну поездку?",
+        quote: "Как запросить стоимость виллы в Minta Hills",
+      },
+    },
+  },
+},
+
+  // [16] Summer Villa Rental
+summerVillaRental: {
+  content: commercialSummerVillaRental,
+  faqId: "summer-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "summerVillaEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        summer: "Kemer’de nasıl bir yazlık villa arıyorsunuz?",
+        family: "Aileyle yaz tatilinde üç yatak odası nasıl paylaşılır?",
+        kitchen: "Kemer’de yazın mutfaklı villa kiralamak ne kazandırır?",
+        couple: "Kemer’de iki kişilik bir yaz tatili nasıl geçer?",
+        pool: "Yazın ortak havuz ve portakal bahçesi nasıl kullanılıyor?",
+        location: "Arslanbucak’tan denize, Kemer merkeze ve Phaselis’e",
+        plan: "Yaz tatilini nasıl bir takvimle planlasak?",
+        choice: "Kemer’deki yazlık villalarımız arasında nasıl seçim yaparsınız?",
+        prices: "Yazlık villa fiyatını hangi bilgilerle karşılaştırabilirsiniz?",
+        booking: "Minta Hills’te yazlık villa rezervasyonu nasıl yapılır?",
+      },
+
+      en: {
+        summer: "What kind of summer holiday do you have in mind?",
+        kitchen: "What can you cook in a summer villa with a kitchen in Kemer?",
+        family: "Choosing a family summer villa in Kemer",
+        pool: "Where can you swim in summer?",
+        couple: "A summer holiday for two in a three-bedroom villa",
+        location: "How far is the villa from the places you want to visit?",
+        plan: "How many summer days would you like in Kemer?",
+        choice: "Which Minta Hills villa should you choose for summer?",
+        prices: "How much will a summer villa in Kemer cost for your dates?",
+        booking: "How to book your summer villa at Minta Hills",
+      },
+
+      de: {
+        summer: "Passt eine Sommervilla in Kemer zu Ihren Ferienplänen?",
+        family: "Eine Familienvilla für den Sommer in Kemer",
+        kitchen: "Was gehört zu einer Sommervilla mit Küche in Kemer?",
+        couple: "Die Sommervilla zu zweit genießen",
+        pool: "Sommer am Pool zwischen Orangenbäumen",
+        location: "Vom Orangenhain an die Küste von Kemer",
+        plan: "Drei Ideen für die Sommerferien in Ihrer Villa",
+        choice: "Welche Villa für den Sommer in Kemer buchen?",
+        prices: "Was kostet eine Sommervilla in Kemer für Ihre Reisedaten?",
+        booking: "Ihre Sommervilla in Kemer mieten",
+      },
+
+      ru: {
+        summer: "Какой летний отдых в Кемере вам по душе?",
+        couple: "Почему стоит снять виллу летом на двоих в Кемере",
+        family: "Семейная вилла на лето в Кемере",
+        kitchen: "Что приготовить летом на вилле в Кемере",
+        pool: "Купание в общем бассейне и отдых в апельсиновом саду",
+        location: "Море, центр Кемера и древние гавани Фазелиса",
+        plan: "Три способа провести летний день на вилле в Кемере",
+        choice: "Как выбрать летнюю виллу в аренду в Кемере",
+        prices: "Сколько стоит аренда виллы летом в Кемере",
+        booking: "Как забронировать виллу на лето в Кемере",
+      },
+    },
+  },
+},
 
   // [15] Short Stay Villa Rental
 shortStayVillaRental: {

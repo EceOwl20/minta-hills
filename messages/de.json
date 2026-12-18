@@ -937,6 +937,16 @@
 },
 
 "BlogPosts": {
+  "affordableVillaRental": {
+  "title": "Günstige Villa in Kemer mieten | Minta Hills",
+  "excerpt": "Planen Sie Ihren Urlaub in Kemer für bis zu sechs Gäste. Vergleichen Sie die Kosten für Villa, Essen und Fahrten und fragen Sie ein Angebot an.",
+  "imageAlt": "Balkone der Villen und gemeinsamer Außenpool bei Minta Hills"
+},
+  "summerVillaRental": {
+  "title": "Villa für die Sommerferien in Kemer mieten | Minta Hills",
+  "excerpt": "Mieten Sie eine Villa für die Sommerferien in Kemer. Drei Schlafzimmer, eigene Küche und gemeinsamer Pool für Ihren Urlaub. Jetzt Angebot anfragen.",
+  "imageAlt": "Balkone der Villen und gemeinsamer Außenpool bei Minta Hills"
+},
   "shortStayVillaRental": {
   "title": "Villa für einen Kurzurlaub in Kemer | Minta Hills",
   "excerpt": "Planen Sie Ihren Kurzurlaub in Kemer mit bis zu sechs Gästen. Vergleichen Sie zwei und drei Nächte und fragen Sie den Gesamtpreis für Ihre Villa an.",
@@ -1404,6 +1414,8 @@
 "13": "Eine ganze Villa in Kemer",
 "14": "Villa für 15 Tage in Kemer",
 "15": "Villenmiete für einen Kurzurlaub oder ein Wochenende in Kemer",
+"16": "Sommervilla in Kemer mieten",
+"17": "Günstige Villa in Kemer mieten",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2229,6 +2241,133 @@
       "2": "1 voller Tag",
       "3": "2 volle Tage"
     }
+  },
+
+  "SummerVillaEnquiryBuilder": {
+  "title": "Ihre Anfrage für die Sommerferien vorbereiten",
+  "description": "Wählen Sie Reisedaten, Personenzahl und Ihren Urlaubswunsch. Berechnen Sie die Übernachtungen und erstellen Sie Ihre persönliche Anfrage.",
+  "datesLabel": "Reisedaten",
+  "checkIn": "Anreise",
+  "checkOut": "Abreise",
+  "dateHelp": "Die Daten werden nach türkischer Ortszeit geprüft. Der Buchungskalender zeigt einen Mindestaufenthalt von 2 Nächten an. Bitte bestätigen Sie die Bedingungen für Ihre Daten.",
+  "requiredDate": "Wählen Sie An- und Abreise, um die Aufenthaltsdauer zu berechnen.",
+  "invalidDate": "Wählen Sie gültige An- und Abreisedaten.",
+  "pastDate": "Die Anreise darf nicht vor heute liegen.",
+  "invalidOrder": "Die Abreise muss nach der Anreise liegen.",
+  "minimumStay": "Sie haben eine Nacht gewählt. Im Buchungskalender werden mindestens 2 Nächte angegeben.",
+  "suggestedDate": "Vorgeschlagene Abreise: {date}",
+  "useSuggestedDate": "Vorgeschlagene Abreise übernehmen",
+  "nights": "{count, plural, one {# Nacht} other {# Nächte}}",
+  "guestsLabel": "Anzahl der Gäste",
+  "guestsHelp": "Jede Villa bietet Platz für bis zu sechs Gäste einschließlich Kindern. Fragen Sie bei größeren Gruppen unser Team.",
+  "adults": "Erwachsene",
+  "children": "Kinder",
+  "invalidGuests": "Geben Sie ganze Zahlen ein: mindestens einen Erwachsenen und null oder mehr Kinder.",
+  "capacityExceeded": "Eine Villa bietet Platz für höchstens 6 Gäste.",
+  "priorityLabel": "Was ist Ihnen im Sommerurlaub besonders wichtig?",
+  "priorities": {
+    "sea": {
+      "label": "Meer und Pool",
+      "tip": "Pool und Garten werden gemeinsam genutzt. Minta Hills liegt landeinwärts; planen Sie die Fahrt zum Strand.",
+      "question": "Können Sie uns die Nutzungsbedingungen des gemeinsamen Außenpools für unsere Reisedaten und die Möglichkeiten für die Fahrt zum Strand nennen?"
+    },
+    "family": {
+      "label": "Familienurlaub",
+      "tip": "In den drei Schlafzimmern stehen zwei Doppelbetten und zwei Einzelbetten zur Verfügung. Planen Sie die Zimmeraufteilung für Ihre Familie.",
+      "question": "Können Sie uns die Bettenaufteilung und die Lage der Schlafzimmer zueinander für unsere Familie erläutern?"
+    },
+    "kitchen": {
+      "label": "Eigene Küche",
+      "tip": "Die offene Küche verfügt über Kühlschrank, elektrisches Kochfeld, Backofen, Mikrowelle und Spülmaschine. Fragen Sie bei besonderen Ausstattungswünschen nach.",
+      "question": "Welche Küchenausstattung ist vorhanden, und können eventuell benötigte zusätzliche Utensilien bereitgestellt werden?"
+    },
+    "couple": {
+      "label": "Urlaub zu zweit",
+      "tip": "Auch zwei Gäste nutzen das ganze Haus. Vergleichen Sie die Kategorien anhand ihrer Lage und der Aussicht vom Balkon.",
+      "question": "Können Sie die Villenkategorien, ihre Lage und die Aussicht vom Balkon für unseren Sommerurlaub zu zweit vergleichen?"
+    }
+  },
+  "draftLabel": "Entwurf Ihrer Anfrage",
+  "draftPlaceholder": "Geben Sie gültige Reisedaten und die Personenzahl ein.",
+  "childAgesNote": "Ergänzen Sie vor dem Senden das Alter der Kinder zum Reisezeitpunkt.",
+  "editHelp": "Sie können den Entwurf Ihren Wünschen anpassen.",
+  "staleDraft": "Ihre Auswahl wurde geändert. Der bearbeitete Text bleibt erhalten. Erstellen Sie einen neuen Entwurf oder stellen Sie die frühere Auswahl wieder her, bevor Sie kopieren.",
+  "regenerateAction": "Neuen Entwurf erstellen",
+  "copyAction": "Entwurf kopieren",
+  "copyHelp": "Fügen Sie den Entwurf selbst in den gewählten Kontaktkanal ein.",
+  "copied": "Entwurf kopiert.",
+  "manualCopy": "Automatisches Kopieren war nicht möglich. Markieren und kopieren Sie den Text manuell (Strg/Cmd+C oder Kopiermenü Ihres Telefons).",
+  "copying": "Wird kopiert…",
+  "disclaimer": "Dieses Tool prüft weder Preise noch Verfügbarkeit, versendet keine Nachricht und reserviert keine Villa. Daten werden nicht automatisch an den Buchungskalender übertragen. Preise und Verfügbarkeit bestätigt die Unterkunft.",
+  "noScript": "Aktivieren Sie JavaScript für den Entwurf oder nutzen Sie die folgenden Links.",
+  "contactAction": "Minta Hills kontaktieren",
+  "calendarAction": "Buchungskalender öffnen",
+  "draft": {
+    "greeting": "Guten Tag liebes Minta Hills Team,",
+    "dates": "Unsere Sommerferien: Anreise {checkIn}, Abreise {checkOut}.",
+    "duration": "Aufenthaltsdauer: {duration}.",
+    "guests": "Gäste: {adults}, {children}.",
+    "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+    "children": "{count, plural, one {# Kind} other {# Kinder}}",
+    "request": "Können Sie uns die verfügbaren Villenkategorien, den Gesamtpreis inklusive aller verpflichtenden Kosten, die Währung und die Buchungsbedingungen für unsere Reisedaten nennen?",
+    "thanks": "Vielen Dank."
+  }
+},
+
+  "AffordableVillaBudgetCalculator": {
+    "title": "Vergleichen Sie Villenangebote mit Ihrem Urlaubsbudget",
+    "description": "Geben Sie ein oder zwei konkrete Angebote für dieselben Reisedaten und dieselbe Gruppe ein. Berechnen Sie die geschätzten Gesamtkosten einschließlich Unterkunft, Fahrten und Verpflegung.",
+    "tripLabel": "Gemeinsame Reisedaten",
+    "currency": "Währung",
+    "budget": "Gesamtbudget der Gruppe",
+    "nights": "Anzahl der Nächte",
+    "guests": "Gesamtzahl der Gäste",
+    "currencyHelp": "Geben Sie alle Beträge in derselben Währung ein. Ein Währungswechsel rechnet die Werte nicht um; geben Sie die Beträge bei Bedarf neu ein.",
+    "moneyHelp": "Geben Sie Beträge ohne Tausendertrennzeichen und mit höchstens zwei Dezimalstellen ein (12,50 oder 12.50). Jeder Betrag darf höchstens 999999999,99 betragen.",
+    "guestsHelp": "Eine Villa bietet Platz für bis zu sechs Gäste einschließlich Kindern.",
+    "offerHelp": "Geben Sie für jedes Angebot die Beträge für den gesamten Aufenthalt ein. Bereits enthaltene Pflichtgebühren, Fahrten oder Verpflegung nicht erneut addieren. Leere optionale Felder werden als null gewertet.",
+    "offerA": "Angebot A",
+    "offerB": "Angebot B",
+    "optional": "optional",
+    "compareToggle": "Mit einem zweiten Angebot vergleichen",
+    "fields": {
+      "accommodation": "Gesamtpreis der Unterkunft",
+      "fees": "Nicht enthaltene Pflichtgebühren",
+      "transport": "Gesamte Fahrtkosten",
+      "food": "Gesamte Verpflegungskosten",
+      "deposit": "Rückzahlbare Kaution"
+    },
+    "depositHelp": "Tragen Sie im Kautionsfeld nur rückzahlbare Sicherheitsleistungen ein. Diese zählen nicht zu den Urlaubskosten und mindern das Restbudget nicht. Der Gesamtbetrag einschließlich Kaution wird separat angezeigt.",
+    "calculateAction": "Budget berechnen",
+    "compareAction": "Angebote vergleichen",
+    "resetAction": "Zurücksetzen",
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "invalidAmount": "Geben Sie einen gültigen Betrag ab null mit höchstens zwei Dezimalstellen ein.",
+      "invalidNights": "Geben Sie eine gültige ganze Zahl ab einer Nacht ein.",
+      "invalidGuests": "Geben Sie eine ganze Zahl von 1 bis 6 ein, einschließlich Kindern."
+    },
+    "invalidForm": "Bitte prüfen Sie die markierten Felder.",
+    "changed": "Ihre Angaben wurden geändert. Berechnen Sie das Ergebnis erneut.",
+    "resultsTitle": "Ihre Budgetberechnung",
+    "minimumStay": "Diese Berechnung gilt für eine Nacht. Im Buchungskalender sind mindestens zwei Nächte angegeben. Klären Sie die Bedingungen für Ihre Reisedaten.",
+    "results": {
+      "accommodationTotal": "Unterkunft einschließlich Pflichtgebühren",
+      "total": "Geschätzte Gesamtkosten",
+      "remainingBudget": "Verbleibendes Budget",
+      "overBudget": "Budgetüberschreitung",
+      "perNight": "Gruppenkosten pro Nacht",
+      "perGuest": "Gesamtkosten pro Person",
+      "deposit": "Rückzahlbare Kaution",
+      "totalWithDeposit": "Gesamtbetrag einschließlich Kaution"
+    },
+    "equal": "Beide Angebote haben dieselben geschätzten Gesamtkosten.",
+    "cheaper": "Bei {offer} liegen die geschätzten Gesamtkosten um {difference} niedriger.",
+    "resultsHelp": "Die Durchschnittskosten pro Nacht und pro Person beruhen auf den geschätzten Gesamtkosten einschließlich Fahrten und Verpflegung. Nicht eingetragene Ausgaben bleiben unberücksichtigt.",
+    "disclaimer": "Dieses Tool rechnet nur mit Ihren Eingaben. Es prüft keine aktuellen Preise, Verfügbarkeiten oder Wechselkurse und nimmt keine Buchung vor. Bestätigen Sie den aktuellen Gesamtpreis und die Bedingungen beim Anbieter.",
+    "noScript": "Aktivieren Sie JavaScript für den Rechner oder kontaktieren Sie unser Team über die untenstehenden Links.",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen"
   }
 
 }

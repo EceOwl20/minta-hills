@@ -7,6 +7,16 @@ type TrackingConfig = {
 };
 
 export const commercialBlogTracking = {
+  affordableVillaRental: {
+  landingGroup: 17,
+  eventName: "villa_contact_click",
+  enhancedTracking: true,
+},
+  summerVillaRental: {
+  landingGroup: 16,
+  eventName: "villa_contact_click",
+  enhancedTracking: true,
+},
   shortStayVillaRental: {
   landingGroup: 15,
   eventName: "villa_contact_click",
@@ -139,7 +149,10 @@ export type CommercialEventName =
   | "villa_week_calculate"
   | "villa_month_calculate"
   | "villa_scope_change"
-  | "villa_stay_calculate";
+  | "villa_stay_calculate"
+  | "villa_draft_ready"
+  | "villa_budget_calculate"
+  | "villa_budget_compare";
 
 export function getCommercialBlogTracking(
   landingGroup?: number,
