@@ -32,6 +32,7 @@ import { commercialWeeklyVillaRental } from "@/data/commercialWeeklyVillaRental"
 import { commercialMonthlyVillaRental } from "@/data/commercialMonthlyVillaRental";
 import { commercialEntireVillaRental } from "@/data/commercialEntireVillaRental";
 import { commercialFifteenDayVillaRental } from "@/data/commercialFifteenDayVillaRental";
+import { commercialShortStayVillaRental } from "@/data/commercialShortStayVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -54,7 +55,8 @@ export type CommercialBlogWidget =
   | "weeklyVillaEnquiryBuilder"
   | "monthlyVillaEnquiryBuilder"
   | "villaScopeSelector"
-  | "fifteenDayVillaEnquiryBuilder";
+  | "fifteenDayVillaEnquiryBuilder"
+  | "shortStayVillaEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -102,6 +104,74 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [15] Short Stay Villa Rental
+shortStayVillaRental: {
+  content: commercialShortStayVillaRental,
+  faqId: "short-stay-villa-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterFirstTable: [
+    "shortStayVillaEnquiryBuilder",
+  ],
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        daily: "Kemer’de günlük villa kiralarken kaç gece seçmelisiniz?",
+        two: "Kemer’de iki gecelik villa kiralama planı",
+        three: "Kemer’de üç gecelik kiralık villa ne zaman daha uygun olur?",
+        weekend: "Kemer’de hafta sonu villa kiralamak için üç farklı fikir",
+        family: "Hafta sonu için aile villası seçerken nelere dikkat etmeli?",
+        summer: "Günlük kiralık yazlık villa arayanlara bahçe ve havuz bilgileri",
+        categories: "Kısa bir tatilde hangi Minta Hills villasını seçmelisiniz?",
+        short: "Kemer’de kısa süreli villa kiralamadan önce yolculuğu planlayın",
+        price: "Günlük villa fiyatını iki ve üç gece için nasıl karşılaştırırsınız?",
+        booking: "Hafta sonu için Minta Hills’ten nasıl teklif alınır?",
+      },
+
+      en: {
+        daily: "How do daily villa rentals in Kemer work?",
+        two: "What can you do with a villa for 2 nights in Kemer?",
+        three: "How would you spend a third night in Kemer?",
+        weekend: "Finding a weekend villa rental in Kemer for your kind of break",
+        family: "Choosing a family villa for a weekend in Kemer",
+        categories: "Which villa would you like to come home to?",
+        summer: "A summer break in the orange grove",
+        short: "Getting the most out of a short stay in Kemer",
+        price: "Comparing the price of two nights with three",
+        booking: "How to book your short break at Minta Hills",
+      },
+
+      de: {
+        daily: "Für welche Tage möchten Sie eine Villa in Kemer mieten?",
+        two: "Eine Villa für zwei Nächte in Kemer mieten",
+        three: "Eine Villa für drei Nächte in Kemer mieten",
+        weekend: "Eine Villa fürs Wochenende in Kemer mieten",
+        family: "Welche Familienvilla passt zu Ihrem Wochenende in Kemer?",
+        categories: "Welche Villa eignet sich für Ihren Kurzurlaub?",
+        summer: "Ein paar Sommertage am Pool und im Garten",
+        short: "So gelingt die Anreise für einen kurzen Aufenthalt in Kemer",
+        price: "Was kosten zwei oder drei Nächte in einer Villa in Kemer?",
+        booking: "Wie buche ich eine Villa bei Minta Hills für das Wochenende?",
+      },
+
+      ru: {
+        daily: "Как выбрать даты для посуточной аренды виллы в Кемере",
+        two: "Как провести выходные, если снять виллу на 2 ночи в Кемере",
+        three: "Когда стоит снять виллу на 3 ночи в Кемере",
+        weekend: "Аренда виллы на выходные в Кемере для компании друзей",
+        family: "Семейная вилла на выходные в Кемере",
+        categories: "Как выбрать виллу для короткой поездки",
+        summer: "Летний отдых в Кемере с садом и общим бассейном",
+        short: "Как организовать короткий отдых, если до выезда осталось несколько дней",
+        price: "Сколько стоит снять виллу на выходные в Кемере",
+        booking: "Как забронировать виллу в Minta Hills на две или три ночи",
+      },
+    },
+  },
+},
 
   // [14] Fifteen Day Villa Rental
 fifteenDayVillaRental: {

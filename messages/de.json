@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "shortStayVillaRental": {
+  "title": "Villa für einen Kurzurlaub in Kemer | Minta Hills",
+  "excerpt": "Planen Sie Ihren Kurzurlaub in Kemer mit bis zu sechs Gästen. Vergleichen Sie zwei und drei Nächte und fragen Sie den Gesamtpreis für Ihre Villa an.",
+  "imageAlt": "Balkone der Villen und gemeinsamer Außenpool bei Minta Hills"
+},
   "fifteenDayVillaRental": {
   "title": "Eine Villa für 15 Tage in Kemer mieten | Minta Hills",
   "excerpt": "Planen Sie 15 Tage in Kemer in einer Villa für bis zu sechs Gäste. Vergleichen Sie die Abreisetermine für 14 und 15 Nächte und fragen Sie den Gesamtpreis an.",
@@ -1398,6 +1403,7 @@
 "12": "Villa für einen Monat in Kemer",
 "13": "Eine ganze Villa in Kemer",
 "14": "Villa für 15 Tage in Kemer",
+"15": "Villenmiete für einen Kurzurlaub oder ein Wochenende in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2165,5 +2171,64 @@
     "editHelp": "Sie können den Entwurf bearbeiten.",
     "staleDraft": "Ihre Auswahl hat sich geändert. Ihr bearbeiteter Text bleibt erhalten. Kehren Sie zum Kopieren zur vorherigen Auswahl zurück oder erstellen Sie einen neuen Entwurf.",
     "regenerateAction": "Neuen Entwurf erstellen"
+  },
+
+  "ShortStayVillaEnquiryBuilder": {
+    "eyebrow": "KURZAUFENTHALT",
+    "title": "Zwei oder drei Nächte?",
+    "description": "Wählen Sie Ihr Anreisedatum, um zwei und drei Übernachtungen zu vergleichen. Sehen Sie beide Abreisetermine und die vollen Tage dazwischen und erstellen Sie Ihre Anfrage. Prüfen Sie den Mindestaufenthalt für Ihre Termine im Buchungskalender.",
+    "checkIn": "Anreisedatum",
+    "checkOut": "Abreisedatum",
+    "dateHelp": "Für die Datumsprüfung gilt das aktuelle Datum in der Türkei.",
+    "durationLabel": "Aufenthaltsdauer",
+    "requiredDate": "Wählen Sie das Anreisedatum für die Berechnung.",
+    "invalidDate": "Wählen Sie ein gültiges Anreisedatum.",
+    "pastDate": "Das Anreisedatum darf nicht in der Vergangenheit liegen.",
+    "fullDaysHelp": "Volle Tage liegen zwischen Anreise und Abreise. Der Abreisetag zählt nicht als weitere Übernachtung.",
+    "guestsLabel": "Gäste",
+    "guestsHelp": "Pro Villa sind höchstens sechs Gäste einschließlich Kindern möglich. Fragen Sie bei größeren Gruppen unser Team.",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "invalidGuests": "Geben Sie ganze Zahlen ein: mindestens einen Erwachsenen und null oder mehr Kinder.",
+    "capacityExceeded": "Eine Villa bietet Platz für höchstens sechs Gäste.",
+    "draftLabel": "Ihr Anfrageentwurf",
+    "draftPlaceholder": "Geben Sie gültige Reise- und Gästeangaben ein.",
+    "childAgesNote": "Ergänzen Sie nach dem Einfügen das Alter der Kinder zum Reisezeitpunkt.",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie den Entwurf in den gewünschten Kontaktkanal ein.",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Kopieren Sie den markierten Text manuell (Strg/Cmd+C oder über das Kopiermenü Ihres Smartphones).",
+    "copying": "Wird kopiert…",
+    "disclaimer": "Dieses Werkzeug berechnet Daten und erstellt einen Entwurf nur in Ihrem Browser. Es sendet keine Nachricht und reserviert keine Villa. Preis und Verfügbarkeit müssen bestätigt werden. Daten werden nicht automatisch an den Buchungskalender übertragen.",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "durations": {
+      "2": "2 Nächte",
+      "3": "3 Nächte"
+    },
+    "counts": {
+      "2": "2 Nächte · 3 Kalendertage · 1 voller Tag",
+      "3": "3 Nächte · 4 Kalendertage · 2 volle Tage"
+    },
+    "draft": {
+      "greeting": "Guten Tag, liebes Minta-Hills-Team,",
+      "dates": "Anreise: {checkIn}. Abreise: {checkOut}.",
+      "duration": "Gewählter Aufenthalt: {duration}.",
+      "guests": "Gäste: {adults}, {children}.",
+      "request": "Bitte bestätigen Sie die Verfügbarkeit derselben Villa für beide Zeiträume und nennen Sie uns die jeweiligen Gesamtpreise, die Währung, die An- und Abreisezeiten und die Umbuchungsbedingungen.",
+      "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+      "children": "{count, plural, one {# Kind} other {# Kinder}}",
+      "thanks": "Vielen Dank.",
+      "alternatives": "Mögliche Abreisen: {end2} bei 2 Nächten; {end3} bei 3 Nächten."
+    },
+    "selectedStay": "Gewählter Aufenthalt",
+    "editHelp": "Sie können den Entwurf bearbeiten.",
+    "staleDraft": "Ihre Auswahl hat sich geändert. Ihr bearbeiteter Text bleibt erhalten. Kehren Sie zum Kopieren zur vorherigen Auswahl zurück oder erstellen Sie einen neuen Entwurf.",
+    "regenerateAction": "Neuen Entwurf erstellen",
+    "fullDays": {
+      "2": "1 voller Tag",
+      "3": "2 volle Tage"
+    }
   }
+
 }

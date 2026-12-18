@@ -40,6 +40,7 @@ import {
 } from "@/data/villaLocations";
 
 import VillaLocationMap from "@/components/villas/VillaLocationMap";
+import ShortStayVillaEnquiryBuilder from "@/components/blog/ShortStayVillaEnquiryBuilder";
 
 
 type Props = {
@@ -504,6 +505,13 @@ function renderArticleWidget(
           landingGroup={landingGroup}
         />
       );
+      case "shortStayVillaEnquiryBuilder":
+  return (
+    <ShortStayVillaEnquiryBuilder
+      locale={locale}
+      landingGroup={landingGroup}
+    />
+  );
 
     default: {
       const exhaustive: never = widget;

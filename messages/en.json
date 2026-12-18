@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "shortStayVillaRental": {
+  "title": "Kemer Villa Rental for a Weekend or Short Stay | Minta Hills",
+  "excerpt": "Rent a villa for two or three nights in Kemer. Compare weekend dates, see the bedrooms and shared pool, and ask Minta Hills for the total for your stay.",
+  "imageAlt": "Villa balconies and the shared outdoor pool at Minta Hills"
+},
   "fifteenDayVillaRental": {
   "title": "Kemer Villa Rental for 15 Days or 15 Nights | Minta Hills",
   "excerpt": "Compare 14 and 15 nights in a three-bedroom villa for up to six in Kemer. Check your departure date, plan family outings and ask Minta Hills for a quote.",
@@ -1398,6 +1403,7 @@
 "12": "Monthly Villa Rental in Kemer",
 "13": "Entire Villa Rental in Kemer",
 "14": "15-Day Villa Rental in Kemer",
+"15": "Short stay and weekend villa rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2164,6 +2170,64 @@
     "editHelp": "You can edit the draft.",
     "staleDraft": "Your selections have changed. Your edited message is preserved. To copy it, return to your previous selections or generate a new draft.",
     "regenerateAction": "Generate a new draft"
+  },
+
+  "ShortStayVillaEnquiryBuilder": {
+    "eyebrow": "SHORT STAYS",
+    "title": "Two nights or three?",
+    "description": "Choose your arrival date to compare two- and three-night stays. See both departure dates and the full days in between, then prepare your enquiry. Confirm the minimum stay for your dates in the booking calendar.",
+    "checkIn": "Arrival date",
+    "checkOut": "Departure date",
+    "dateHelp": "Dates are checked using the local date in Türkiye.",
+    "durationLabel": "Length of stay",
+    "requiredDate": "Choose your arrival date to calculate your stay.",
+    "invalidDate": "Choose a valid arrival date.",
+    "pastDate": "Your arrival date cannot be in the past.",
+    "fullDaysHelp": "Full days are the days between arrival and departure. Departure day does not count as another night.",
+    "guestsLabel": "Guests",
+    "guestsHelp": "Each villa accommodates up to six guests, including children. Contact our team for larger groups.",
+    "adults": "Adults",
+    "children": "Children",
+    "invalidGuests": "Enter whole numbers: at least one adult and zero or more children.",
+    "capacityExceeded": "Each villa accommodates a maximum of six guests.",
+    "draftLabel": "Your enquiry draft",
+    "draftPlaceholder": "Enter valid dates and guest details.",
+    "childAgesNote": "After pasting your message, add the children's ages at the time of travel.",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the draft into your preferred contact channel.",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying was unavailable. Copy the selected text manually (Ctrl/Cmd+C or your phone's copy menu).",
+    "copying": "Copying…",
+    "disclaimer": "This tool calculates dates and prepares a message in your browser only. It does not send a message or reserve a villa. The property must confirm prices and availability. Details are not passed automatically to the booking calendar.",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "durations": {
+      "2": "2 nights",
+      "3": "3 nights"
+    },
+    "counts": {
+      "2": "2 nights · 3 calendar days · 1 full day",
+      "3": "3 nights · 4 calendar days · 2 full days"
+    },
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Arrival: {checkIn}. Departure: {checkOut}.",
+      "duration": "Selected stay: {duration}.",
+      "guests": "Guests: {adults}, {children}.",
+      "request": "Could you confirm availability in the same villa throughout both possible stays, the total price for each option, the currency, arrival and departure times and booking change conditions?",
+      "adults": "{count, plural, one {# adult} other {# adults}}",
+      "children": "{count, plural, one {# child} other {# children}}",
+      "thanks": "Thank you.",
+      "alternatives": "Departure options: {end2} for 2 nights; {end3} for 3 nights."
+    },
+    "selectedStay": "Selected stay",
+    "editHelp": "You can edit the draft.",
+    "staleDraft": "Your selections have changed. Your edited message is preserved. To copy it, return to your previous selections or generate a new draft.",
+    "regenerateAction": "Generate a new draft",
+    "fullDays": {
+      "2": "1 full day",
+      "3": "2 full days"
+    }
   }
 
 }

@@ -124,6 +124,32 @@ export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory
   export const commercialBlogImageConfig: Partial<
   Record<CommercialBlogPostId, CommercialBlogImageConfig>
 > = {
+  shortStayVillaRental: {
+  showcasePhotoIds: [
+    "new-exteriors-poolgarden2",
+    "new-interiors-saloon3",
+  ],
+
+  sectionPhotoIds: {
+    weekend: [
+      "new-interiors-kitchen2",
+    ],
+
+    family: [
+      "new-interiors-doublebedroom1",
+      "villaInterior07",
+    ],
+
+    summer: [
+      "new-exteriors-pool",
+      "new-exteriors-garden1",
+    ],
+
+    categories: [
+      "villaExterior03",
+    ],
+  },
+},
    fifteenDayVillaRental: {
     showcasePhotoIds: [
       "new-exteriors-poolgarden3",
