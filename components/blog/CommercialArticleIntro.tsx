@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { getTranslations } from "next-intl/server";
 
 import type {
   BlogLocale,
@@ -9,8 +10,10 @@ import { getCommercialBlogConfig } from "@/data/commercialBlogConfig";
 
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
 
-const actionClassName =
-  "mt-6 inline-flex min-h-12 items-center justify-center border border-[#1a1a19] px-7 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1a1a19] transition-colors hover:bg-[#1a1a19] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a1a19] motion-reduce:transition-none sm:text-[11px]";
+const baseActionClassName =
+  "inline-flex min-h-12 items-center justify-center border border-[#1a1a19] px-7 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1a1a19] transition-colors hover:bg-[#1a1a19] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a1a19] motion-reduce:transition-none sm:text-[11px]";
+
+const actionClassName = `mt-6 ${baseActionClassName}`;
 
 const introLinkClassName =
   "font-medium underline underline-offset-4 transition-colors hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark motion-reduce:transition-none";
@@ -20,13 +23,22 @@ type Props = {
   locale: BlogLocale;
 };
 
-export default function CommercialArticleIntro({
+export default async function CommercialArticleIntro({
   postId,
   locale,
 }: Props) {
   const config = getCommercialBlogConfig(postId);
 
   const content = config.content[locale];
+
+  const isVillaComplex = postId === "villaComplexRental";
+
+  const tComplex = isVillaComplex
+    ? await getTranslations({
+        locale,
+        namespace: "VillaComplexEnquiryBuilder",
+      })
+    : null;
 
   return (
     <>
@@ -55,7 +67,27 @@ export default function CommercialArticleIntro({
           : content.intro}
       </span>
 
-      {postId !== "villaReviewsComparison" && (
+      {isVillaComplex && tComplex ? (
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <CommercialActionLink
+            href={content.primaryAction.href}
+            eventName={config.eventName}
+            landingGroup={config.landingGroup}
+            locale={locale}
+            ctaPosition="primary"
+            className={baseActionClassName}
+          >
+            {content.primaryAction.text}
+          </CommercialActionLink>
+
+          <a
+            href="#villa-request"
+            className={baseActionClassName}
+          >
+            {tComplex("jumpAction")}
+          </a>
+        </div>
+      ) : postId !== "villaReviewsComparison" ? (
         <>
           <br />
 
@@ -70,7 +102,7 @@ export default function CommercialArticleIntro({
             {content.primaryAction.text}
           </CommercialActionLink>
         </>
-      )}
+      ) : null}
     </>
   );
 }

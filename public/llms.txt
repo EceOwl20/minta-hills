@@ -18,6 +18,11 @@ Türkçe temel sayfalar, tesis bilgileri ve Kemer gezi rehberleri.
 - [Galeri](tr/galeri): Villalar, bahçe, havuz ve ortak alanların fotoğrafları.
 - [Journal](tr/blog): Kemer gezi rehberleri ve villa tatili yazıları.
 - [İletişim](tr/iletisim): Adres, telefon, WhatsApp, e-posta ve konum bilgileri.
+- [Kemer'de site içinde kiralık villa](tr/blog/kemer-site-icinde-kiralik-villa): Sekiz villalı yerleşkede villanın tamamının özel kullanımı, ortak havuz ve portakal bahçesi, üç villa kategorisi ve bir veya iki villa için ayrı misafir dağılımıyla teklif mesajı hazırlama.
+- [Kemer villa yorumları ve kiralık villa karşılaştırması](tr/blog/kemer-villa-yorumlari-ve-karsilastirma): Misafir yorumlarını değerlendirme, farklı puan ölçeklerini ve yorum sayılarını karşılaştırma, villa kategorileri, ortak alanlar ve rezervasyon koşulları.
+- [Kemer'de balayı villası](tr/blog/kemer-balayi-villasi): İki kişilik villa tatili, villanın tamamının özel kullanımı, balkonlar, ortak havuz ve bahçe, ilk tam günün planlanması ve teklif mesajı hazırlama.
+- [Kemer'de uygun fiyatlı villa kiralama](tr/blog/kemer-uygun-fiyatli-villa-kiralama): Villa, ulaşım ve yemek giderleri dahil toplam tatil bütçesini, gecelik ve kişi başı maliyetleri karşılaştırma ve teklif alma rehberi.
+- [Kemer'de yazlık villa kiralama](tr/blog/kemer-yazlik-villa-kiralama): Altı kişiye kadar klimalı ve mutfaklı villalar, ortak açık havuz, yaz tatili tarihleri, gece sayısı hesaplama ve teklif mesajı hazırlama.
 - [Kemer Günlük Kiralık Villa](/tr/blog/kemer-gunluk-kiralik-villa): Kemer'de iki ve üç gecelik villa kiralama, hafta sonu tatili, aile konaklaması, giriş ve çıkış tarihi karşılaştırması ve doğrudan teklif alma rehberi.
 - [Kemer'de 15 günlük kiralık villa](tr/blog/kemer-15-gunluk-kiralik-villa): 14 ve 15 gecelik konaklama için çıkış tarihi karşılaştırması, aile tatili planı, eşyalı villalar ve toplam fiyat talebi.
 - [Kemer'de müstakil villa](tr/blog/kemer-mustakil-villa): Villanın tamamının gruba özel kullanımı, ortak havuz ve bahçe, villa yerleşimi, konaklama tercihleri ve teklif mesajı hazırlama.
@@ -56,6 +61,11 @@ English pages covering the property, its facilities and Kemer travel guides.
 - [Gallery](en/gallery): Photos of the villas, garden, pool and shared areas.
 - [Journal](en/blog): Kemer travel guides and villa holiday articles.
 - [Contact](en/contact): Address, phone, WhatsApp, email and location details.
+- [Small villa complex in Kemer](en/blog/small-villa-complex-in-kemer): Exclusive use of a whole villa within an eight-house complex, a shared outdoor pool and orange grove, three villa categories and an enquiry builder for one or two homes with separate guest allocations.
+- [Kemer villa reviews and comparisons](en/blog/kemer-villa-reviews-and-comparisons): How to interpret guest reviews, compare rating scales and review counts, evaluate villa categories and shared spaces, and review booking conditions.
+- [Honeymoon villa in Kemer](en/blog/honeymoon-villa-in-kemer): A whole villa for two guests, balconies, a shared pool and garden, first full-day planning and an enquiry message builder.
+- [Affordable villa rental in Kemer](en/blog/affordable-villa-rental-in-kemer): Compare a holiday budget including accommodation, transport and food, nightly and per-guest costs, and request a quote.
+- [Summer villa rental in Kemer](en/blog/summer-villa-rental-in-kemer): Air-conditioned villas with kitchens for up to six guests, a shared outdoor pool, summer holiday dates, a night-count calculator and an enquiry message builder.
 - [Short Stay Villa Rental in Kemer](/en/blog/short-stay-villa-rental-in-kemer): A guide to two- and three-night villa stays in Kemer, weekend breaks, family accommodation, arrival and departure date comparisons, and direct booking enquiries.
 - [15-day villa rental in Kemer](en/blog/15-day-villa-rental-in-kemer): Departure date comparison for 14- and 15-night stays, family holiday planning, furnished villas and total price enquiries.
 - [Rent an entire villa in Kemer](en/blog/rent-an-entire-villa-in-kemer): Exclusive use of the whole villa, shared pool and garden, villa layout, accommodation preferences and enquiry message builder.
@@ -94,6 +104,11 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Galerie](de/galerie): Fotos der Villen, des Gartens, des Pools und der Gemeinschaftsbereiche.
 - [Journal](de/blog): Reiseführer für Kemer und Beiträge zum Villenurlaub.
 - [Kontakt](de/kontakt): Adresse, Telefon, WhatsApp, E-Mail und Standortinformationen.
+- [Kleine Villenanlage in Kemer](de/blog/kleine-villenanlage-in-kemer): Alleinige Nutzung einer ganzen Villa in einer Anlage mit acht Häusern, gemeinsamer Außenpool und Orangenhain, drei Villenkategorien sowie eine Angebotsanfrage für ein oder zwei Häuser mit separater Gästeverteilung.
+- [Villenbewertungen und Vergleich in Kemer](de/blog/villen-in-kemer-bewertungen-und-vergleich): Gästebewertungen einordnen, Bewertungsskalen und Anzahl der Rezensionen vergleichen sowie Villenkategorien, Gemeinschaftsbereiche und Buchungsbedingungen prüfen.
+- [Villa für die Flitterwochen in Kemer](de/blog/villa-fuer-die-flitterwochen-in-kemer): Eine ganze Villa für zwei Gäste, Balkone, Gemeinschaftspool und -garten, Planung des ersten vollen Urlaubstages und Erstellung einer Angebotsanfrage.
+- [Günstige Villa in Kemer mieten](de/blog/guenstige-villa-in-kemer-mieten): Vergleich des Urlaubsbudgets einschließlich Unterkunft, Fahrtkosten und Verpflegung, Kosten pro Nacht und Person sowie Angebotsanfragen.
+- [Sommervilla in Kemer mieten](de/blog/sommervilla-in-kemer-mieten): Klimatisierte Villen mit eigener Küche für bis zu sechs Gäste, gemeinsamer Außenpool, Reisedaten für den Sommerurlaub, Berechnung der Übernachtungen und Erstellung einer Angebotsanfrage.
 - [Villa in Kemer fürs Wochenende mieten](/de/blog/villa-in-kemer-fuers-wochenende-mieten): Informationen zur Villenmiete für zwei oder drei Nächte, zum Wochenend- und Familienurlaub, zur Auswahl der An- und Abreisetermine sowie zur direkten Buchungsanfrage.
 - [Villa für 15 Tage in Kemer mieten](de/blog/villa-fuer-15-tage-in-kemer-mieten): Vergleich der Abreisetermine für 14 und 15 Nächte, Familienurlaubsplanung, möblierte Villen und Gesamtpreisanfragen.
 - [Eine ganze Villa in Kemer mieten](de/blog/ganze-villa-in-kemer-mieten): Alleinige Nutzung der gesamten Villa, Gemeinschaftspool und -garten, Lage der Villen, Unterkunftswünsche und Erstellung einer Angebotsanfrage.
@@ -132,6 +147,11 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Галерея](ru/galereya): Фотографии вилл, сада, бассейна и общих зон.
 - [Журнал](ru/blog): Путеводители по Кемеру и статьи об отдыхе на вилле.
 - [Контакты](ru/kontakty): Адрес, телефон, WhatsApp, электронная почта и местоположение.
+- [Вилла в небольшом комплексе в Кемере](ru/blog/villa-v-nebolshom-komplekse-v-kemere): Аренда целой виллы в комплексе из восьми домов, общий открытый бассейн и апельсиновый сад, три категории вилл и подготовка запроса на один или два дома с отдельным распределением гостей.
+- [Отзывы и сравнение вилл в Кемере](ru/blog/otzyvy-i-sravnenie-vill-v-kemere): Оценка отзывов гостей, сравнение шкал оценок и количества отзывов, категорий вилл, общих зон и условий бронирования.
+- [Вилла для медового месяца в Кемере](ru/blog/villa-dlya-medovogo-mesyatsa-v-kemere): Целая вилла для двоих, балконы, общий бассейн и сад, план первого полного дня отдыха и подготовка запроса стоимости.
+- [Аренда недорогой виллы в Кемере](ru/blog/snyat-nedoroguyu-villu-v-kemere): Сравнение бюджета отдыха с учётом аренды, транспорта и питания, расходов за ночь и на одного гостя, запрос стоимости проживания.
+- [Аренда виллы летом в Кемере](ru/blog/arenda-villy-letom-v-kemere): Виллы с кондиционером и кухней для шести гостей, общий открытый бассейн, даты летнего отдыха, расчёт числа ночей и подготовка запроса стоимости.
 - [Посуточная аренда виллы в Кемере](/ru/blog/posutochnaya-arenda-villy-v-kemere): Руководство по аренде виллы на две или три ночи, семейному отдыху на выходных, сравнению дат заезда и выезда и прямому запросу стоимости проживания.
 - [Снять виллу на 15 дней в Кемере](ru/blog/snyat-villu-na-15-dney-v-kemere): Сравнение дат выезда при проживании на 14 и 15 ночей, планирование семейного отдыха, меблированные виллы и запрос полной стоимости.
 - [Снять виллу целиком в Кемере](ru/blog/snyat-villu-tselikom-v-kemere): Вся вилла в распоряжении одной семьи или компании, общий бассейн и сад, расположение домов, выбор предпочтений и подготовка запроса стоимости.

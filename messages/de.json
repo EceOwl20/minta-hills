@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "villaComplexRental": {
+  "title": "Kleine Villenanlage in Kemer | Familienurlaub bei Minta Hills",
+  "excerpt": "Mieten Sie eine Villa mit drei Schlafzimmern in Kemer. Entdecken Sie den gemeinsamen Pool und den Orangenhain. Fragen Sie ein oder zwei Häuser an.",
+  "imageAlt": "Luftaufnahme der acht Villen von Minta Hills und des Gemeinschaftspools"
+},
   "villaReviewsComparison": {
   "title": "Villen in Kemer im Vergleich | Gästebewertungen und Erfahrungen",
   "excerpt": "Lesen Sie Gästebewertungen zu Minta Hills in Kemer. Vergleichen Sie drei Villentypen, den Blick vom Balkon und die Kosten für Ihren Familienurlaub.",
@@ -1428,6 +1433,7 @@
 "17": "Günstige Villa in Kemer mieten",
 "18": "Villa für die Flitterwochen in Kemer",
 "19": "Villenbewertungen und Vergleich in Kemer",
+"20": "Kleine Villenanlage in Kemer",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2516,6 +2522,73 @@
       "ratingRange": "Geben Sie einen Wert zwischen 0 und dem Höchstwert der gewählten Skala ein.",
       "invalidReviews": "Geben Sie eine gültige ganze Zahl ab 1 ein."
     }
+  },
+
+  "VillaComplexEnquiryBuilder": {
+    "title": "Eine Anfrage für ein oder zwei Villen vorbereiten",
+    "description": "Wählen Sie die Anzahl der Villen sowie die Gäste und die gewünschte Kategorie für jedes Haus separat aus.",
+    "propertyInfo": "Jede Villa steht vollständig den Gästen einer Buchung zur Verfügung. Außenpool und Orangenhain werden gemeinsam genutzt. Die Anlage liegt nicht direkt am Strand.",
+    "villaCountLabel": "Für wie viele Villen möchten Sie ein Angebot anfragen?",
+    "villaCount": "{count, plural, one {# Villa} other {# Villen}}",
+    "capacityHelp": "Jede Villa bietet Platz für bis zu sechs Gäste einschließlich Kindern. In diesem Tool wählen Sie mindestens einen Erwachsenen pro Haus und höchstens zwei Villen. Fragen Sie das Team nach anderen Gruppenkonstellationen.",
+    "villaLabel": "Villa {number}",
+    "adults": "Erwachsene",
+    "children": "Kinder",
+    "categoryLabel": "Villenkategorie",
+    "categories": {
+      "any": "Keine Präferenz",
+      "corner": "Eckvilla",
+      "standard": "Standardvilla",
+      "promo": "Promo-Villa"
+    },
+    "categoryTips": {
+      "any": "Bitten Sie um ein Angebot, um verfügbare Kategorien und Lagen zu vergleichen.",
+      "corner": "Auf einer Seite befindet sich keine Nachbarvilla. Die Gemeinschaftsbereiche stehen weiterhin anderen Gästen zur Verfügung.",
+      "standard": "Der Balkonblick und die Lage des Hauses innerhalb der Anlage können variieren.",
+      "promo": "Die Sicht nach vorne kann teilweise eingeschränkt sein. Grundriss und Ausstattung entsprechen den anderen Kategorien."
+    },
+    "errors": {
+      "invalidAdults": "Wählen Sie pro Haus eine ganze Zahl zwischen 1 und 6 Erwachsenen.",
+      "invalidChildren": "Wählen Sie pro Haus eine ganze Zahl zwischen 0 und 5 Kindern.",
+      "invalidCategory": "Wählen Sie eine gültige Villenkategorie.",
+      "capacityExceeded": "Für dieses Haus wurden {count} Gäste ausgewählt. Pro Villa sind höchstens sechs Gäste möglich. Passen Sie die Verteilung selbst an."
+    },
+    "villaGuests": "{count, plural, one {# Gast in dieser Villa} other {# Gäste in dieser Villa}}",
+    "totalGuests": "Gäste insgesamt: {count}",
+    "nearbyLabel": "Wir möchten möglichst nahe beieinander wohnen",
+    "nearbyHelp": "Fügen Sie diesen Wunsch Ihrer Nachricht hinzu. Benachbarte oder nahe beieinanderliegende Häuser sind nicht garantiert.",
+    "privatePoolLabel": "Für uns kommt nur eine Villa mit Privatpool infrage",
+    "privatePoolWarning": "Außenpool und Garten bei Minta Hills werden gemeinsam genutzt. Es gibt keine Villen mit Privatpool. Mit dieser Auswahl kann kein Entwurf erstellt werden. Ändern Sie Ihre Auswahl, wenn ein Gemeinschaftspool infrage kommt, oder wenden Sie sich an das Team.",
+    "generateAction": "Anfrageentwurf erstellen",
+    "regenerateAction": "Neuen Entwurf erstellen",
+    "staleDraft": "Ihre Auswahl hat sich geändert. Ihre bisherige Nachricht bleibt erhalten, ist aber nicht mehr aktuell. Erstellen Sie einen neuen Entwurf oder kehren Sie zur früheren Auswahl zurück.",
+    "draftLabel": "Ihr Anfrageentwurf",
+    "draftPlaceholder": "Wählen Sie eine gültige Gästeverteilung und erstellen Sie einen Entwurf.",
+    "editHelp": "Bearbeiten Sie den Entwurf. Ergänzen Sie vor dem Absenden die An- und Abreisedaten und gegebenenfalls das Alter der Kinder zum Reisezeitpunkt.",
+    "copyAction": "Entwurf kopieren",
+    "copyHelp": "Fügen Sie den kopierten Text selbst in das Nachrichtenfeld auf der Kontaktseite ein. Der Entwurf wird nicht automatisch versendet.",
+    "copying": "Wird kopiert…",
+    "copied": "Entwurf kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Markieren und kopieren Sie den Text manuell (Strg/Cmd+C oder über das Kopiermenü Ihres Smartphones).",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "jumpAction": "Anfrage für ein oder zwei Villen vorbereiten",
+    "adultsCount": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+    "childrenCount": "{count, plural, one {# Kind} other {# Kinder}}",
+    "draft": {
+      "greeting": "Liebes Minta-Hills-Team,",
+      "villaCount": "Wir möchten ein Angebot für {count, plural, one {# Villa} other {# Villen}} für unseren Aufenthalt erhalten.",
+      "dates": "Anreise: [Datum]. Abreise: [Datum].",
+      "villa": "Villa {number}: {adults}, {children}. Gewünschte Kategorie: {category}.",
+      "total": "Gäste insgesamt: {count}.",
+      "childAges": "Alter der Kinder zum Reisezeitpunkt, nach Villa: [Alter ergänzen].",
+      "nearby": "Können Sie bestätigen, ob die beiden Villen nahe beieinanderliegen können, und gegebenenfalls benachbarte Häuser anbieten?",
+      "sharedPool": "Uns ist bewusst, dass Außenpool und Orangenhain gemeinsam genutzt werden.",
+      "request": "Können Sie für unsere Reisedaten die Verfügbarkeit, den Gesamtpreis je Villa und für den gesamten Aufenthalt einschließlich aller obligatorischen Gebühren, die Währung sowie die Zahlungs- und Stornierungsbedingungen mitteilen?",
+      "thanks": "Vielen Dank."
+    },
+    "disclaimer": "Dieses Tool prüft weder Preise noch Verfügbarkeit, reserviert keine Villa und versendet keine Nachricht. Angaben werden nicht automatisch in den Buchungskalender oder das Kontaktformular übertragen. Bitte bestätigen Sie die Mindestaufenthaltsdauer für Ihre Reisedaten und weitere Bedingungen mit der Unterkunft.",
+    "noScript": "Aktivieren Sie JavaScript, um einen Anfrageentwurf zu erstellen, oder kontaktieren Sie das Team über die untenstehenden Links."
   }
 
 }

@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "villaComplexRental"
   | "villaReviewsComparison"
   | "honeymoonVilla"
   | "affordableVillaRental"
@@ -36,6 +37,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "villaComplexRental"
   | "villaReviewsComparison"
   | "honeymoonVilla"
   | "affordableVillaRental"
@@ -72,6 +74,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "villaComplexRental",
+  slugs: {
+    tr: "kemer-site-icinde-kiralik-villa",
+    en: "small-villa-complex-in-kemer",
+    de: "kleine-villenanlage-in-kemer",
+    ru: "villa-v-nebolshom-komplekse-v-kemere",
+  },
+  image: "/images/exteriors/new/genel5.jpg",
+  publishedAt: "2026-12-18",
+  status: "published",
+},
   {
   id: "villaReviewsComparison",
   slugs: {

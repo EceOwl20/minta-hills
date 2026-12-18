@@ -48,6 +48,7 @@ import VillaReviewComparisonCalculator from "@/components/blog/VillaReviewCompar
 import CommercialReviewSourceLink, {
   type ReviewPlatform,
 } from "@/components/blog/CommercialReviewSourceLink";
+import VillaComplexEnquiryBuilder from "@/components/blog/VillaComplexEnquiryBuilder";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -561,12 +562,7 @@ function renderArticleWidget(
       );
 
     case "villaScopeSelector":
-      return (
-        <VillaScopeSelector
-          locale={locale}
-          landingGroup={landingGroup}
-        />
-      );
+      return <VillaScopeSelector locale={locale} landingGroup={landingGroup} />;
 
     case "fifteenDayVillaEnquiryBuilder":
       return (
@@ -575,14 +571,14 @@ function renderArticleWidget(
           landingGroup={landingGroup}
         />
       );
-      case "shortStayVillaEnquiryBuilder":
-  return (
-    <ShortStayVillaEnquiryBuilder
-      locale={locale}
-      landingGroup={landingGroup}
-    />
-  );
-  case "summerVillaEnquiryBuilder":
+    case "shortStayVillaEnquiryBuilder":
+      return (
+        <ShortStayVillaEnquiryBuilder
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+    case "summerVillaEnquiryBuilder":
       return (
         <SummerVillaEnquiryBuilder
           locale={locale}
@@ -590,25 +586,28 @@ function renderArticleWidget(
         />
       );
 
-      case "affordableVillaBudgetCalculator":
-  return (
-    <AffordableVillaBudgetCalculator
-      locale={locale}
-      landingGroup={landingGroup}
-    />
-  );
+    case "affordableVillaBudgetCalculator":
+      return (
+        <AffordableVillaBudgetCalculator
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
 
-  case "honeymoonPlanner":
-  return (
-    <HoneymoonPlanner
-      locale={locale}
-      landingGroup={landingGroup}
-    />
-  );
+    case "honeymoonPlanner":
+      return <HoneymoonPlanner locale={locale} landingGroup={landingGroup} />;
 
     case "villaReviewComparisonCalculator":
       return (
         <VillaReviewComparisonCalculator
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
+    case "villaComplexEnquiryBuilder":
+      return (
+        <VillaComplexEnquiryBuilder
           locale={locale}
           landingGroup={landingGroup}
         />
@@ -626,9 +625,9 @@ function renderArticleWidget(
 function getSectionEndWidgets(
   blocks: readonly CommercialBlogBlock[],
   sectionIds: Record<number, string> | undefined,
-  widgetsAfterSection: Readonly<
-    Partial<Record<string, readonly CommercialBlogWidget[]>>
-  > | undefined,
+  widgetsAfterSection:
+    | Readonly<Partial<Record<string, readonly CommercialBlogWidget[]>>>
+    | undefined,
 ) {
   const widgetsByEnd = new Map<number, readonly CommercialBlogWidget[]>();
   if (!sectionIds || !widgetsAfterSection) return widgetsByEnd;
@@ -697,6 +696,10 @@ function CommercialArticle({ postId, locale }: Props) {
       : -1;
 
   const sectionIds = getCommercialSectionIds(postId, locale);
+  const complexPhotoAfterTableIndex =
+    postId === "villaComplexRental" && sectionIds?.[0] === "complex"
+      ? content.blocks.findIndex((block) => block.type === "table")
+      : -1;
   const sectionEndWidgets = getSectionEndWidgets(
     content.blocks,
     sectionIds,
@@ -743,11 +746,23 @@ function CommercialArticle({ postId, locale }: Props) {
                 sectionId={sectionIds?.[index]}
               />
 
-              {block.type === "h2" && (
+              {block.type === "h2" &&
+                !(
+                  complexPhotoAfterTableIndex !== -1 &&
+                  sectionIds?.[index] === "complex"
+                ) && (
+                  <ArticleSectionPhotos
+                    postId={postId}
+                    locale={locale}
+                    sectionId={sectionIds?.[index]}
+                  />
+                )}
+
+              {index === complexPhotoAfterTableIndex && (
                 <ArticleSectionPhotos
                   postId={postId}
                   locale={locale}
-                  sectionId={sectionIds?.[index]}
+                  sectionId="complex"
                 />
               )}
 
@@ -857,22 +872,17 @@ export default async function CommercialBlogContent({
   const viewDetails = tRoom("common.viewRoom");
 
   // Localized villa map data
-  const locations: VillaLocationContent[] =
-    villaLocations.map((location) => ({
-      ...location,
+  const locations: VillaLocationContent[] = villaLocations.map((location) => ({
+    ...location,
 
-      slug: location.slugs[locale],
+    slug: location.slugs[locale],
 
-      title: tRoom(`${location.key}.title`),
+    title: tRoom(`${location.key}.title`),
 
-      description: tRoom(
-        `${location.key}.viewDescription`
-      ),
+    description: tRoom(`${location.key}.viewDescription`),
 
-      highlight: t(
-        `locations.${location.key}.highlight`
-      ),
-    }));
+    highlight: t(`locations.${location.key}.highlight`),
+  }));
 
   return (
     <>
@@ -922,10 +932,7 @@ export default async function CommercialBlogContent({
         </div>
       </section>
 
-      <CommercialArticle
-        postId={postId}
-        locale={locale}
-      />
+      <CommercialArticle postId={postId} locale={locale} />
     </>
   );
 }

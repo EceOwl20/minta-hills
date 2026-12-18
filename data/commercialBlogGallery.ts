@@ -125,6 +125,48 @@ export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory
   Record<CommercialBlogPostId, CommercialBlogImageConfig>
 > = {
 
+  villaComplexRental: {
+  showcasePhotoIds: [
+    "commercialOverview02",
+    "new-exteriors-poolgarden4",
+  ],
+
+  sectionPhotoIds: {
+    complex: [
+      "new-exteriors-genel4",
+    ],
+
+    small: [
+      "new-exteriors-garden1",
+      "walking01",
+    ],
+
+    stay: [
+      "new-interiors-kitchen4",
+      "new-interiors-saloon4",
+    ],
+
+    family: [
+      "new-interiors-doublebedroom3",
+      "new-interiors-doublebedroom4",
+    ],
+
+    pool: [
+      "new-exteriors-pool",
+      "new-exteriors-poolgarden3",
+    ],
+
+    categories: [
+      "villaExterior03",
+      "villaExterior04",
+    ],
+
+    together: [
+      "new-exteriors-genel6",
+    ],
+  },
+},
+
   villaReviewsComparison: {
   showcasePhotoIds: [
     "commercialOverview01",

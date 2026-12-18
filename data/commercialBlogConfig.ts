@@ -37,6 +37,7 @@ import { commercialSummerVillaRental } from "@/data/commercialSummerVillaRental"
 import { commercialAffordableVillaRental } from "@/data/commercialAffordableVillaRental";
 import { commercialHoneymoonVilla } from "@/data/commercialHoneymoonVilla";
 import { commercialVillaReviewsComparison } from "@/data/commercialVillaReviewsComparison";
+import { commercialVillaComplexRental } from "@/data/commercialVillaComplexRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -64,7 +65,8 @@ export type CommercialBlogWidget =
   | "shortStayVillaEnquiryBuilder"
   | "affordableVillaBudgetCalculator"
   | "honeymoonPlanner"
-  | "villaReviewComparisonCalculator";
+  | "villaReviewComparisonCalculator"
+  | "villaComplexEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -117,6 +119,76 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [20] Villa Complex Rental
+villaComplexRental: {
+  content: commercialVillaComplexRental,
+  faqId: "villa-complex-rental-blog-faq-heading",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterSection: {
+    together: [
+      "villaComplexEnquiryBuilder",
+    ],
+  },
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        complex: "Kemer’de site içinde villa kiraladığınızda hangi alanlar size ait olur?",
+        small: "Sekiz villalı küçük bir tesisin içinde bir gün nasıl geçer?",
+        residence: "Rezidans villa ararken hangi hizmetleri sormalısınız?",
+        stay: "Kemer’de villa tesisinde konaklarken evin günlük düzeni",
+        family: "Aile için villa kompleksi seçerken oda düzenini nasıl kurarsınız?",
+        pool: "Bahçeyi ve ortak havuzu yıl boyunca nasıl kullanabilirsiniz?",
+        categories: "Aynı yerleşkede Köşe, Standart ve Promo Villa nasıl seçilir?",
+        together: "İki aile aynı villa sitesinde ayrı evlerde kalabilir mi?",
+        location: "Arslanbucak’tan Kemer’e ve sahile nasıl bir gün planlanır?",
+        rent: "Kemer’de villa kompleksi içinde kiralık villa için nasıl teklif alırsınız?",
+      },
+
+      en: {
+        complex: "Which parts of the villa complex are yours to use?",
+        small: "Eight houses in an orange grove",
+        residence: "What do “residences & villas” listings in Kemer include?",
+        categories: "Where would you like to stay on the grounds?",
+        family: "A family villa complex in Kemer for three generations",
+        stay: "Living in your villa between outings",
+        pool: "Sharing the pool and garden through the seasons",
+        together: "Can two families stay in separate villas on the same site?",
+        location: "From Arslanbucak to Kemer and the coast",
+        rent: "How to rent a villa in our Kemer complex",
+      },
+
+      de: {
+        complex: "Was gehört zu meiner Villa in der Anlage?",
+        small: "Wie klein ist eine kleine Villenanlage in Kemer?",
+        residence: "Villa, Ferienresidenz oder Apartment in Kemer?",
+        family: "Für wen eignet sich eine Familienvilla in unserer Anlage in Kemer?",
+        stay: "Ein Urlaubstag zwischen Küche, Balkon und Garten",
+        pool: "Wie teilen sich die Gäste den Pool und den Orangenhain?",
+        categories: "Wo liegt Ihre Villa innerhalb der Anlage?",
+        together: "Mit zwei Familien in derselben Villenanlage Urlaub machen",
+        location: "Von Arslanbucak ins Zentrum von Kemer und ans Meer",
+        rent: "So mieten Sie eine Villa in unserer Villenanlage in Kemer",
+      },
+
+      ru: {
+        complex: "Что входит в аренду виллы на территории комплекса в Кемере",
+        small: "Как выглядит небольшой комплекс из восьми вилл",
+        residence: "Вилла или апартаменты в резиденции в Кемере",
+        stay: "Один день на вилле от завтрака до позднего ужина",
+        family: "Семейные виллы в комплексе в Кемере для разных поколений",
+        pool: "Общий бассейн и апельсиновый сад по сезонам",
+        categories: "Где стоит ваш дом в комплексе Minta Hills",
+        together: "Как отдохнуть двумя семьями на территории одного комплекса",
+        location: "Из Арсланбуджака к морю, в центр Кемера и в Фазелис",
+        rent: "Как снять виллу в комплексе вилл в Кемере",
+      },
+    },
+  },
+},
 
   // [19] Villa Reviews and Comparison
 villaReviewsComparison: {

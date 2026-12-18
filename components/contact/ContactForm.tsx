@@ -61,6 +61,7 @@ const commercialLandingGroups = [
   "17",
   "18",
   "19",
+  "20",
   "22",
   "23",
   "24",

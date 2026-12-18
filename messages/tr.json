@@ -936,6 +936,11 @@
 },
 
 "BlogPosts": {
+  "villaComplexRental": {
+  "title": "Kemer Villa Sitesinde Konaklama | Portakal Bahçesinde Sekiz Ev",
+  "excerpt": "Kemer’de sekiz villalı Minta Hills’te evinizin tamamı size ait. Ortak havuzu, bahçeyi ve üç villa tipini inceleyin. Bir veya iki ev için teklif alın.",
+  "imageAlt": "Minta Hills’te sekiz villanın ve ortak açık havuzun yukarıdan görünümü"
+},
   "villaReviewsComparison": {
   "title": "Kemer Villa Yorumları ve Kiralık Villa Karşılaştırması",
   "excerpt": "Kemer’de villa kiralayanların yorumlarını okuyun. Minta Hills’te üç villa tipini, balkon manzarasını, ortak havuzu ve teklif koşullarını karşılaştırın.",
@@ -1428,6 +1433,7 @@
 "17": "Kemer uygun fiyatlı villa kiralama",
 "18": "Kemer balayı villası",
 "19": "Kemer villa yorumları ve karşılaştırma",
+"20": "Kemer site ve rezidans villaları",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -2513,6 +2519,73 @@
       "ratingRange": "Puan 0 ile seçtiğiniz ölçeğin üst sınırı arasında olmalıdır.",
       "invalidReviews": "En az 1 olan geçerli bir tam sayı girin."
     }
+  },
+
+  "VillaComplexEnquiryBuilder": {
+    "title": "Bir veya iki villa için teklif mesajı hazırlayın",
+    "description": "Villa sayısını, her evde kalacak misafirleri ve kategori tercihlerinizi ayrı ayrı seçin.",
+    "propertyInfo": "Her villa bir rezervasyondaki misafirlere ayrılır. Açık havuz ve portakal bahçesi ortak kullanımlıdır. Tesis denize sıfır değildir.",
+    "villaCountLabel": "Kaç villa için teklif almak istiyorsunuz?",
+    "villaCount": "{count} villa",
+    "capacityHelp": "Her villa en fazla 6 kişiliktir (çocuklar dahil). Bu araçta her ev için en az bir yetişkin ve en fazla iki villa seçilir. Daha farklı grup düzenleri için ekibe danışın.",
+    "villaLabel": "Villa {number}",
+    "adults": "Yetişkin",
+    "children": "Çocuk",
+    "categoryLabel": "Villa kategorisi",
+    "categories": {
+      "any": "Fark etmez",
+      "corner": "Köşe Villa",
+      "standard": "Standart Villa",
+      "promo": "Promo Villa"
+    },
+    "categoryTips": {
+      "any": "Müsait kategorileri ve konumlarını karşılaştırmak için teklif isteyin.",
+      "corner": "Bir yanında komşu villa bulunmaz. Ortak alanlar diğer konuklarla paylaşılır.",
+      "standard": "Balkon manzarası ve evin yerleşkedeki konumu değişebilir.",
+      "promo": "Ön görüş kısmen sınırlı olabilir. İç plan ve donanım diğer kategorilerle aynıdır."
+    },
+    "errors": {
+      "invalidAdults": "Her ev için 1 ile 6 arasında tam sayı yetişkin seçin.",
+      "invalidChildren": "Her ev için 0 ile 5 arasında tam sayı çocuk seçin.",
+      "invalidCategory": "Geçerli bir villa kategorisi seçin.",
+      "capacityExceeded": "Bu ev için {count} kişi seçtiniz. En fazla 6 kişi konaklayabilir; misafir dağılımını kendiniz değiştirin."
+    },
+    "villaGuests": "Bu villada {count} misafir",
+    "totalGuests": "Seçilen toplam misafir: {count}",
+    "nearbyLabel": "Villaların birbirine yakın olmasını istiyoruz",
+    "nearbyHelp": "Yakınlık talebinizi mesaja ekleyin. Yan yana veya yakın konumda iki villa garanti edilmez.",
+    "privatePoolLabel": "Yalnızca özel havuzlu villa bizim için uygun",
+    "privatePoolWarning": "Minta Hills’te açık havuz ve bahçe ortak kullanımlıdır; özel havuzlu villa bulunmaz. Bu tercih işaretliyken teklif taslağı oluşturulamaz. Ortak havuz uygunsa tercihinizi kaldırabilir veya ekibe danışabilirsiniz.",
+    "generateAction": "Teklif taslağı oluştur",
+    "regenerateAction": "Yeni taslak oluştur",
+    "staleDraft": "Seçimleriniz değişti. Önceki mesajınız korunuyor ancak artık güncel değil. Yeni taslak oluşturun veya eski seçimlerinize dönün.",
+    "draftLabel": "Teklif mesajı taslağınız",
+    "draftPlaceholder": "Geçerli misafir dağılımını seçin ve taslak oluşturun.",
+    "editHelp": "Taslağı düzenleyin. Göndermeden önce giriş ve çıkış tarihlerini, varsa çocukların seyahat sırasındaki yaşlarını ekleyin.",
+    "copyAction": "Taslağı kopyala",
+    "copyHelp": "Kopyaladığınız metni iletişim sayfasındaki mesaja kendiniz yapıştırın. Taslak otomatik gönderilmez.",
+    "copying": "Kopyalanıyor…",
+    "copied": "Taslak kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Metni elle seçip kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "jumpAction": "Bir veya iki villa için talep oluştur",
+    "adultsCount": "{count} yetişkin",
+    "childrenCount": "{count} çocuk",
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "villaCount": "Konaklamamız için {count} villa hakkında teklif almak istiyoruz.",
+      "dates": "Giriş tarihi: [tarih]. Çıkış tarihi: [tarih].",
+      "villa": "Villa {number}: {adults}, {children}. Kategori tercihi: {category}.",
+      "total": "Toplam misafir: {count}.",
+      "childAges": "Çocukların seyahat sırasındaki yaşları (villa bazında): [yaşları ekleyin].",
+      "nearby": "İki villanın birbirine yakın olup olmadığını ve mümkünse yan yana seçenekleri teyit edebilir misiniz?",
+      "sharedPool": "Açık havuzun ve portakal bahçesinin ortak kullanıldığını biliyoruz.",
+      "request": "Belirttiğimiz tarihler için her villa ve tüm konaklama için zorunlu ücretler dahil toplam tutarı, para birimini, müsaitliği, ödeme ve iptal koşullarını paylaşabilir misiniz?",
+      "thanks": "Teşekkür ederiz."
+    },
+    "disclaimer": "Bu araç fiyat veya müsaitlik sorgulamaz, villa ayırmaz ve mesaj göndermez. Bilgiler takvime veya iletişim formuna otomatik aktarılmaz. Tarihinize özel minimum konaklama süresini ve diğer koşulları tesisle teyit edin.",
+    "noScript": "Teklif taslağını oluşturmak için JavaScript’i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın."
   }
 
 }

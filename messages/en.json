@@ -937,6 +937,11 @@
 },
 
 "BlogPosts": {
+  "villaComplexRental": {
+  "title": "Stay in a Small Villa Complex in Kemer",
+  "excerpt": "Rent a whole villa in an eight-house complex in Kemer. Explore the shared pool and orange grove, compare villa types and enquire about one or two homes.",
+  "imageAlt": "Aerial view of the eight Minta Hills villas and shared outdoor pool"
+},
   "villaReviewsComparison": {
   "title": "Kemer Villa Reviews and Comparisons | Minta Hills",
   "excerpt": "Read guest reviews of Minta Hills in Kemer, Antalya. Compare three villa options, bedroom layouts, shared spaces and the total cost of a family stay.",
@@ -1428,6 +1433,7 @@
 "17": "Affordable villa rental in Kemer",
 "18": "Honeymoon villa in Kemer",
 "19": "Kemer villa reviews and comparisons",
+"20": "Small villa complex in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2515,6 +2521,74 @@
       "ratingRange": "Enter a rating between 0 and the maximum of the selected scale.",
       "invalidReviews": "Enter a valid whole number of at least 1."
     }
+  },
+
+  "VillaComplexEnquiryBuilder": {
+    "title": "Prepare an enquiry for one or two villas",
+    "description": "Choose how many villas you would like, then select the guests and category preference for each home separately.",
+    "propertyInfo": "Each entire villa is reserved for the guests in one booking. The outdoor pool and orange grove are shared. The complex is not beachfront.",
+    "villaCountLabel": "How many villas would you like to enquire about?",
+    "villaCount": "{count, plural, one {# villa} other {# villas}}",
+    "capacityHelp": "Each villa accommodates up to six guests, including children. This tool accepts at least one adult per home and up to two villas. Ask the team about other group arrangements.",
+    "villaLabel": "Villa {number}",
+    "adults": "Adults",
+    "children": "Children",
+    "categoryLabel": "Villa category",
+    "categories": {
+      "any": "No preference",
+      "corner": "Corner Villa",
+      "standard": "Standard Villa",
+      "promo": "Promo Villa"
+    },
+    "categoryTips": {
+      "any": "Ask for an offer to compare available categories and locations.",
+      "corner": "There is no neighbouring villa on one side. Shared areas remain available to other guests.",
+      "standard": "Balcony views and the position of the house within the complex may vary.",
+      "promo": "The view to the front may be partly restricted. The interior layout and equipment are the same as in other categories."
+    },
+    "errors": {
+      "invalidAdults": "Select a whole number of adults between 1 and 6 for each home.",
+      "invalidChildren": "Select a whole number of children between 0 and 5 for each home.",
+      "invalidCategory": "Select a valid villa category.",
+      "capacityExceeded": "You selected {count} guests for this home. A villa accommodates up to six guests; adjust the guest allocation yourself."
+    },
+    "villaGuests": "{count, plural, one {# guest in this villa} other {# guests in this villa}}",
+    "totalGuests": "Total guests selected: {count}",
+    "nearbyLabel": "We would like the villas to be close together",
+    "nearbyHelp": "Add your proximity request to the message. Adjacent or nearby villas are not guaranteed.",
+    "privatePoolLabel": "We only want a villa with a private pool",
+    "privatePoolWarning": "The outdoor pool and garden at Minta Hills are shared; there are no villas with private pools. A draft cannot be created with this requirement selected. If a shared pool is suitable, change your selection or contact the team.",
+    "generateAction": "Create enquiry draft",
+    "regenerateAction": "Create new draft",
+    "staleDraft": "Your choices have changed. Your previous message is preserved but is no longer current. Create a new draft or return to your previous selections.",
+    "draftLabel": "Your enquiry message draft",
+    "draftPlaceholder": "Choose a valid guest allocation and create a draft.",
+    "editHelp": "Edit your draft. Before sending it, add your arrival and departure dates and, if applicable, the children's ages at the time of travel.",
+    "copyAction": "Copy draft",
+    "copyHelp": "Paste the copied text into the message field on the contact page yourself. The draft is not sent automatically.",
+    "copying": "Copying…",
+    "copied": "Draft copied.",
+    "manualCopy": "Automatic copying failed. Select and copy the text manually (Ctrl/Cmd+C or your phone's copy menu).",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "jumpAction": "Prepare an enquiry for one or two villas",
+    "adultsCount": "{count, plural, one {# adult} other {# adults}}",
+    "childrenCount": "{count, plural, one {# child} other {# children}}",
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "villaCount": "We would like an offer for {count, plural, one {# villa} other {# villas}} for our stay.",
+      "dates": "Check-in: [date]. Check-out: [date].",
+      "villa": "Villa {number}: {adults}, {children}. Preferred category: {category}.",
+      "total": "Total guests: {count}.",
+      "childAges": "Children’s ages at the time of travel, by villa: [add ages].",
+      "nearby": "Could you confirm whether the two villas can be located close together, including any adjacent options?",
+      "sharedPool": "We understand that the outdoor pool and orange grove are shared.",
+      "request": "For our dates, could you confirm availability, the total price for each villa and for the entire stay including all mandatory charges, the currency, payment terms and cancellation conditions?",
+      "thanks": "Thank you."
+    },
+    "disclaimer": "This tool does not check prices or availability, reserve villas or send messages. Information is not automatically transferred to the booking calendar or contact form. Confirm the minimum stay for your dates and other conditions with the property.",
+    "noScript": "Enable JavaScript to create an enquiry draft, or contact the team using the links below."
   }
+
 
 }
