@@ -13,6 +13,7 @@ import PagePreloader from "@/components/common/PagePreloader";
 import MintaHillsAssistant from "@/components/common/MintaHillsAssistant";
 import GoogleTagManager from "@/components/common/GoogleTagManager";
 import { siteConfig } from "@/data/site";
+import { getReservationUrl } from "@/lib/reservation";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -79,10 +80,10 @@ export default async function LocaleLayout({
           <FloatingActions />
           <CookieConsent />
           <GoogleTagManager />
-         <MintaHillsAssistant
+          <MintaHillsAssistant
             key={locale}
             locale={locale}
-            bookingUrl="https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+            bookingUrl={getReservationUrl(locale)}
           />
         </NextIntlClientProvider>
       </body>

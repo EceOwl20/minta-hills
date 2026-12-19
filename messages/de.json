@@ -1730,7 +1730,7 @@
   "resultLabel": "Ihre gesamte Aufenthaltsdauer",
   "nights": "{count, plural, one {# Nacht} other {# Nächte}}",
   "disclaimer": "Diese Berechnung zeigt lediglich die Aufenthaltsdauer. Sie garantiert weder den Preis noch die Verfügbarkeit oder einen durchgehenden Aufenthalt in derselben Villa.",
-  "calendarAction": "Offiziellen Buchungskalender auf Englisch öffnen"
+  "calendarAction": "Offiziellen Buchungskalender öffnen"
 },
 
 "PrivateVillaAreaSelector": {

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import type { BlogLocale } from "@/data/blog";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
 import type { CommercialLandingGroup } from "@/data/commercialBlogTracking";
+import { getReservationUrl } from "@/lib/reservation";
 
 type Props = {
   locale: BlogLocale;
@@ -13,13 +14,6 @@ type Props = {
 };
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
-
-const calendarUrls: Record<BlogLocale, string> = {
-  tr: "https://minta-hills-kemer.rezervasyonal.com/?language=tr",
-  en: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
-  de: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
-  ru: "https://minta-hills-kemer.rezervasyonal.com/ru/?language=ru",
-};
 
 function parseUtcDate(value: string): number | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -247,7 +241,7 @@ export default function SeasonalStayCalculator({
 
       {/* Official booking calendar */}
       <CommercialActionLink
-        href={calendarUrls[locale]}
+        href={getReservationUrl(locale)}
         eventName="booking_calendar_click"
         landingGroup={landingGroup}
         locale={locale}

@@ -12,7 +12,7 @@ export const siteConfig = {
   },
 
   phone: {
-    display: "+90 242 212 02 94",
+    display: "0 242 212 02 94",
     href: "tel:+902422120294",
     whatsapp: "902422120294",
   },

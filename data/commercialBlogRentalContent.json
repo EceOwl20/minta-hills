@@ -971,8 +971,8 @@
     "intro": "Sie möchten eine Villa in Kemer mieten und wissen, ob für Ihre Reisedaten ein Haus frei ist? Bei Minta Hills in Arslanbucak wohnen bis zu sechs Personen in einer Villa mit drei Schlafzimmern und eigener Küche. Nennen Sie uns auf der deutschen Kontaktseite Anreise, Abreise und Gästezahl. Wenn zwei Familien zu unterschiedlichen Zeiten kommen, geben Sie beide Zeiträume an. So können Sie vor der Buchung klären, welche Belegung passt und zu welchen Bedingungen der Aufenthalt angeboten wird.",
     "primaryAction": {
       "type": "link",
-      "text": "Verfügbarkeit prüfen – Buchungskalender auf Englisch",
-      "href": "https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+      "text": "Verfügbarkeit prüfen",
+      "href": "https://minta-hills-kemer.rezervasyonal.com/de/"
     },
     "blocks": [
       {
@@ -1263,8 +1263,8 @@
     ],
     "closingAction": {
       "type": "link",
-      "text": "Freie Reisetermine prüfen – Buchungskalender auf Englisch",
-      "href": "https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+      "text": "Freie Reisetermine prüfen",
+      "href": "https://minta-hills-kemer.rezervasyonal.com/de/"
     }
   }
 }

@@ -9,7 +9,7 @@
     "primaryAction": {
       "type": "link",
       "text": "Booking.com’da Minta Hills misafir yorumlarını okuyun",
-      "href": "https://www.booking.com/hotel/tr/minta-hills.html"
+      "href": "https://www.booking.com/hotel/tr/minta-hills.tr.html"
     },
     "blocks": [
       {
@@ -146,7 +146,7 @@
         "segments": [
           {
             "text": "Booking.com’daki Minta Hills değerlendirmelerinde",
-            "href": "https://www.booking.com/hotel/tr/minta-hills.html"
+            "href": "https://www.booking.com/hotel/tr/minta-hills.tr.html"
           },
           {
             "text": " bir konuk dışarıda vakit geçirebileceği alanı beğendiğini ve merkezi yakın bulduğunu anlatıyor. Merkeze uzaklığımız yaklaşık dört kilometre. Bu mesafeyi nasıl değerlendireceğiniz, sabah arabanıza binip tek seferde yola çıkmanıza veya gün içinde birkaç kez eve dönmenize bağlı."

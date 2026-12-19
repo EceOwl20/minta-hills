@@ -134,7 +134,10 @@ const remainingBlogLinks = blogLinks.slice(
               {bookingPlatforms.map((platform) => (
                 <a
                   key={platform.id}
-                  href={platform.href}
+                  href={
+                    platform.localizedUrls?.[locale] ??
+                    platform.href
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={platform.name}

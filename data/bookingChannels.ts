@@ -28,7 +28,7 @@ export const bookingChannels: readonly BookingChannel[] = [
     id: "booking",
     name: "Booking.com",
     logo: "/images/partners/booking.svg",
-    href: "https://www.booking.com/hotel/tr/minta-hills.html",
+    href: "https://www.booking.com/hotel/tr/minta-hills.tr.html",
 
     localizedUrls: {
       tr: "https://www.booking.com/hotel/tr/minta-hills.tr.html",
@@ -36,7 +36,7 @@ export const bookingChannels: readonly BookingChannel[] = [
       de: "https://www.booking.com/hotel/tr/minta-hills.de.html",
       ru: "https://www.booking.com/hotel/tr/minta-hills.ru.html",
     },
-    reviewHref: "https://www.booking.com/hotel/tr/minta-hills.html",
+    reviewHref: "https://www.booking.com/hotel/tr/minta-hills.tr.html",
     localizedReviewUrls: {
       tr: "https://www.booking.com/hotel/tr/minta-hills.tr.html",
       en: "https://www.booking.com/hotel/tr/minta-hills.en-gb.html",

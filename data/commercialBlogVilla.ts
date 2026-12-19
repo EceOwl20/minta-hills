@@ -1032,7 +1032,7 @@ export const commercialBlogVilla = {
     "primaryAction": {
       "type": "link",
       "text": "Verfügbarkeit prüfen",
-      "href": "https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+      "href": "https://minta-hills-kemer.rezervasyonal.com/de/"
     },
     "blocks": [
       {
@@ -1319,8 +1319,8 @@ export const commercialBlogVilla = {
     ],
     "closingAction": {
       "type": "link",
-      "text": "Freie Reisetermine prüfen – Buchungskalender auf Englisch",
-      "href": "https://minta-hills-kemer.rezervasyonal.com/en/?language=en"
+      "text": "Freie Reisetermine prüfen",
+      "href": "https://minta-hills-kemer.rezervasyonal.com/de/"
     }
   }
 } as const satisfies Record<BlogLocale, VillaBlogContent>;

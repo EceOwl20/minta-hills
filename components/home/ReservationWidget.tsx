@@ -3,7 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { buildReservationUrl } from "@/lib/reservation";
+import {
+  buildReservationUrl,
+  getLocalDateInputValue,
+} from "@/lib/reservation";
 import { hasCookieConsent } from "@/lib/cookieConsent";
 import { pushGoogleTagManagerEvent, trackBookingClick } from "@/lib/googleTagManager";
 import { getCommercialBlogTracking } from "@/data/commercialBlogTracking";
@@ -71,7 +74,7 @@ export default function ReservationWidget({
   const totalGuests = adults + children;
 const isGuestLimitReached = totalGuests >= MAX_GUESTS;
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = getLocalDateInputValue();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

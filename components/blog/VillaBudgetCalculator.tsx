@@ -10,6 +10,7 @@ import { useTranslations } from "next-intl";
 import type { BlogLocale } from "@/data/blog";
 import CommercialActionLink from "@/components/blog/CommercialActionLink";
 import type { CommercialLandingGroup } from "@/data/commercialBlogTracking";
+import { getReservationUrl } from "@/lib/reservation";
 
 type Props = {
   locale: BlogLocale;
@@ -36,13 +37,6 @@ const numberLocales: Record<BlogLocale, string> = {
   en: "en-GB",
   de: "de-DE",
   ru: "ru-RU",
-};
-
-const calendarUrls: Record<BlogLocale, string> = {
-  tr: "https://minta-hills-kemer.rezervasyonal.com/?language=tr",
-  en: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
-  de: "https://minta-hills-kemer.rezervasyonal.com/en/?language=en",
-  ru: "https://minta-hills-kemer.rezervasyonal.com/ru/?language=ru",
 };
 
 function parseUtcDate(value: string): number | null {
@@ -555,7 +549,7 @@ export default function VillaBudgetCalculator({
 
       {/* Booking calendar remains available without JavaScript */}
       <CommercialActionLink
-        href={calendarUrls[locale]}
+        href={getReservationUrl(locale)}
         eventName="booking_calendar_click"
         landingGroup={landingGroup}
         locale={locale}
