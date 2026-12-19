@@ -28,15 +28,19 @@ export default async function CommercialArticleIntro({
   locale,
 }: Props) {
   const config = getCommercialBlogConfig(postId);
-
   const content = config.content[locale];
 
-  const isVillaComplex = postId === "villaComplexRental";
+  const jumpNamespace =
+    postId === "villaComplexRental"
+      ? "VillaComplexEnquiryBuilder"
+      : postId === "furnishedVillaRental"
+        ? "FurnishedVillaEnquiryBuilder"
+        : null;
 
-  const tComplex = isVillaComplex
+  const tJump = jumpNamespace
     ? await getTranslations({
         locale,
-        namespace: "VillaComplexEnquiryBuilder",
+        namespace: jumpNamespace,
       })
     : null;
 
@@ -67,7 +71,7 @@ export default async function CommercialArticleIntro({
           : content.intro}
       </span>
 
-      {isVillaComplex && tComplex ? (
+      {tJump ? (
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <CommercialActionLink
             href={content.primaryAction.href}
@@ -84,7 +88,7 @@ export default async function CommercialArticleIntro({
             href="#villa-request"
             className={baseActionClassName}
           >
-            {tComplex("jumpAction")}
+            {tJump("jumpAction")}
           </a>
         </div>
       ) : postId !== "villaReviewsComparison" ? (

@@ -4,6 +4,7 @@ export type BlogLocale =
   (typeof routing.locales)[number];
 
 export type BlogPostId =
+  | "furnishedVillaRental"
   | "villaComplexRental"
   | "villaReviewsComparison"
   | "honeymoonVilla"
@@ -37,6 +38,7 @@ export type BlogPostId =
 
 export type CommercialBlogPostId = Extract<
   BlogPostId,
+  | "furnishedVillaRental"
   | "villaComplexRental"
   | "villaReviewsComparison"
   | "honeymoonVilla"
@@ -74,6 +76,18 @@ export type BlogPostConfig = {
 };
 
 export const blogPosts = [
+  {
+  id: "furnishedVillaRental",
+  slugs: {
+    tr: "kemer-esyali-kiralik-villa",
+    en: "furnished-villa-rental-in-kemer",
+    de: "moeblierte-villa-in-kemer",
+    ru: "meblirovannaya-villa-v-kemere",
+  },
+  image: "/images/interiors/new/kitchen2.jpg",
+  publishedAt: "2026-12-19",
+  status: "published",
+},
   {
   id: "villaComplexRental",
   slugs: {

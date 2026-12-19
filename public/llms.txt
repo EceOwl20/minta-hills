@@ -18,6 +18,7 @@ Türkçe temel sayfalar, tesis bilgileri ve Kemer gezi rehberleri.
 - [Galeri](tr/galeri): Villalar, bahçe, havuz ve ortak alanların fotoğrafları.
 - [Journal](tr/blog): Kemer gezi rehberleri ve villa tatili yazıları.
 - [İletişim](tr/iletisim): Adres, telefon, WhatsApp, e-posta ve konum bilgileri.
+- [Kemer'de eşyalı kiralık villa](tr/blog/kemer-esyali-kiralik-villa): Üç yatak odalı, altı kişilik eşyalı villalar, donanımlı mutfak, bulaşık ve çamaşır makinesi, valiz hazırlığı ve ihtiyaçlara göre bilgi talebi mesajı hazırlama.
 - [Kemer'de site içinde kiralık villa](tr/blog/kemer-site-icinde-kiralik-villa): Sekiz villalı yerleşkede villanın tamamının özel kullanımı, ortak havuz ve portakal bahçesi, üç villa kategorisi ve bir veya iki villa için ayrı misafir dağılımıyla teklif mesajı hazırlama.
 - [Kemer villa yorumları ve kiralık villa karşılaştırması](tr/blog/kemer-villa-yorumlari-ve-karsilastirma): Misafir yorumlarını değerlendirme, farklı puan ölçeklerini ve yorum sayılarını karşılaştırma, villa kategorileri, ortak alanlar ve rezervasyon koşulları.
 - [Kemer'de balayı villası](tr/blog/kemer-balayi-villasi): İki kişilik villa tatili, villanın tamamının özel kullanımı, balkonlar, ortak havuz ve bahçe, ilk tam günün planlanması ve teklif mesajı hazırlama.
@@ -61,6 +62,7 @@ English pages covering the property, its facilities and Kemer travel guides.
 - [Gallery](en/gallery): Photos of the villas, garden, pool and shared areas.
 - [Journal](en/blog): Kemer travel guides and villa holiday articles.
 - [Contact](en/contact): Address, phone, WhatsApp, email and location details.
+- [Furnished villa rental in Kemer](en/blog/furnished-villa-rental-in-kemer): Furnished three-bedroom villas for up to six guests, equipped kitchens, dishwashers and washing machines, packing guidance and a personalised enquiry message.
 - [Small villa complex in Kemer](en/blog/small-villa-complex-in-kemer): Exclusive use of a whole villa within an eight-house complex, a shared outdoor pool and orange grove, three villa categories and an enquiry builder for one or two homes with separate guest allocations.
 - [Kemer villa reviews and comparisons](en/blog/kemer-villa-reviews-and-comparisons): How to interpret guest reviews, compare rating scales and review counts, evaluate villa categories and shared spaces, and review booking conditions.
 - [Honeymoon villa in Kemer](en/blog/honeymoon-villa-in-kemer): A whole villa for two guests, balconies, a shared pool and garden, first full-day planning and an enquiry message builder.
@@ -104,6 +106,7 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Galerie](de/galerie): Fotos der Villen, des Gartens, des Pools und der Gemeinschaftsbereiche.
 - [Journal](de/blog): Reiseführer für Kemer und Beiträge zum Villenurlaub.
 - [Kontakt](de/kontakt): Adresse, Telefon, WhatsApp, E-Mail und Standortinformationen.
+- [Möblierte Villa in Kemer mieten](de/blog/moeblierte-villa-in-kemer): Möblierte Villen mit drei Schlafzimmern für bis zu sechs Personen, ausgestattete Küche, Geschirrspüler und Waschmaschine, Packtipps und Erstellung einer individuellen Anfrage.
 - [Kleine Villenanlage in Kemer](de/blog/kleine-villenanlage-in-kemer): Alleinige Nutzung einer ganzen Villa in einer Anlage mit acht Häusern, gemeinsamer Außenpool und Orangenhain, drei Villenkategorien sowie eine Angebotsanfrage für ein oder zwei Häuser mit separater Gästeverteilung.
 - [Villenbewertungen und Vergleich in Kemer](de/blog/villen-in-kemer-bewertungen-und-vergleich): Gästebewertungen einordnen, Bewertungsskalen und Anzahl der Rezensionen vergleichen sowie Villenkategorien, Gemeinschaftsbereiche und Buchungsbedingungen prüfen.
 - [Villa für die Flitterwochen in Kemer](de/blog/villa-fuer-die-flitterwochen-in-kemer): Eine ganze Villa für zwei Gäste, Balkone, Gemeinschaftspool und -garten, Planung des ersten vollen Urlaubstages und Erstellung einer Angebotsanfrage.
@@ -147,6 +150,7 @@ Deutsche Seiten zur Anlage, ihrer Ausstattung und Reiseführer für Kemer.
 - [Галерея](ru/galereya): Фотографии вилл, сада, бассейна и общих зон.
 - [Журнал](ru/blog): Путеводители по Кемеру и статьи об отдыхе на вилле.
 - [Контакты](ru/kontakty): Адрес, телефон, WhatsApp, электронная почта и местоположение.
+- [Аренда меблированной виллы в Кемере](ru/blog/meblirovannaya-villa-v-kemere): Меблированные виллы с тремя спальнями на шесть гостей, оборудованная кухня, посудомоечная и стиральная машины, список вещей и подготовка индивидуального запроса.
 - [Вилла в небольшом комплексе в Кемере](ru/blog/villa-v-nebolshom-komplekse-v-kemere): Аренда целой виллы в комплексе из восьми домов, общий открытый бассейн и апельсиновый сад, три категории вилл и подготовка запроса на один или два дома с отдельным распределением гостей.
 - [Отзывы и сравнение вилл в Кемере](ru/blog/otzyvy-i-sravnenie-vill-v-kemere): Оценка отзывов гостей, сравнение шкал оценок и количества отзывов, категорий вилл, общих зон и условий бронирования.
 - [Вилла для медового месяца в Кемере](ru/blog/villa-dlya-medovogo-mesyatsa-v-kemere): Целая вилла для двоих, балконы, общий бассейн и сад, план первого полного дня отдыха и подготовка запроса стоимости.

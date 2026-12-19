@@ -49,6 +49,7 @@ import CommercialReviewSourceLink, {
   type ReviewPlatform,
 } from "@/components/blog/CommercialReviewSourceLink";
 import VillaComplexEnquiryBuilder from "@/components/blog/VillaComplexEnquiryBuilder";
+import FurnishedVillaEnquiryBuilder from "@/components/blog/FurnishedVillaEnquiryBuilder";
 
 type Props = {
   postId: CommercialBlogPostId;
@@ -613,6 +614,14 @@ function renderArticleWidget(
         />
       );
 
+    case "furnishedVillaEnquiryBuilder":
+      return (
+        <FurnishedVillaEnquiryBuilder
+          locale={locale}
+          landingGroup={landingGroup}
+        />
+      );
+
     default: {
       const exhaustive: never = widget;
       return exhaustive;
@@ -696,8 +705,16 @@ function CommercialArticle({ postId, locale }: Props) {
       : -1;
 
   const sectionIds = getCommercialSectionIds(postId, locale);
-  const complexPhotoAfterTableIndex =
-    postId === "villaComplexRental" && sectionIds?.[0] === "complex"
+  const photoAfterTableSectionId =
+    postId === "villaComplexRental"
+      ? "complex"
+      : postId === "furnishedVillaRental"
+        ? "furnished"
+        : undefined;
+
+  const photoAfterTableIndex =
+    photoAfterTableSectionId !== undefined &&
+    sectionIds?.[0] === photoAfterTableSectionId
       ? content.blocks.findIndex((block) => block.type === "table")
       : -1;
   const sectionEndWidgets = getSectionEndWidgets(
@@ -748,8 +765,8 @@ function CommercialArticle({ postId, locale }: Props) {
 
               {block.type === "h2" &&
                 !(
-                  complexPhotoAfterTableIndex !== -1 &&
-                  sectionIds?.[index] === "complex"
+                  photoAfterTableIndex !== -1 &&
+                  sectionIds?.[index] === photoAfterTableSectionId
                 ) && (
                   <ArticleSectionPhotos
                     postId={postId}
@@ -758,11 +775,11 @@ function CommercialArticle({ postId, locale }: Props) {
                   />
                 )}
 
-              {index === complexPhotoAfterTableIndex && (
+              {index === photoAfterTableIndex && (
                 <ArticleSectionPhotos
                   postId={postId}
                   locale={locale}
-                  sectionId="complex"
+                  sectionId={photoAfterTableSectionId}
                 />
               )}
 

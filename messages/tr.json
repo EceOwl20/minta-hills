@@ -936,6 +936,13 @@
 },
 
 "BlogPosts": {
+  "furnishedVillaRental": {
+  "title": "Kemer Eşyalı Kiralık Villa | Minta Hills’te Neler Var?",
+  "excerpt": "Kemer’de üç yatak odalı eşyalı villanızı inceleyin. Mutfak, bulaşık ve çamaşır makinesi evinizde. Valiz listenizi hazırlayın, tarihleriniz için fiyat isteyin.",
+  "seoTitle": "Kemer Eşyalı Kiralık Villa | Donanımlı Mutfak | Minta Hills",
+  "metaDescription": "Kemer’de üç yatak odalı eşyalı villanızı inceleyin. Mutfak, bulaşık ve çamaşır makinesi evinizde. Valiz listenizi hazırlayın, tarihleriniz için fiyat isteyin.",
+  "imageAlt": "Minta Hills villasında salona açılan mutfak ve elektrikli ocak"
+},
   "villaComplexRental": {
   "title": "Kemer Villa Sitesinde Konaklama | Portakal Bahçesinde Sekiz Ev",
   "excerpt": "Kemer’de sekiz villalı Minta Hills’te evinizin tamamı size ait. Ortak havuzu, bahçeyi ve üç villa tipini inceleyin. Bir veya iki ev için teklif alın.",
@@ -1434,6 +1441,7 @@
 "18": "Kemer balayı villası",
 "19": "Kemer villa yorumları ve karşılaştırma",
 "20": "Kemer site ve rezidans villaları",
+"21": "Kemer eşyalı kiralık villa",
       "22": "Modern kır villası",
       "23": "Villa kapasitesi ve yatak düzeni",
       "24": "Yaz-kış villa kiralama"
@@ -2586,6 +2594,59 @@
     },
     "disclaimer": "Bu araç fiyat veya müsaitlik sorgulamaz, villa ayırmaz ve mesaj göndermez. Bilgiler takvime veya iletişim formuna otomatik aktarılmaz. Tarihinize özel minimum konaklama süresini ve diğer koşulları tesisle teyit edin.",
     "noScript": "Teklif taslağını oluşturmak için JavaScript’i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın."
+  },
+
+  "FurnishedVillaEnquiryBuilder": {
+    "title": "Valiz listenizi hazırlayın, ihtiyaçlarınızı bize sorun",
+    "description": "Villaya gelmeden önce teyit etmek istediğiniz eşyaları seçin ve kendi bilgi talebi mesajınızı oluşturun.",
+    "topicsLabel": "Hangi konularda bilgi almak istersiniz?",
+    "selectionHelp": "Birden fazla seçenek işaretleyebilirsiniz. Her seçim taslağa bir soru ekler.",
+    "selectedCount": "Seçilen konu sayısı: {count}",
+    "draftLabel": "Bilgi talebi mesajınız",
+    "draftPlaceholder": "Mesajınızı oluşturmak için en az bir konu seçin.",
+    "draftHelp": "Taslağı kopyalayın, iletişim formuna yapıştırın ve göndermeden önce tarihlerinizi, misafir sayınızı ve gerekli diğer bilgileri ekleyin.",
+    "copyAction": "Mesajı kopyala",
+    "copying": "Kopyalanıyor…",
+    "copied": "Mesaj kopyalandı.",
+    "manualCopy": "Otomatik kopyalama yapılamadı. Metni elle seçip kopyalayın (Ctrl/Cmd+C veya telefonunuzun kopyalama menüsü).",
+    "contactAction": "Minta Hills ile iletişime geç",
+    "calendarAction": "Rezervasyon takvimini aç",
+    "jumpAction": "İhtiyaç listemi ve mesajımı hazırla",
+    "disclaimer": "Bu araç yalnızca bir bilgi talebi taslağı hazırlar. Mesaj göndermez, fiyat veya müsaitlik sorgulamaz ve rezervasyon yapmaz. Bilgiler iletişim formuna ya da rezervasyon takvimine otomatik aktarılmaz. Eşyaların temin durumunu ve varsa ücretlerini tesisle teyit edin.",
+    "noScript": "İhtiyaç listenizi kullanmak için JavaScript’i etkinleştirin veya aşağıdaki bağlantılardan ekibe ulaşın.",
+    "draft": {
+      "greeting": "Merhaba Minta Hills ekibi,",
+      "dates": "Giriş tarihi: [tarih]. Çıkış tarihi: [tarih].",
+      "guests": "Yetişkin sayısı: [sayı]. Çocuk sayısı: [sayı]. Varsa çocukların seyahat sırasındaki yaşları: [yaşlar].",
+      "request": "Konaklamamız öncesinde aşağıdaki konuları teyit etmek, varsa ek ücretleri öğrenmek istiyoruz:",
+      "thanks": "Teşekkür ederiz."
+    },
+    "topics": {
+      "cookware": {
+        "label": "Mutfak araç gereçleri",
+        "question": "Villada hangi tencere, tava, tabak, çatal-bıçak ve diğer mutfak gereçleri bulunuyor; özel bir gereç gerekiyorsa önceden temin edilebilir mi?"
+      },
+      "coffeeFilters": {
+        "label": "Kahve filtresi ve kahve makinesi",
+        "question": "Filtre kahve makinesinin tipi ve uyumlu filtre kâğıdı nedir; filtreyi ve kahveyi yanımızda getirmemiz gerekir mi?"
+      },
+      "dishwasherTablets": {
+        "label": "Bulaşık makinesi tableti",
+        "question": "Konaklama için bulaşık makinesi tableti, sünger ve bulaşık deterjanı hazır bulunuyor mu, yoksa kendimiz mi temin etmeliyiz?"
+      },
+      "laundry": {
+        "label": "Çamaşır yıkama ve kurutma",
+        "question": "Çamaşır makinesi için hangi deterjanı getirmeliyiz ve yıkanan çamaşırları nerede kurutabiliriz?"
+      },
+      "babyEquipment": {
+        "label": "Bebek eşyaları",
+        "question": "Seyahat tipi bebek yatağı, mama sandalyesi ve diğer bebek eşyalarından hangileri talep üzerine temin edilebiliyor?"
+      },
+      "linen": {
+        "label": "Havlu ve çarşaf değişimi",
+        "question": "Girişte kaç kişilik havlu ve çarşaf hazırlanıyor ve konaklama sırasında havlu, çarşaf değişimi veya ara temizlik hangi koşullarda yapılabiliyor?"
+      }
+    }
   }
 
 }

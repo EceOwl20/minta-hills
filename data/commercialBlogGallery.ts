@@ -125,6 +125,29 @@ export const commercialBlogGalleryCategories: readonly CommercialGalleryCategory
   Record<CommercialBlogPostId, CommercialBlogImageConfig>
 > = {
 
+  furnishedVillaRental: {
+  showcasePhotoIds: [
+    "new-interiors-kitchen2",
+    "new-interiors-saloon4",
+  ],
+
+  sectionPhotoIds: {
+    furnished: [
+      "new-interiors-kitchen4",
+    ],
+
+    kitchen: [
+      "new-interiors-kitchen3",
+      "new-interiors-kitchen5",
+    ],
+
+    bedrooms: [
+      "new-interiors-doublebedroom3",
+      "new-interiors-doublebedroom4",
+    ],
+  },
+},
+
   villaComplexRental: {
   showcasePhotoIds: [
     "commercialOverview02",

@@ -7,6 +7,11 @@ type TrackingConfig = {
 };
 
 export const commercialBlogTracking = {
+  furnishedVillaRental: {
+    landingGroup: 21,
+    eventName: "villa_contact_click",
+    enhancedTracking: true,
+  },
   villaComplexRental: {
   landingGroup: 20,
   eventName: "villa_contact_click",

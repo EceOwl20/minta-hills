@@ -169,7 +169,8 @@ export default function CommercialVillaGallery({
                     postId === "affordableVillaRental" ||
                     postId === "honeymoonVilla" ||
                     postId === "villaReviewsComparison" ||
-                    postId === "villaComplexRental") &&
+                    postId === "villaComplexRental" ||
+                    postId === "furnishedVillaRental") &&
                   index === 0
                     ? "eager"
                     : "lazy"

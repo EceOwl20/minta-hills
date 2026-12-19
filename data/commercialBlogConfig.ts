@@ -38,6 +38,7 @@ import { commercialAffordableVillaRental } from "@/data/commercialAffordableVill
 import { commercialHoneymoonVilla } from "@/data/commercialHoneymoonVilla";
 import { commercialVillaReviewsComparison } from "@/data/commercialVillaReviewsComparison";
 import { commercialVillaComplexRental } from "@/data/commercialVillaComplexRental";
+import { commercialFurnishedVillaRental } from "@/data/commercialFurnishedVillaRental";
 
 /* --------------------------------------------------
    Shared content types
@@ -66,7 +67,8 @@ export type CommercialBlogWidget =
   | "affordableVillaBudgetCalculator"
   | "honeymoonPlanner"
   | "villaReviewComparisonCalculator"
-  | "villaComplexEnquiryBuilder";
+  | "villaComplexEnquiryBuilder"
+  | "furnishedVillaEnquiryBuilder";
 
 /* --------------------------------------------------
    Custom section anchors
@@ -119,6 +121,74 @@ export const commercialBlogConfig: Record<
   CommercialBlogPostId,
   CommercialBlogConfig
 > = {
+
+  // [21] Furnished Villa Rental
+furnishedVillaRental: {
+  content: commercialFurnishedVillaRental,
+  faqId: "faq",
+  useContact: true,
+  useClosingFallback: false,
+
+  widgetsAfterSection: {
+    packing: ["furnishedVillaEnquiryBuilder"],
+  },
+
+  sectionAnchors: {
+    byLocale: {
+      tr: {
+        furnished: "Kemer’de tam eşyalı bir villada neler bulunur?",
+        kitchen: "Donanımlı mutfakta hangi yemekleri hazırlayabilirsiniz?",
+        "self-catering": "Mutfaklı eşyalı villada bir haftanın öğünlerini planlamak",
+        dishwasher: "Bulaşık makineli bir villa kalabalık sofrada neyi değiştirir?",
+        laundry: "Kemer’de çamaşır makineli kiralık villa için valiz hazırlığı",
+        bedrooms: "Mobilyalı villada üç yatak odası ve salon nasıl kullanılır?",
+        packing: "Eşyalı villa tatiline giderken yanınıza ne almalısınız?",
+        seasons: "Villanın içinde ve bahçede mevsime göre neler değişir?",
+        categories: "Köşe, Standart ve Promo villalarda eşyalar değişiyor mu?",
+        rent: "Antalya Kemer’de eşyalı kiralık villa için nasıl fiyat alabilirim?",
+      },
+
+      en: {
+        furnished: "What comes with your furnished villa at Minta Hills?",
+        kitchen: "A villa with a fully equipped kitchen in Kemer",
+        "self-catering": "How to plan a self-catering villa holiday in Kemer",
+        dishwasher: "What a dishwasher changes when six people share a kitchen",
+        laundry: "Packing light for a villa with a washing machine in Kemer",
+        bedrooms: "Will the furnished bedrooms suit your family?",
+        packing: "What should you pack for a furnished villa in Kemer?",
+        seasons: "Which areas do you share with other guests?",
+        categories: "Which furnished villa should you choose at Minta Hills?",
+        rent: "How to arrange a fully furnished villa rental in Kemer",
+      },
+
+      de: {
+        furnished: "Wie ist Ihre Villa in Kemer eingerichtet?",
+        kitchen: "Eine Villa mit ausgestatteter Küche in Kemer mieten",
+        "self-catering": "Selbstversorgung in Kemer vom ersten Einkauf bis zum letzten Frühstück",
+        dishwasher: "Wie viel Arbeit nimmt Ihnen der Geschirrspüler ab?",
+        laundry: "Urlaub mit Waschmaschine und weniger Gepäck",
+        bedrooms: "Wie verteilen sich Betten und Bäder auf Ihre Familie?",
+        packing: "Was gehört noch auf Ihre Packliste?",
+        seasons: "Wo verbringen Sie Ihre Zeit im Freien?",
+        categories: "Welche der drei Villenkategorien passt zu Ihnen?",
+        rent: "Wie buchen Sie Ihre möblierte Villa in Kemer?",
+      },
+
+      ru: {
+        furnished: "Что есть в меблированной вилле Minta Hills",
+        kitchen: "Вилла с оборудованной кухней в Кемере в провинции Анталья",
+        "self-catering": "Как организовать питание на отдыхе в Кемере",
+        dishwasher: "Чем удобна вилла с посудомоечной машиной в Кемере",
+        laundry: "Когда стоит снять виллу со стиральной машиной в Кемере",
+        bedrooms: "Как распределить три спальни между гостями",
+        packing: "Что взять с собой и о чём спросить до вылета",
+        seasons: "Сад и бассейн в разные сезоны",
+        categories: "Какую из трёх категорий вилл выбрать",
+        rent: "Как арендовать меблированную виллу в Кемере",
+      },
+    },
+  },
+},
 
   // [20] Villa Complex Rental
 villaComplexRental: {

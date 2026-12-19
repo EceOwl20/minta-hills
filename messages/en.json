@@ -937,6 +937,13 @@
 },
 
 "BlogPosts": {
+  "furnishedVillaRental": {
+  "title": "Furnished Villa Rental in Kemer, Antalya",
+  "excerpt": "Plan a self-catering stay in Kemer for up to six guests. See the kitchen, dishwasher and washing machine, build a packing list and ask about your dates.",
+  "seoTitle": "Furnished Villa Rental in Kemer, Antalya | Minta Hills",
+  "metaDescription": "Plan a self-catering stay in Kemer for up to six guests. See the kitchen, dishwasher and washing machine, build a packing list and ask about your dates.",
+  "imageAlt": "Open kitchen with an electric hob facing the living area at Minta Hills"
+},
   "villaComplexRental": {
   "title": "Stay in a Small Villa Complex in Kemer",
   "excerpt": "Rent a whole villa in an eight-house complex in Kemer. Explore the shared pool and orange grove, compare villa types and enquire about one or two homes.",
@@ -1434,6 +1441,7 @@
 "18": "Honeymoon villa in Kemer",
 "19": "Kemer villa reviews and comparisons",
 "20": "Small villa complex in Kemer",
+"21": "Furnished villa rental in Kemer",
       "22": "Modern countryside villa",
       "23": "Villa capacity and bedroom layout",
       "24": "Year-round villa rental"
@@ -2588,7 +2596,59 @@
     },
     "disclaimer": "This tool does not check prices or availability, reserve villas or send messages. Information is not automatically transferred to the booking calendar or contact form. Confirm the minimum stay for your dates and other conditions with the property.",
     "noScript": "Enable JavaScript to create an enquiry draft, or contact the team using the links below."
-  }
+  },
 
+  "FurnishedVillaEnquiryBuilder": {
+    "title": "Plan what to pack and ask about your needs",
+    "description": "Choose the items you would like to check before arriving and prepare your own enquiry message.",
+    "topicsLabel": "What would you like to ask about?",
+    "selectionHelp": "You can select more than one topic. Each selection adds one question to your draft.",
+    "selectedCount": "Topics selected: {count}",
+    "draftLabel": "Your enquiry message",
+    "draftPlaceholder": "Select at least one topic to create your message.",
+    "draftHelp": "Copy the draft, paste it into the contact form, and add your dates, guest numbers and any other necessary details before sending it.",
+    "copyAction": "Copy message",
+    "copying": "Copying…",
+    "copied": "Message copied.",
+    "manualCopy": "Automatic copying failed. Select and copy the text manually (Ctrl/Cmd+C or your phone’s copy menu).",
+    "contactAction": "Contact Minta Hills",
+    "calendarAction": "Open booking calendar",
+    "jumpAction": "Prepare my packing list and message",
+    "disclaimer": "This tool only prepares an enquiry draft. It does not send messages, check prices or availability, or make reservations. Details are not transferred automatically to the contact form or booking calendar. Confirm the availability of items and any charges with the property.",
+    "noScript": "Enable JavaScript to use the packing checklist, or contact the team through the links below.",
+    "draft": {
+      "greeting": "Hello Minta Hills team,",
+      "dates": "Check-in: [date]. Check-out: [date].",
+      "guests": "Adults: [number]. Children: [number]. Ages of any children at the time of travel: [ages].",
+      "request": "Before our stay, we would like to check the following and find out whether any additional charges apply:",
+      "thanks": "Thank you."
+    },
+    "topics": {
+      "cookware": {
+        "label": "Cookware and kitchen utensils",
+        "question": "What pots, pans, plates, cutlery and other kitchen utensils are provided, and can a specific utensil be requested in advance?"
+      },
+      "coffeeFilters": {
+        "label": "Coffee filters and coffee maker",
+        "question": "What type of filter coffee maker is provided and which paper filters fit it, and should we bring our own filters and coffee?"
+      },
+      "dishwasherTablets": {
+        "label": "Dishwasher tablets",
+        "question": "Are dishwasher tablets, sponges and washing-up liquid provided for our stay, or should we buy our own?"
+      },
+      "laundry": {
+        "label": "Laundry and drying",
+        "question": "What detergent should we bring for the washing machine, and where can we dry our laundry?"
+      },
+      "babyEquipment": {
+        "label": "Baby equipment",
+        "question": "Which travel cots, high chairs or other baby equipment can be provided on request?"
+      },
+      "linen": {
+        "label": "Towel and linen changes",
+        "question": "How many sets of towels and bed linen are prepared on arrival, and under what conditions can they be changed or mid-stay cleaning arranged?"
+      }
+    }
+  }
 
 }

@@ -937,6 +937,13 @@
 },
 
 "BlogPosts": {
+  "furnishedVillaRental": {
+  "title": "Möblierte Villa in Kemer mieten",
+  "excerpt": "Ihre Villa in Kemer hat drei Schlafzimmer, eine eigene Küche, einen Geschirrspüler und eine Waschmaschine. Packliste erstellen und Reisepreis anfragen.",
+  "seoTitle": "Möblierte Villa in Kemer mieten | Minta Hills",
+  "metaDescription": "Ihre Villa in Kemer hat drei Schlafzimmer, eine eigene Küche, einen Geschirrspüler und eine Waschmaschine. Packliste erstellen und Reisepreis anfragen.",
+  "imageAlt": "Offene Küche mit Elektrokochfeld und Blick in den Wohnbereich bei Minta Hills"
+},
   "villaComplexRental": {
   "title": "Kleine Villenanlage in Kemer | Familienurlaub bei Minta Hills",
   "excerpt": "Mieten Sie eine Villa mit drei Schlafzimmern in Kemer. Entdecken Sie den gemeinsamen Pool und den Orangenhain. Fragen Sie ein oder zwei Häuser an.",
@@ -1434,6 +1441,7 @@
 "18": "Villa für die Flitterwochen in Kemer",
 "19": "Villenbewertungen und Vergleich in Kemer",
 "20": "Kleine Villenanlage in Kemer",
+"21": "Möblierte Villa in Kemer mieten",
       "22": "Moderne Landvilla",
       "23": "Belegung und Schlafzimmeraufteilung",
       "24": "Ganzjährige Villenmiete"
@@ -2589,6 +2597,59 @@
     },
     "disclaimer": "Dieses Tool prüft weder Preise noch Verfügbarkeit, reserviert keine Villa und versendet keine Nachricht. Angaben werden nicht automatisch in den Buchungskalender oder das Kontaktformular übertragen. Bitte bestätigen Sie die Mindestaufenthaltsdauer für Ihre Reisedaten und weitere Bedingungen mit der Unterkunft.",
     "noScript": "Aktivieren Sie JavaScript, um einen Anfrageentwurf zu erstellen, oder kontaktieren Sie das Team über die untenstehenden Links."
+  },
+
+  "FurnishedVillaEnquiryBuilder": {
+    "title": "Packliste erstellen und Bedürfnisse klären",
+    "description": "Wählen Sie aus, was Sie vor der Anreise klären möchten, und erstellen Sie Ihre persönliche Anfrage.",
+    "topicsLabel": "Zu welchen Themen wünschen Sie Informationen?",
+    "selectionHelp": "Sie können mehrere Themen auswählen. Jede Auswahl fügt dem Entwurf eine Frage hinzu.",
+    "selectedCount": "Ausgewählte Themen: {count}",
+    "draftLabel": "Ihre Anfrage",
+    "draftPlaceholder": "Wählen Sie mindestens ein Thema aus, um Ihre Nachricht zu erstellen.",
+    "draftHelp": "Kopieren Sie den Entwurf, fügen Sie ihn in das Kontaktformular ein und ergänzen Sie vor dem Absenden Reisedaten, Gästezahl und weitere notwendige Angaben.",
+    "copyAction": "Nachricht kopieren",
+    "copying": "Wird kopiert…",
+    "copied": "Nachricht kopiert.",
+    "manualCopy": "Automatisches Kopieren war nicht möglich. Markieren und kopieren Sie den Text manuell (Strg/Cmd+C oder über das Kopiermenü Ihres Smartphones).",
+    "contactAction": "Minta Hills kontaktieren",
+    "calendarAction": "Buchungskalender öffnen",
+    "jumpAction": "Packliste und Anfrage erstellen",
+    "disclaimer": "Dieses Tool erstellt nur einen Anfrageentwurf. Es versendet keine Nachrichten, prüft weder Preise noch Verfügbarkeit und nimmt keine Buchungen vor. Angaben werden nicht automatisch an das Kontaktformular oder den Buchungskalender übertragen. Klären Sie die Verfügbarkeit der Gegenstände und etwaige Kosten mit der Unterkunft.",
+    "noScript": "Aktivieren Sie JavaScript, um die Packliste zu nutzen, oder kontaktieren Sie das Team über die folgenden Links.",
+    "draft": {
+      "greeting": "Hallo liebes Minta-Hills-Team,",
+      "dates": "Anreise: [Datum]. Abreise: [Datum].",
+      "guests": "Erwachsene: [Anzahl]. Kinder: [Anzahl]. Alter der mitreisenden Kinder zum Reisezeitpunkt: [Alter].",
+      "request": "Vor unserem Aufenthalt möchten wir folgende Punkte klären und erfahren, ob zusätzliche Kosten anfallen:",
+      "thanks": "Vielen Dank!"
+    },
+    "topics": {
+      "cookware": {
+        "label": "Kochgeschirr und Küchenutensilien",
+        "question": "Welche Töpfe, Pfannen, Teller, Bestecke und weiteren Küchenutensilien sind vorhanden, und lässt sich ein bestimmtes Utensil vorab anfragen?"
+      },
+      "coffeeFilters": {
+        "label": "Kaffeefilter und Kaffeemaschine",
+        "question": "Welche Filterkaffeemaschine und passenden Papierfilter gibt es, und müssen wir Filter und Kaffee selbst mitbringen?"
+      },
+      "dishwasherTablets": {
+        "label": "Geschirrspültabs",
+        "question": "Sind Geschirrspültabs, Schwämme und Spülmittel für unseren Aufenthalt vorhanden, oder sollen wir diese selbst besorgen?"
+      },
+      "laundry": {
+        "label": "Wäsche waschen und trocknen",
+        "question": "Welches Waschmittel sollen wir für die Waschmaschine mitbringen, und wo können wir unsere Wäsche trocknen?"
+      },
+      "babyEquipment": {
+        "label": "Babyausstattung",
+        "question": "Welche Reisebetten, Hochstühle oder sonstige Babyausstattung können auf Anfrage bereitgestellt werden?"
+      },
+      "linen": {
+        "label": "Handtuch- und Bettwäschewechsel",
+        "question": "Für wie viele Personen werden bei der Anreise Handtücher und Bettwäsche bereitgelegt, und unter welchen Bedingungen sind Wechsel oder Zwischenreinigungen möglich?"
+      }
+    }
   }
 
 }
