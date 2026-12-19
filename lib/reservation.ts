@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/data/site";
+import { withAttribution } from "@/lib/attribution";
 
 export function getReservationUrl(locale: string): string {
   const validLocale = hasLocale(routing.locales, locale)
@@ -47,5 +48,5 @@ export function buildReservationUrl(
     url.searchParams.set("ChildAges", search.childAges.join("+"));
   }
 
-  return url.toString();
+  return withAttribution(url.toString());
 }

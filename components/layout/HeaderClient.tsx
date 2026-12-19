@@ -413,7 +413,7 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
   <div className="flex items-center gap-1.5">
     {/* Phone */}
     <a
-      href={siteConfig.phone.href}
+      href={siteConfig.phone.href} data-track-location="header"
       aria-label={labels.callUs}
       className="
         grid size-[44px] shrink-0 place-items-center
@@ -450,7 +450,7 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
       position="header"
       href={reservationHref}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener"
       aria-label={labels.reservation}
       className="
         inline-flex h-[44px] min-w-[44px]
@@ -458,13 +458,10 @@ export default function HeaderClient({ items, labels }: HeaderProps) {
         whitespace-nowrap rounded-full
         border border-white/55 bg-black/15
         px-3
-
         text-[9px] font-medium tracking-widest
-
         transition-colors duration-200
         hover:border-white hover:bg-white
         hover:text-brand-dark
-
         xl:h-[34px] xl:min-w-[112px]
         xl:bg-transparent
       "

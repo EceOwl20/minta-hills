@@ -144,7 +144,7 @@ export default async function ContactSection() {
 
             {/* Phone number */}
             <a
-              href={siteConfig.phone.href}
+              href={siteConfig.phone.href} data-track-location="hospitality_page"
               className="
                 mt-4 inline-block
                 font-serif font-normal

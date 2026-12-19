@@ -88,7 +88,8 @@ export default async function ContactChannels() {
 
             {/* Contact link */}
             <a
-              href={link.href}
+              href={link.href} 
+              data-track-location="contact_page"
               target={channel.external ? "_blank" : undefined}
               rel={
                 channel.external

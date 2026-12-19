@@ -278,7 +278,7 @@ export default async function VillaLocationSection({
               position="villa_location"
               href={bookingUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className={ctaClassName}
             >
               {t("booking")}

@@ -222,7 +222,7 @@ const remainingBlogLinks = blogLinks.slice(
             </address>
 
             <a
-              href={siteConfig.phone.href}
+              href={siteConfig.phone.href} data-track-location="footer"
               className="
                 mt-3 text-[13px] font-light
                 text-white/85 transition-colors

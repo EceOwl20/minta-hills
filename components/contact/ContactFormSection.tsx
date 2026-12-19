@@ -153,7 +153,7 @@ export default async function ContactFormSection() {
 
               <dd className={detailValueClassName}>
                 <a
-                  href={siteConfig.phone.href}
+                  href={siteConfig.phone.href} data-track-location="contact_form"
                   className="
                     transition-colors duration-300
                     hover:text-brand-dark

@@ -161,7 +161,7 @@ if (!contactHref) {
     window.open(
       reservationUrl,
       "_blank",
-      "noopener,noreferrer"
+      "noopener"
     );
   }
 

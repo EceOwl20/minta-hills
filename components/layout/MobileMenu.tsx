@@ -398,7 +398,7 @@ export default function MobileMenu({
             text-[11px] tracking-wider
           "
         >
-          <a href={siteConfig.phone.href}>
+          <a href={siteConfig.phone.href} data-track-location="mobile_menu">
             {siteConfig.phone.display}
           </a>
 
@@ -406,7 +406,7 @@ export default function MobileMenu({
     position="mobile_menu"
     href={reservationHref}
     target="_blank"
-    rel="noopener noreferrer"
+    rel="noopener"
     onClick={onClose}
   >
     {labels.reservation}

@@ -14,6 +14,8 @@ import MintaHillsAssistant from "@/components/common/MintaHillsAssistant";
 import GoogleTagManager from "@/components/common/GoogleTagManager";
 import { siteConfig } from "@/data/site";
 import { getReservationUrl } from "@/lib/reservation";
+import AttributionCapture from "@/components/common/AttributionCapture";
+import ClickTracking from "@/components/common/ClickTracking";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -73,6 +75,7 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider>
+          <AttributionCapture /> 
           <PagePreloader />
           <Header />
           {children}
@@ -80,6 +83,7 @@ export default async function LocaleLayout({
           <FloatingActions />
           <CookieConsent />
           <GoogleTagManager />
+          <ClickTracking />
           <MintaHillsAssistant
             key={locale}
             locale={locale}

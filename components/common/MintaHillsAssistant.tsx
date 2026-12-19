@@ -1,6 +1,7 @@
 "use client";
 import BookingLink from "@/components/common/BookingLink";
 import { useTranslations } from "next-intl";
+import { trackEvent } from "@/lib/analytics";
 
 import {
   hasCookieConsent,
@@ -15,7 +16,6 @@ import {
   House,
   Send,
   X,
-  Phone,
 } from "lucide-react";
 import { TbMessageCircleUser } from "react-icons/tb";
 
@@ -573,7 +573,7 @@ useEffect(() => {
               position="assistant"
               href={bookingUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className={actionClassName}
             >
               <CalendarCheck
@@ -693,7 +693,10 @@ useEffect(() => {
           ref={launcherRef}
           type="button"
           aria-label={copy.open}
-          onClick={openAssistant}
+         onClick={() => {
+    trackEvent("assistant_open", { cta_position: "launcher" });
+    openAssistant();
+  }}
           className="
             fixed bottom-4 right-[10px] z-[70]
             inline-flex size-[52px]

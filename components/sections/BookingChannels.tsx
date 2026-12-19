@@ -396,8 +396,10 @@ const channels = bookingChannels.filter(
             href={href}
             target="_blank"
             rel="noopener noreferrer"
+            data-platform={channel.id}
+            data-track-location="booking_channels"
             aria-label={t("visitPlatform", {
-              platform: channel.name,
+            platform: channel.name,
             })}
             className={cardClassName}
           >
@@ -443,7 +445,7 @@ const channels = bookingChannels.filter(
               position="booking_channels_secondary"
               href={reservationHref}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className="
                 group inline-flex min-h-11
                 items-center gap-2
