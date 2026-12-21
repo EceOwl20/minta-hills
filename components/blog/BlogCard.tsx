@@ -10,10 +10,12 @@ import type { BlogPostSummary } from "@/lib/blog";
 
 type Props = {
   post: BlogPostSummary;
+  highPriority?: boolean;
 };
 
 export default async function BlogCard({
   post,
+  highPriority = false,
 }: Props) {
   const t = await getTranslations("BlogPage");
 
@@ -49,6 +51,8 @@ export default async function BlogCard({
           src={post.image}
           alt={post.imageAlt}
           fill
+          loading={highPriority ? "eager" : "lazy"}
+          fetchPriority={highPriority ? "high" : undefined}
           sizes="
             (max-width: 767px) calc(100vw - 40px),
             (max-width: 1023px) 43vw,

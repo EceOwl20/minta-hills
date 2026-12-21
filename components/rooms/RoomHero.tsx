@@ -38,7 +38,7 @@ export default async function RoomHero({
           src={room.hero ?? defaultRoomHero}
           alt={room.heroAlt}
           fill
-          priority
+          preload
           sizes="100vw"
           className="
             object-cover object-center

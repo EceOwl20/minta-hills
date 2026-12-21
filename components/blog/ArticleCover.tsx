@@ -26,6 +26,7 @@ export default function ArticleCover({
         src={post.image}
         alt={post.imageAlt}
         fill
+        preload
         sizes="
           (max-width: 1180px) calc(100vw - 40px),
           1140px

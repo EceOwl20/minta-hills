@@ -55,10 +55,11 @@ export default async function BlogGrid({
             xl:gap-12
           "
         >
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <BlogCard
               key={post.id}
               post={post}
+              highPriority={index === 0}
             />
           ))}
         </div>
