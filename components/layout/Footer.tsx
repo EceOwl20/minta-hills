@@ -327,41 +327,6 @@ const remainingBlogLinks = blogLinks.slice(
                 </svg>
               </a>
 
-              {/* WhatsApp */}
-              <a
-                href={siteConfig.social.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("whatsapp")}
-                className="
-                  grid size-[42px] place-items-center
-                  rounded-full border border-white/20
-                  text-white/85
-                  transition-colors duration-200
-                  hover:border-white hover:bg-white
-                  hover:text-brand-dark
-                "
-              >
-                <svg
-                  width={18}
-                  height={18}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.5-4.9A8.5 8.5 0 1 1 20.5 11.5Z"
-                  />
-                  <path
-                    d="M8 7.5c-.5.5-.5 2 .5 3.5s2.5 3 4 3.5 2.5.5 3-.5l-2-1.5-1 1c-1.5-.5-3-2-3.5-3.5l1-1-1.5-2Z"
-                  />
-                </svg>
-              </a>
-
             </div>
 {/* Blog navigation */}
 {blogNavigationItem && (

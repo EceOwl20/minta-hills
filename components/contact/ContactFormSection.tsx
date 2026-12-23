@@ -145,7 +145,7 @@ export default async function ContactFormSection() {
               </dd>
             </div>
 
-            {/* Phone and WhatsApp */}
+            {/* Phone */}
             <div>
               <dt className={detailLabelClassName}>
                 {t("details.phone")}

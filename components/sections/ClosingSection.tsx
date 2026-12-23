@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 
@@ -10,7 +10,7 @@ import {
   type ClosingVariant,
 } from "@/data/closing";
 
-import { siteConfig } from "@/data/site";
+import { getReservationUrl } from "@/lib/reservation";
 
 type Props = {
   variant?: ClosingVariant;
@@ -61,21 +61,11 @@ export default async function ClosingSection({
   variant = "about",
 }: Props) {
   const t = await getTranslations("ClosingSection");
+  const locale = await getLocale();
 
   const config = closingConfig[variant];
 
-const whatsappUrl = new URL(
-  siteConfig.social.whatsapp
-);
-
-whatsappUrl.searchParams.set(
-  "text",
-  variant === "contact"
-    ? t("variants.contact.whatsappMessage")
-    : t("whatsappMessage")
-);
-
-const whatsappHref = whatsappUrl.toString();
+  const reservationHref = getReservationUrl(locale);
 
   return (
     <section
@@ -192,14 +182,12 @@ const whatsappHref = whatsappUrl.toString();
               return (
                 <a
                   key={action}
-                  href={whatsappHref}
+                  href={reservationHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={className}
                 >
-                  {variant === "contact"
-  ? t("variants.contact.whatsapp")
-  : t("reservation")}
+                  {t("reservation")}
 
                   <span
                     aria-hidden="true"

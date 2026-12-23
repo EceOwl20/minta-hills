@@ -104,7 +104,8 @@
   },
   "childAgeError": "Bitte wählen Sie für jedes Kind ein Alter aus.",
   "datePairError": "Bitte wählen Sie Anreise und Abreise gemeinsam aus.",
-  "dateOrderError": "Die Abreise muss nach der Anreise liegen."
+  "dateOrderError": "Die Abreise muss nach der Anreise liegen.",
+  "pastDateError": "Vergangene Daten können nicht ausgewählt werden. Bitte wählen Sie heute oder ein zukünftiges Datum."
 },
 
 "Footer": {
@@ -437,7 +438,7 @@
   "eyebrow": "FÜR IHRE FRAGEN",
   "title": "Was immer Sie wissen möchten,",
   "subtitle": "fragen Sie uns.",
-  "description": "Bei Fragen vor Ihrem Aufenthalt können Sie sich direkt an uns wenden. Wir beantworten Ihre Nachrichten über WhatsApp.",
+  "description": "Bei Fragen vor Ihrem Aufenthalt können Sie uns direkt anrufen.",
   "topics": {
     "availability": "VERFÜGBARKEIT",
     "pricing": "PREISINFORMATIONEN",
@@ -446,7 +447,7 @@
     "checkInOut": "CHECK-IN- & CHECK-OUT-ZEITEN"
   },
   "card": {
-    "eyebrow": "TELEFON & WHATSAPP",
+    "eyebrow": "TELEFON",
     "whatsapp": "SCHREIBEN SIE UNS PER WHATSAPP",
     "whatsappMessage": "Hallo Minta Hills, ich hätte gerne weitere Informationen."
   }
@@ -1359,7 +1360,7 @@
     "imageAlt": "Gemeinschaftlicher Essbereich mit Kamin bei Minta Hills",
     "meta": {
       "location": "KEMER / ANTALYA",
-      "response": "SCHNELLE ANTWORT PER WHATSAPP",
+      "response": "DIREKTE HILFE PER TELEFON",
       "airport": "60 KM ZUM FLUGHAFEN"
     }
   },
@@ -1393,7 +1394,7 @@
   "description": "Teilen Sie uns Ihren Reisezeitraum, die Anzahl der Gäste und Ihre Fragen mit. Wir melden uns so schnell wie möglich bei Ihnen.",
   "details": {
     "address": "Adresse",
-    "phone": "Telefon & WhatsApp",
+    "phone": "Telefon",
     "license": "Tourismusgenehmigungsnummer"
   },
   "fields": {
@@ -1454,8 +1455,8 @@
   },
   "submit": "Nachricht senden",
   "sending": "Wird gesendet...",
-  "note": "Ihre Nachricht wird per E-Mail an das Team von Minta Hills weitergeleitet. Bei dringenden Anfragen erreichen Sie uns am schnellsten über WhatsApp.",
-  "unavailable": "Das Senden von Nachrichten ist derzeit nicht verfügbar. Sie können uns über WhatsApp kontaktieren.",
+  "note": "Ihre Nachricht wird per E-Mail an das Team von Minta Hills weitergeleitet. Bei dringenden Anfragen rufen Sie uns bitte an.",
+  "unavailable": "Das Senden von Nachrichten ist derzeit nicht verfügbar. Sie können uns per Telefon oder E-Mail kontaktieren.",
   "success": "Ihre Nachricht wurde erfolgreich gesendet. Wir melden uns so schnell wie möglich bei Ihnen.",
   "errors": {
     "name": "Bitte geben Sie Ihren Namen ein.",

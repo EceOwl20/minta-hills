@@ -5,7 +5,6 @@ export const contactHero = {
 
 export type ContactChannelId =
   | "phone"
-  | "whatsapp"
   | "email"
   | "instagram";
 
@@ -22,18 +21,13 @@ export const contactChannels = [
     external: false,
   },
   {
-    id: "whatsapp",
-    number: "02",
-    external: true,
-  },
-  {
     id: "email",
-    number: "03",
+    number: "02",
     external: false,
   },
   {
     id: "instagram",
-    number: "04",
+    number: "03",
     external: true,
   },
 ] as const satisfies readonly ContactChannelConfig[];
@@ -58,7 +52,7 @@ export const contactFormLimits = {
 
 export const contactDetails = {
   addressLines: [
-    "Arslanbucak Mah. 282. Sok. No:10",
+    "Arslanbucak Mah. Kırkgeçit Sok. No:10",
     "Kemer / ANTALYA",
   ],
   tourismLicense: "07-3022",

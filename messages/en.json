@@ -105,7 +105,8 @@
   },
   "childAgeError": "Please select an age for each child.",
   "datePairError": "Please select both check-in and check-out dates.",
-  "dateOrderError": "Check-out must be after check-in."
+  "dateOrderError": "Check-out must be after check-in.",
+  "pastDateError": "Past dates cannot be selected. Please choose today or a future date."
 },
 
 "Footer": {
@@ -439,7 +440,7 @@
   "eyebrow": "FOR YOUR QUESTIONS",
   "title": "Whatever is on your mind,",
   "subtitle": "just ask us.",
-  "description": "Feel free to contact us directly with any questions before your stay. We respond to your messages via WhatsApp.",
+  "description": "Feel free to call us directly with any questions before your stay.",
   "topics": {
     "availability": "AVAILABILITY",
     "pricing": "PRICING",
@@ -448,7 +449,7 @@
     "checkInOut": "CHECK-IN & CHECK-OUT TIMES"
   },
   "card": {
-    "eyebrow": "PHONE & WHATSAPP",
+    "eyebrow": "PHONE",
     "whatsapp": "MESSAGE US ON WHATSAPP",
     "whatsappMessage": "Hello Minta Hills, I would like some information."
   }
@@ -1359,7 +1360,7 @@
     "imageAlt": "Minta Hills communal dining area and fireplace",
     "meta": {
       "location": "KEMER / ANTALYA",
-      "response": "QUICK RESPONSE VIA WHATSAPP",
+      "response": "DIRECT SUPPORT BY PHONE",
       "airport": "60 KM FROM THE AIRPORT"
     }
   },
@@ -1393,7 +1394,7 @@
   "description": "Share your dates, number of guests and any questions you may have, and we will get back to you as soon as possible.",
   "details": {
     "address": "Address",
-    "phone": "Phone & WhatsApp",
+    "phone": "Phone",
     "license": "Tourism licence no."
   },
   "fields": {
@@ -1454,8 +1455,8 @@
   },
   "submit": "Send message",
   "sending": "Sending...",
-  "note": "Your message will be sent to the Minta Hills team by email. For urgent enquiries, WhatsApp is the quickest option.",
-  "unavailable": "Message submission is currently unavailable. You can contact us via WhatsApp.",
+  "note": "Your message will be sent to the Minta Hills team by email. For urgent enquiries, please call us.",
+  "unavailable": "Message submission is currently unavailable. You can contact us by phone or email.",
   "success": "Your message has been sent successfully. We will get back to you as soon as possible.",
   "errors": {
     "name": "Please enter your name.",

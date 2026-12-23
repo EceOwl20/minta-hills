@@ -10,10 +10,6 @@ export default async function ContactSection() {
     "HospitalityPage.contact"
   );
 
-  const whatsappHref =
-    `${siteConfig.social.whatsapp}?text=` +
-    encodeURIComponent(t("card.whatsappMessage"));
-
   const { street, district, city } = siteConfig.address;
 
   return (
@@ -173,53 +169,6 @@ export default async function ContactSection() {
               {street} · {district} / {city}
             </address>
 
-            {/* WhatsApp CTA */}
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                mt-7 inline-flex
-                min-h-[48px] max-w-full
-                items-center justify-between
-                gap-[30px]
-
-                rounded-[26px]
-                border border-brand-dark
-                bg-transparent
-
-                px-6 py-3
-
-                text-[11px] font-semibold
-                uppercase leading-relaxed
-                tracking-[0.1em]
-                text-brand-dark
-
-                transition-colors duration-250
-                ease-in-out
-
-                hover:bg-brand-dark
-                hover:text-white
-
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-brand-dark
-
-                motion-reduce:transition-none
-              "
-            >
-              {t("card.whatsapp")}
-
-              <span
-                aria-hidden="true"
-                className="
-                  shrink-0
-                  text-[16px] leading-none
-                "
-              >
-                ↗
-              </span>
-            </a>
           </div>
         </RevealOnScroll>
       </div>

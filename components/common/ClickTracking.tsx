@@ -6,14 +6,6 @@ import { trackEvent } from "@/lib/analytics";
 function classify(href: string): string | null {
   if (href.startsWith("tel:")) return "phone_click";
   if (href.startsWith("mailto:")) return "email_click";
-  try {
-    const host = new URL(href, window.location.href).hostname;
-    if (host === "wa.me" || host === "api.whatsapp.com") {
-      return "whatsapp_click";
-    }
-  } catch {
-    // Geçersiz URL
-  }
   return null;
 }
 

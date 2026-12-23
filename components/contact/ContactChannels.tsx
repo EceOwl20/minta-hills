@@ -15,13 +15,6 @@ type ContactChannelLink = {
 export default async function ContactChannels() {
   const t = await getTranslations("ContactPage.channels");
 
-  const whatsappUrl = new URL(siteConfig.social.whatsapp);
-
-  whatsappUrl.searchParams.set(
-    "text",
-    t("whatsapp.message")
-  );
-
   const channelLinks: Record<
     ContactChannelId,
     ContactChannelLink
@@ -29,11 +22,6 @@ export default async function ContactChannels() {
     phone: {
       value: siteConfig.phone.display,
       href: siteConfig.phone.href,
-    },
-
-    whatsapp: {
-      value: t("whatsapp.value"),
-      href: whatsappUrl.toString(),
     },
 
     email: {
@@ -56,7 +44,7 @@ export default async function ContactChannels() {
         border-b border-black/25
         bg-black/25
         sm:grid-cols-2
-        lg:grid-cols-4
+        lg:grid-cols-3
       "
     >
       {contactChannels.map((channel) => {

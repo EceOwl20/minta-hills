@@ -5,10 +5,6 @@ import { siteConfig } from "@/data/site";
 export default async function BookingSection() {
   const t = await getTranslations("BookingSection");
 
-  const whatsappUrl = `${siteConfig.social.whatsapp}?text=${encodeURIComponent(
-    t("whatsappMessage")
-  )}`;
-
   return (
     <section
       id="booking"
@@ -89,54 +85,6 @@ export default async function BookingSection() {
           {siteConfig.phone.display}
         </a>
 
-        {/* WhatsApp button */}
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-            group mt-[26px] inline-flex
-            min-h-[48px] max-w-full
-            items-center justify-between
-            gap-8 rounded-full
-            border border-brand-dark
-            bg-brand-dark px-6 py-3
-
-            text-[11px] font-semibold
-            leading-relaxed tracking-[0.08em]
-            text-white
-
-            transition-colors duration-200
-            hover:bg-transparent
-            hover:text-brand-dark
-            motion-reduce:transition-none
-
-            lg:gap-[55px]
-          "
-        >
-          {t("whatsapp")}
-
-          <svg
-            width={16}
-            height={16}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="
-              shrink-0 transition-transform
-              group-hover:translate-x-0.5
-              group-hover:-translate-y-0.5
-              motion-reduce:transform-none
-              motion-reduce:transition-none
-            "
-          >
-            <path d="M6 18L18 6M7 6h11v11" />
-          </svg>
-        </a>
       </div>
     </section>
   );

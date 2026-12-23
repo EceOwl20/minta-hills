@@ -79,6 +79,14 @@ const isGuestLimitReached = totalGuests >= MAX_GUESTS;
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (
+      (checkIn && checkIn < today) ||
+      (checkOut && checkOut < today)
+    ) {
+      setError(t("pastDateError"));
+      return;
+    }
+
     if (Boolean(checkIn) !== Boolean(checkOut)) {
       setError(t("datePairError"));
       return;
@@ -203,7 +211,19 @@ if (!contactHref) {
             min={today}
             value={checkIn}
             onChange={(event) => {
-              setCheckIn(event.target.value);
+              const nextCheckIn = event.target.value;
+
+              if (nextCheckIn && nextCheckIn < today) {
+                setError(t("pastDateError"));
+                return;
+              }
+
+              setCheckIn(nextCheckIn);
+
+              if (checkOut && checkOut <= nextCheckIn) {
+                setCheckOut("");
+              }
+
               setError("");
             }}
             className="
@@ -233,7 +253,19 @@ if (!contactHref) {
             min={checkIn || today}
             value={checkOut}
             onChange={(event) => {
-              setCheckOut(event.target.value);
+              const nextCheckOut = event.target.value;
+              const minimumCheckOut = checkIn || today;
+
+              if (nextCheckOut && nextCheckOut < minimumCheckOut) {
+                setError(
+                  nextCheckOut < today
+                    ? t("pastDateError")
+                    : t("dateOrderError")
+                );
+                return;
+              }
+
+              setCheckOut(nextCheckOut);
               setError("");
             }}
             className="

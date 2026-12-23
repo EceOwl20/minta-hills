@@ -73,7 +73,7 @@ export const commercialBlogVilla = {
       },
       {
         "type": "p",
-        "text": "Kemer’deki villalar arasında seçim yaparken haritada iki ayrı noktaya bakın. Biri evin kapısı, diğeri her gün gitmek isteyeceğiniz yer. Minta Hills’in adresi Arslanbucak Mahallesi, 282. Sokak, No. 10. Tesis Kemer ilçe merkezine yaklaşık dört kilometre mesafe bildiriyor. Kahvaltıyı bahçe tarafında yapıp öğleden sonra merkeze inmek isteyen biri için bu anlamlı bir konum. Kapıdan çıkar çıkmaz kumsala basmak sizin için vazgeçilmezse, kıyıya günlük ulaşımı kararınızın başında değerlendirin."
+        "text": "Kemer’deki villalar arasında seçim yaparken haritada iki ayrı noktaya bakın. Biri evin kapısı, diğeri her gün gitmek isteyeceğiniz yer. Minta Hills’in adresi Arslanbucak Mah. Kırkgeçit Sok. No:10. Tesis Kemer ilçe merkezine yaklaşık dört kilometre mesafe bildiriyor. Kahvaltıyı bahçe tarafında yapıp öğleden sonra merkeze inmek isteyen biri için bu anlamlı bir konum. Kapıdan çıkar çıkmaz kumsala basmak sizin için vazgeçilmezse, kıyıya günlük ulaşımı kararınızın başında değerlendirin."
       },
       {
         "type": "p",
@@ -382,7 +382,7 @@ export const commercialBlogVilla = {
     "faqs": [
       {
         "question": "Minta Hills Kemer’in hangi mahallesinde?",
-        "answer": "Arslanbucak Mahallesi’nde, 282. Sokak üzerinde bulunuyor. Tesisin verdiği mesafeye göre Kemer ilçe merkezi yaklaşık dört kilometre uzaklıkta. Adresi bir sürücüyle paylaşacaksanız Minta Hills adını ve 10 numaralı kapıyı belirtin. Merkezde yemeğe çıkacağınız akşam için gidiş ve dönüşü beraber planlayabilirsiniz."
+        "answer": "Arslanbucak Mahallesi’nde, Kırkgeçit Sokak üzerinde bulunuyor. Tesisin verdiği mesafeye göre Kemer ilçe merkezi yaklaşık dört kilometre uzaklıkta. Adresi bir sürücüyle paylaşacaksanız Minta Hills adını ve 10 numaralı kapıyı belirtin. Merkezde yemeğe çıkacağınız akşam için gidiş ve dönüşü beraber planlayabilirsiniz."
       },
       {
         "question": "Bir villada kaç kişi kalabilir?",
@@ -434,7 +434,7 @@ export const commercialBlogVilla = {
       },
       {
         "type": "p",
-        "text": "Look for Arslanbucak when you open the map. Kemer belongs to Antalya province, so a search for Antalya alone covers a much larger area than the town where you will stay. Our address is 282. Sokak, No. 10, Arslanbucak, Kemer. The property puts Kemer town centre about four kilometres away. This suits a holiday where an evening in town is part of the plan and the place you come back to has a different pace."
+        "text": "Look for Arslanbucak when you open the map. Kemer belongs to Antalya province, so a search for Antalya alone covers a much larger area than the town where you will stay. Our address is Kırkgeçit Sokak, No. 10, Arslanbucak, Kemer. The property puts Kemer town centre about four kilometres away. This suits a holiday where an evening in town is part of the plan and the place you come back to has a different pace."
       },
       {
         "type": "p",
@@ -719,7 +719,7 @@ export const commercialBlogVilla = {
       },
       {
         "type": "p",
-        "text": "На карте ищите не просто Анталью, а Кемер и район Arslanbucak. Название провинции совпадает с названием большого города, поэтому для поездки удобнее сохранить точную отметку дома. Адрес для навигатора или водителя пишется так: Arslanbucak Mahallesi, 282. Sokak, No. 10, Kemer. По данным комплекса, до центра Кемера около четырёх километров. Вы можете провести вечер в городе, а утром позавтракать в саду у подножия гор Бейдаглары."
+        "text": "На карте ищите не просто Анталью, а Кемер и район Arslanbucak. Название провинции совпадает с названием большого города, поэтому для поездки удобнее сохранить точную отметку дома. Адрес для навигатора или водителя пишется так: Arslanbucak Mahallesi, Kırkgeçit Sokak, No. 10, Kemer. По данным комплекса, до центра Кемера около четырёх километров. Вы можете провести вечер в городе, а утром позавтракать в саду у подножия гор Бейдаглары."
       },
       {
         "type": "p",
@@ -1041,7 +1041,7 @@ export const commercialBlogVilla = {
       },
       {
         "type": "p",
-        "text": "Geben Sie für die Anreise Arslanbucak Mahallesi, 282. Sokak, Hausnummer 10, Kemer ein. Die Ortsangabe Antalya allein führt leicht zu einem falschen Eindruck von der Lage, weil sie sowohl die Stadt als auch die Provinz bezeichnen kann. Vom Grundstück bis ins Zentrum von Kemer sind es nach Angaben des Hauses etwa vier Kilometer. Wer gerne abends im Ort essen geht und morgens zwischen Bäumen frühstückt, kann beides gut in denselben Urlaub einbauen."
+        "text": "Geben Sie für die Anreise Arslanbucak Mahallesi, Kırkgeçit Sokak, Hausnummer 10, Kemer ein. Die Ortsangabe Antalya allein führt leicht zu einem falschen Eindruck von der Lage, weil sie sowohl die Stadt als auch die Provinz bezeichnen kann. Vom Grundstück bis ins Zentrum von Kemer sind es nach Angaben des Hauses etwa vier Kilometer. Wer gerne abends im Ort essen geht und morgens zwischen Bäumen frühstückt, kann beides gut in denselben Urlaub einbauen."
       },
       {
         "type": "p",

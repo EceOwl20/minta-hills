@@ -14,7 +14,6 @@ export const siteConfig = {
   phone: {
     display: "0 242 212 02 94",
     href: "tel:+902422120294",
-    whatsapp: "902422120294",
   },
 
   email: "info@mintahills.com",
@@ -29,7 +28,7 @@ export const siteConfig = {
   },
 
   address: {
-    street: "Arslanbucak Mah. 282. Sok. No:10",
+    street: "Arslanbucak Mah. Kırkgeçit Sok. No:10",
     district: "Kemer",
     city: "Antalya",
     country: "Türkiye",
@@ -39,7 +38,6 @@ export const siteConfig = {
 
   social: {
     instagram: "https://www.instagram.com/mintahillskemer/",
-    whatsapp: "https://wa.me/902422120294",
   },
 
 } as const;

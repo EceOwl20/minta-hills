@@ -104,7 +104,8 @@
   },
   "childAgeError": "Lütfen her çocuk için yaş seçin.",
   "datePairError": "Lütfen giriş ve çıkış tarihlerini birlikte seçin.",
-  "dateOrderError": "Çıkış tarihi giriş tarihinden sonra olmalıdır."
+  "dateOrderError": "Çıkış tarihi giriş tarihinden sonra olmalıdır.",
+  "pastDateError": "Geçmiş bir tarih seçilemez. Lütfen bugünü veya ileri bir tarihi seçin."
 },
 
 "Footer": {
@@ -437,7 +438,7 @@
   "eyebrow": "SORULARINIZ İÇİN",
   "title": "Aklınıza takılan",
   "subtitle": "her şeyi sorun.",
-  "description": "Konaklama öncesinde merak ettiklerinizi doğrudan bize iletebilirsiniz. Mesajınızı WhatsApp üzerinden yanıtlıyoruz.",
+  "description": "Konaklama öncesinde merak ettikleriniz için bizi doğrudan arayabilirsiniz.",
   "topics": {
     "availability": "MÜSAİTLİK",
     "pricing": "FİYAT BİLGİSİ",
@@ -446,7 +447,7 @@
     "checkInOut": "GİRİŞ & ÇIKIŞ SAATLERİ"
   },
   "card": {
-    "eyebrow": "TELEFON & WHATSAPP",
+    "eyebrow": "TELEFON",
     "whatsapp": "WHATSAPP'TAN YAZIN",
     "whatsappMessage": "Merhaba Minta Hills, bilgi almak istiyorum."
   }
@@ -1359,7 +1360,7 @@
     "imageAlt": "Minta Hills ortak yemek alanı ve şöminesi",
     "meta": {
       "location": "KEMER / ANTALYA",
-      "response": "WHATSAPP İLE HIZLI YANIT",
+      "response": "TELEFONLA DOĞRUDAN DESTEK",
       "airport": "HAVALİMANINA 60 KM"
     }
   },
@@ -1393,7 +1394,7 @@
   "description": "Tarihlerinizi, misafir sayınızı ve merak ettiklerinizi yazın; en kısa sürede size dönüş yapalım.",
   "details": {
     "address": "Adres",
-    "phone": "Telefon & WhatsApp",
+    "phone": "Telefon",
     "license": "Turizm belge no"
   },
   "fields": {
@@ -1454,8 +1455,8 @@
   },
   "submit": "Mesajı gönder",
   "sending": "Gönderiliyor...",
-  "note": "Mesajınız e-posta yoluyla Minta Hills ekibine iletilir. Acil talepleriniz için WhatsApp daha hızlıdır.",
-  "unavailable": "Mesaj gönderimi şu anda kullanılamıyor. Bizimle WhatsApp üzerinden iletişime geçebilirsiniz.",
+  "note": "Mesajınız e-posta yoluyla Minta Hills ekibine iletilir. Acil talepleriniz için bizi arayabilirsiniz.",
+  "unavailable": "Mesaj gönderimi şu anda kullanılamıyor. Bizimle telefon veya e-posta yoluyla iletişime geçebilirsiniz.",
   "success": "Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.",
   "errors": {
     "name": "Lütfen adınızı girin.",
